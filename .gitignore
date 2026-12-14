@@ -1,0 +1,20 @@
+# Local run state: run log, grades, indexes, report.html. results/ is how runs are shared.
+out/
+scratch/
+
+# Task data kept out of git: the extracted law text (redistribution not confirmed) and the golden files
+# (derived from KoBLEX, CC BY-NC 4.0). Experiment cards, results and step approvals are committed: they are the record.
+corpus/raw/
+corpus/pages.jsonl
+golden/*.jsonl
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/

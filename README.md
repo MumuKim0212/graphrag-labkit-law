@@ -1,0 +1,11 @@
+# graphrag-ontology-test
+
+[graphrag-ontology-ko](../graphrag-ontology-ko) 템플릿을 한국 법령 데이터로 시험 실행하는 폴더.
+
+- 데이터: 법령 63개(8,250조), KoBLEX 다중 홉 질문 194개 + 직접 작성할 답변 불가 질문
+- 계획: [report/PLAN.md](report/PLAN.md) · 확정 사항: `docs/WORKFLOW.md` Project facts, `report/PROCESS.md` §0
+- 조사 기록: `notes/`
+- 마감 2026-12-30, 예산 $35($30에서 중단)
+
+시스템 코드는 템플릿에서 가져온다. 버그는 템플릿에서 고친 뒤 여기로 복사한다.
+KoBLEX(CC BY-NC 4.0) 원본은 `scratch/`(git 무시)에만 두고 커밋하지 않는다.
