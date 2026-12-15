@@ -43,6 +43,24 @@ steps:
       by: henry
       at: '2026-12-15T11:29:09'
       note: ''
+  3:
+    criteria:
+      2:
+        digest: 16281ddc
+        evidence: 'report/PROCESS.md §3: (a) 7 of 119 changed (dev_000_baseline_r2),
+          (b) 3 of 119 changed (grades__regrade1.jsonl)'
+        by: henry
+        at: '2026-12-15T11:41:24'
+      3:
+        digest: ba5fa0ee
+        evidence: 'report/PROCESS.md §3: noise figure 7 from (a); card 001 uses --noise
+          7'
+        by: henry
+        at: '2026-12-15T11:41:25'
+    approved:
+      by: henry
+      at: '2026-12-15T13:09:59'
+      note: ''
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -83,4 +101,21 @@ log:
   by: henry
   action: approve
   step: 2
+  detail: ''
+- at: '2026-12-15T11:41:24'
+  by: henry
+  action: tick
+  step: 3
+  detail: '2: report/PROCESS.md §3: (a) 7 of 119 changed (dev_000_baseline_r2), (b)
+    3 of 119 changed (grades__regrade1.jsonl)'
+- at: '2026-12-15T11:41:25'
+  by: henry
+  action: tick
+  step: 3
+  detail: '3: report/PROCESS.md §3: noise figure 7 from (a); card 001 uses --noise
+    7'
+- at: '2026-12-15T13:09:59'
+  by: henry
+  action: approve
+  step: 3
   detail: ''
