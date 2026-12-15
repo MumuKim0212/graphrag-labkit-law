@@ -1,0 +1,7 @@
+base: 005-graph-rules.yaml
+name: 005_graph_rules_ppr
+card: experiments/005-graph-rules.md
+description: 카드 005의 참고 실행. 같은 그래프에서 PPR로 순위를 매김 (판정에 쓰지 않음)
+compare_to: dev_001_k10
+expansion:
+  rank: ppr                     # damping 0.5, passage_weight 0.05: HippoRAG 2 defaults, not tuned here
