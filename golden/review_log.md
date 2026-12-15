@@ -22,6 +22,7 @@ Keep guide comment in place after editing.
 | 2026-12-15 | qa_74_3hop_116 | not changed; found in step 5 triage | the reference gives 50조's "1년 이하 징역 또는 500만원 이하 벌금" for not reporting a stay abroad; in the corpus that duty (43조의2) is punished by 52조 ① "300만원 이하의 과태료". Fix in a new golden version if the owner agrees (the file is frozen) | MumuKim0212 (agent) |
 | 2026-12-15 | qa_145_2hop_559_rand | not changed; found in step 5 triage | the question asks about the board of a generic 주식회사; the gold is 신용보증기금법 15조의2 (the fund's board), and 상법 is not in the corpus, so abstaining is defensible | MumuKim0212 (agent) |
 | 2026-12-15 | qa_14_3hop_58_rand | not changed; noted | the reference cites "산지관리법 시행령 제6항" and "시행령 제26조제1항" where the law's article is meant (judged by meaning, the judge did not penalise it) | MumuKim0212 (agent) |
+| 2026-12-15 | qa_74_3hop_116, qa_145_2hop_559_rand | decided: not corrected | found only among dev's wrong answers, so correcting them would favor dev and break earlier comparisons; reported as a limitation with scores that leave both out (`report/EVALUATION.md` §7) | owner (henry) |
 
 Not yet reviewed by a person: KoBLEX `target_answer` against the statute text (a sample), whether each question stands alone, and the 40 unanswerable questions (truly unanswerable, hard enough). Record that review here.
 

@@ -1,0 +1,16 @@
+base: 001-k10.yaml
+name: pilot_extract_ontology
+card: null                      # a pilot, not an experiment: report/PILOT_EXTRACT.md holds its criteria
+description: 추출 파일럿. 온톨로지 v2로 제약한 추출 (H4)
+
+# Read by `python -m graphrag_ko.graph_extract --pilot`. A full build needs its own card and config.
+graph:
+  ontology: ontology/v2.yaml
+  builder: extract
+  extract:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    prompt: prompts/extract_v2.md
+    temperature: 0
+    schema: ontology
+    max_failed_units: 0

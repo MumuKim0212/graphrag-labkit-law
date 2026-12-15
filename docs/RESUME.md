@@ -17,9 +17,9 @@ Keep guide comment in place after editing.
 - Spent: $2.47 of the $30 stop line (ledger §10).
 
 ## Next (3)
-1. Owner: choose the next track. (a) LLM extraction pilot for H3/H4, the ontology question itself: hand-checked precision and a full-build budget come before any card (`docs/ONTOLOGY.md` §9). (b) The answer step: refusals with the evidence present; decomposition plus a softer prompt is untested.
-2. Owner: confirm the decisions on cards 005 and 006, then tick the step 6 criteria on `main` when no more cards are planned.
-3. Owner: golden data problems qa_74_3hop_116 and qa_145_2hop_559_rand (a fix is a new golden version).
+1. Owner: confirm the criteria in `report/PILOT_EXTRACT.md` §3 (and `ontology/v2.yaml`). **Do not run the pilot before that.** Then run §5 of that file: smoke, 150 chunks per arm, `stats`, `draw`; add the calls to the ledger.
+2. Owner labels `golden/pilot_audit_v1.csv` (§4); then `score`, re-estimate the $30 total from the real cost (§2), record the result in §7 and PROCESS §6.0. A full build needs the owner's approval; below the criteria there is none.
+3. After the pilot: the graph setting for the final test (owner); tick the step 6 criteria on `main` when no more cards are planned.
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.
@@ -31,11 +31,14 @@ Keep guide comment in place after editing.
 - Fix code in the template, then copy it here. This folder has its own `.venv`: `.venv/Scripts/labkit.exe`; run `python -m graphrag_ko.*` with `PYTHONPATH=src`.
 - `git checkout` turns working files into CRLF: normalize before a scripted edit.
 - `ontology/v1.yaml` is used by a run: frozen. A graph config has its own index, so a build embeds all chunks again ($0.47, about 12 minutes).
-- Graph expansion: nodes of articles outside the corpus act as seeds and wasted 53 of 325 slots in card 005. Fix in the template before the next graph card.
+- The golden set is not corrected (owner): report dev scores also without qa_74_3hop_116 and qa_145_2hop_559_rand (`report/EVALUATION.md` §7).
+- Card 005 ran before out-of-corpus nodes were excluded from graph expansion; a replay gives the same recall.
+- Prompts v2, `ontology/v2.yaml` and the pilot configs are frozen once the pilot runs.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
 
 ## Open
-- Template `C:/work/graphrag-ontology-ko`: `expansion.seed_rest` (`src/graphrag_ko/graph_retrieve.py` and its test; 393 tests pass) is not committed there; `docs/DESIGN.md` section 8's key list does not name it yet.
+- Template `C:/work/graphrag-ontology-ko`, not committed there (397 tests pass): `graph_retrieve.py` (`expansion.seed_rest`, out-of-corpus nodes excluded), `graph_extract.py` ({ontology} filled in the system text, `{unit}`), `graph_rules.py` (`unit_labels`), and their tests. `docs/DESIGN.md` section 8's key list does not name `seed_rest` yet.
+- An extracted graph's article node holds the chunks that cite it, and its own chunks only if a relation was extracted there: settle before a full build.
 
 ## Blocked
 - None.

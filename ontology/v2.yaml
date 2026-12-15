@@ -1,0 +1,63 @@
+# Ontology v2: v1 plus what only a model can extract, for the extraction cards (H4). Format: src/graphrag_ko/ontology.py.
+# Designed by hand from the corpus text and the step 5 triage of dev questions only (ontology/CHANGELOG.md). Frozen
+# once a run or a pilot used it. Every relation starts at an article: the format requires it, and the graph then joins
+# two articles through a shared matter or term.
+version: v2
+description: v1 (laws, articles, references) plus the matters articles regulate or punish and the terms they define
+out_of_scope:
+  - "paragraphs and items as entities: 제1항 or 제2호 of this article is this article, 제3조제2항 is 제3조"
+  - "references without a number or a nameable law: 전조, 같은 조, 같은 법 제N조, 다른 법령"
+  - "who acts (장관, 법원, 사업자): an actor appears in too many articles to say which ones belong together"
+  - amounts, periods and penalties as entities (3년 이하의 징역, 30일 이내), amendment history (<개정 2021.1.1>), 별표
+document_class: Law
+
+classes:
+  - name: Law
+    description: a law, decree or rule, named in 「」 or by a short name the text defines (이하 "법"이라 한다)
+    patterns:
+      - '「(?P<name>[^」]+)」'
+  - name: Article
+    description: an article (조), one page of the corpus, headed by its number, mostly with a title in parentheses or marked 삭제
+    sections:
+      - '^(?:제\d+[편장절관](?:의\d+)?[^\n]*\n)*(?:제\d+[편장절관](?:의\d+)?[^\n]*?\s)?제(?P<num>\d+조(?:의\d+)?)(?=\s|\(|\[|$)'
+    patterns:
+      # a law in 「」, then an article; a list or range that follows is covered so its later articles are not read as this law's own
+      - '「(?P<doc__1>[^」]+)」\s*(?:\([^)]*\)\s*)?제(?P<num__1>\d+조(?:의\d+)?)(?:(?:제\d+[항호]|[가-하]목|\([^()\n]{1,40}\)|\s*(?:,|ㆍ|·|및|또는|내지|부터|까지|의\s*죄|전단|후단|본문|단서))*\s*제\d+조(?:의\d+)?)*'
+      # a short name defined in this document: 법 제N조, 영 제N조
+      - '(?<![가-힣])(?<!같은 )(?P<doc__2>{{alias:Law}})\s*제(?P<num__2>\d+조(?:의\d+)?)(?:(?:제\d+[항호]|[가-하]목|\([^()\n]{1,40}\)|\s*(?:,|ㆍ|·|및|또는|내지|부터|까지|의\s*죄|전단|후단|본문|단서))*\s*제\d+조(?:의\d+)?)*'
+      # this document's own article
+      - '(?<!법 )(?<!법)(?<!영 )(?<!령 )(?<!령)(?<!규칙 )제(?P<num__3>\d+조(?:의\d+)?)'
+    key: '{doc} 제{num}'
+
+  - name: Matter
+    description: what an article requires, permits, forbids or punishes, as a short noun phrase that names it in full (건축사사무소 개설신고, 퇴직금 지급, 공정증서원본 부실기재)
+    patterns:
+      - '(?P<name>[가-힣][가-힣ㆍ· ]{1,30}(?:신고|허가|등록|승인|인가|취소|지급|신청|금지|위반|제한|의무))'
+  - name: Term
+    description: a term the article itself defines ("…"이란 … 말한다, …라 함은)
+    patterns:
+      - '["“](?P<name>[^"”]{1,40})["”](?:이)?(?:란|라 함은)'
+
+relations:
+  - {name: contains, domain: Law, range: Article, rule: contains, description: the law holds the article}
+  - name: applies
+    domain: Article
+    range: Article
+    description: the article applies another article with the necessary changes (…을 준용한다)
+    patterns:
+      - '(?P<target>(?:「[^」]+」\s*|{{alias:Law}}\s*)?제\d+조(?:의\d+)?)(?:제\d+[항호])*[^.\n]{0,60}준용'
+  - name: overrides
+    domain: Article
+    range: Article
+    description: the article applies notwithstanding another article (…에도 불구하고)
+    patterns:
+      - '(?P<target>(?:「[^」]+」\s*|{{alias:Law}}\s*)?제\d+조(?:의\d+)?)(?:제\d+[항호])*(?:의\s*규정)?에도\s*불구하고'
+  - {name: refers_to, domain: Article, range: Article, description: the article cites another article}
+  - {name: cites, domain: Article, range: Law, description: the article names a law}
+  - {name: regulates, domain: Article, range: Matter, description: "the article sets a duty, permission, condition, procedure, right or effect for the matter (not a penalty)"}
+  - {name: penalizes, domain: Article, range: Matter, description: "the article sets a criminal penalty, fine, 과태료, 과징금 or the loss of a licence for the matter"}
+  - {name: defines, domain: Article, range: Term, description: the article defines the term}
+
+aliases:
+  - class: Law
+    pattern: '「(?P<full>[^」]+)」\s*\(이하\s*["“](?P<short>[^"”]+)["”](?:이)?라\s*(?:한다|고\s*한다)\)'

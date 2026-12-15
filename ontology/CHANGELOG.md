@@ -2,6 +2,24 @@
 
 One entry per version: what changed, why, and what it was designed from. A version a run used is never edited.
 
+## v2 (2026-12-15, not used by a run yet)
+
+For the extraction cards (H4). v1 plus what a pattern cannot find. Designed by hand from the corpus text and the step 5
+triage of dev questions; no test question or test result was read.
+
+- **Added classes:** `Matter` (what an article regulates or punishes, as a full noun phrase), `Term` (a term the article
+  defines).
+- **Added relations:** `regulates`, `penalizes` (Article → Matter), `defines` (Article → Term). Two articles meet in a
+  shared matter: the one that sets a duty and the one that punishes breaking it, a pair that dev failures often need.
+- **Left out:** actors (장관, 법원, 사업자 appear in too many articles to join the right ones) and penalties, amounts and
+  periods (equal amounts would join unrelated laws).
+- **Every relation starts at an article**, as the file format requires. A relation between two matters cannot be written.
+- **Header pattern:** chapter headings on their own lines before a header now belong to the article below them. In v1
+  they belonged to the article above (see v1's limits). Checked: each chunk's article label equals
+  `corpus/page_map.tsv` for all but 2 of 12,954 chunks (민법 898조 and 905조, which also name the article before).
+- The patterns of `Matter` and `Term` only satisfy the format; the extraction builder takes these from the model.
+- `docs/ONTOLOGY.md` and `report/PLAN.md` call an LLM-induced ontology "v2". If one is made, it takes the next number.
+
 ## v1 (2026-12-15)
 
 Designed from: the corpus text (63 laws and decrees, 8,250 articles) and the step 5 triage of dev questions
@@ -27,5 +45,9 @@ Checked offline before any run (no model, no question read):
 Known limits:
 - 139 edges point to an article number that their own law does not have: citations of another law whose name comes too
   far before the number. Some such citations will also hit an existing number and be wrong without a trace.
+- 대기환경보전법 시행령 does not define the short name 법, so its 277 references to the parent law (법 제N조) are dropped.
+  Found after card 005.
+- 82 articles also hold the first chunk of the next article, where a chapter heading stands on its own line above it.
+  Found after card 005.
 - Dropped, not guessed: 같은 법 제N조 (294 matches), 같은 영 제N조 (42), 전조 (201), 같은 조.
 - Ranges (442 matches of 부터 / 내지) link only the two ends; a list after a named law links only its first article.

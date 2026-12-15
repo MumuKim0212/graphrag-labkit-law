@@ -30,6 +30,10 @@ the graph):
       # hybrid-neighbors only:
       window: 1            # chunks before and after a seed chunk in its file (default 1)
 
+Nodes marked `"defined": false` (graphrag_ko.graph_rules: an article or a law that is cited but not in the corpus) take
+no part in an expansion, as seed, as reached node or in PPR. They have no text of their own: their provenance is every
+chunk that cites them, so they would join articles only because both cite the same outside law.
+
 Graph expansion:
 1. Seeds (`seed: units`, the default; no model call): nodes (not of an excluded class) whose provenance holds one of
    the seed chunks, in seed-chunk order. `seed: triples` (HippoRAG 2's query-to-triple linking, docs/DESIGN.md
@@ -168,7 +172,7 @@ class GraphExpander:
             raise ValueError(f"expansion.relations: {unknown} are not relations of {settings['ontology']}")
         nodes, edges, _ = graph_store.load(folder)
         excluded = set(self.limits["exclude_classes"])
-        self.nodes = {n["id"]: n for n in nodes if n["class"] not in excluded}
+        self.nodes = {n["id"]: n for n in nodes if n["class"] not in excluded and n.get("defined", True)}
         self.by_unit = defaultdict(list)
         for n in self.nodes.values():
             for u in n["provenance"]:

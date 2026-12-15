@@ -8,6 +8,7 @@ corpus/raw/
 corpus/pages.jsonl
 corpus/page_map.tsv
 golden/*.jsonl
+golden/*.csv
 # Run logs hold KoBLEX question text and statute text (report/PROCESS.md §0, 2026-12-15)
 results/*/runs.jsonl
 
