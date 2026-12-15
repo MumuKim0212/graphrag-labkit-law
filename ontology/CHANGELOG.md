@@ -13,6 +13,16 @@ triage of dev questions; no test question or test result was read.
   shared matter: the one that sets a duty and the one that punishes breaking it, a pair that dev failures often need.
 - **Left out:** actors (장관, 법원, 사업자 appear in too many articles to join the right ones) and penalties, amounts and
   periods (equal amounts would join unrelated laws).
+- **Dropped from v1:** `cites` (Article → Law). Graph expansion leaves out law nodes, so nothing reads it; it would cost
+  output and, being easy to extract, raise the measured precision.
+- **Narrowed before first use (2026-12-15, owner, after counting the corpus text):** one citation gives one relation, and
+  `applies` needs the word 준용 (제N조를 적용한다, about 90 places, and 적용하지 아니한다, about 130, are `refers_to`);
+  `regulates` is the article's main matter, at most 2 per passage, because "any condition or effect" is true of nearly
+  every sentence; phrases such as "대통령령으로 정하는 경우" are not terms (the most often "defined" phrase, in 26
+  articles; it would join unrelated decrees).
+- **Why `penalizes`:** 240 of 493 chunks that set a penalty cite no article number, so a reference cannot join them to the duty.
+- **Known limits:** `defines` joins only articles that define the same term, not the articles that use it. `regulates` and
+  `penalizes` join two articles only if the matter gets the same name in both (개설신고 against 신고를 하지 아니한 자 does not).
 - **Every relation starts at an article**, as the file format requires. A relation between two matters cannot be written.
 - **Header pattern:** chapter headings on their own lines before a header now belong to the article below them. In v1
   they belonged to the article above (see v1's limits). Checked: each chunk's article label equals

@@ -17,7 +17,8 @@ files hold statute text and stay out of git (.gitignore).
 `score` reads the labels: 1 correct, 0 wrong (code F: the passage does not say it; N: it does, but a name cannot be
 understood alone), ? undecided. A blank or ? is unlabeled and never counted as wrong. Precision is 1s / (1s + 0s), with a
 95% interval from resampling chunks (relations of one chunk are not independent; both arms are resampled together). It
-prints the full-build estimate from the pilot's real calls, with the upper end of its 95% interval, and each criterion.
+prints the ontology arm's precision without the citations (easy relations that a pattern finds too), the full-build
+estimate from the pilot's real calls, with the upper end of its 95% interval, and each criterion.
 """
 
 import argparse
@@ -32,11 +33,12 @@ from pathlib import Path
 ARMS = ("open", "ontology")
 UNITS, MIN_UNITS, MAX_TRIPLES = 40, 25, 320
 # Criteria of report/PILOT_EXTRACT.md section 3; change them there first, and only before the pilot runs.
-CRITERIA = {"ontology": {"precision": 0.85, "lower": 0.75}, "open": {"precision": 0.70, "lower": 0.60},
+CRITERIA = {"ontology": {"precision": 0.85, "lower": 0.75}, "model_only": {"precision": 0.85, "lower": 0.75}, "open": {"precision": 0.70, "lower": 0.60},
             "failed_units": 0.02, "both_builds_usd": 21.0, "one_build_usd": 12.0, "unlabeled": 0.05}
 BATCH_SHARE = 0.5
+CITATIONS = ("refers_to", "applies", "overrides")  # a pattern finds these too; the ontology arm's others need a model
 GLOSS = {"refers_to": "인용한다 (refers_to)", "applies": "준용한다 (applies)", "overrides": "에도 불구하고 적용된다 (overrides)",
-         "cites": "법령을 인용한다 (cites)", "regulates": "의무·허용·요건·절차·효과를 정한다 (regulates)",
+         "regulates": "주로 다루는 대상이다: 의무·허용·금지·권리 (regulates)",
          "penalizes": "벌칙·과태료·취소를 정한다 (penalizes)", "defines": "용어로 정의한다 (defines)"}
 COLUMNS = ["번호", "구분", "조문", "주어", "관계", "목적어", "본문 / 근거 인용", "판정", "오류코드", "메모"]
 VAGUE = re.compile(r"^(?:이|그|해당|동|본|같은|위|전)\s*(?:법|영|규칙|조|항|호|자|경우|사항|규정)?$|^제?\d+[항호목]$|다음 각|^전[조항]|각 호")
@@ -134,15 +136,21 @@ def interval(values: list[float]) -> tuple[float, float]:
     return v[int(0.025 * len(v))], v[min(len(v) - 1, int(0.975 * len(v)))]
 
 
+def groups_of(k: dict) -> tuple[str, ...]:
+    return ("ontology", "model_only") if k["arm"] == "ontology" and k["relation"] not in CITATIONS else (k["arm"],)
+
+
 def precision(key: list[dict], lab: dict, rounds: int = 10000) -> dict:
-    by_chunk = {a: defaultdict(lambda: [0, 0, 0]) for a in ARMS}  # correct, correct or N, labeled
+    groups = (*ARMS, "model_only")  # model_only: the ontology arm without its citations
+    by_chunk = {a: defaultdict(lambda: [0, 0, 0]) for a in groups}  # correct, correct or N, labeled
     for k in key:
         value, code = lab[k["n"]]
         if value is not None:
-            c = by_chunk[k["arm"]][k["chunk_id"]]
-            c[0] += value
-            c[1] += value or code == "N"
-            c[2] += 1
+            for group in groups_of(k):
+                c = by_chunk[group][k["chunk_id"]]
+                c[0] += value
+                c[1] += value or code == "N"
+                c[2] += 1
     chunks = sorted({k["chunk_id"] for k in key})
 
     def rate(arm, ids, i):
@@ -152,17 +160,19 @@ def precision(key: list[dict], lab: dict, rounds: int = 10000) -> dict:
     rng, draws = random.Random(0), []
     for _ in range(rounds):
         ids = rng.choices(chunks, k=len(chunks))
-        draws.append({a: rate(a, ids, 0) for a in ARMS})
+        draws.append({a: rate(a, ids, 0) for a in groups})
     out = {}
-    for a in ARMS:
-        mine = [k for k in key if k["arm"] == a]
+    for a in groups:
+        mine = [k for k in key if a in groups_of(k)]
+        if rate(a, chunks, 0) is None:
+            raise ValueError(f"{a}: no relation is labeled yet")
         out[a] = {"n": len(mine), "labeled": sum(lab[k["n"]][0] is not None for k in mine), "precision": rate(a, chunks, 0),
                   "fact_only": rate(a, chunks, 1), "ci": interval([d[a] for d in draws if d[a] is not None]),
                   "errors": dict(Counter(lab[k["n"]][1] for k in mine if lab[k["n"]][0] is False)),
                   "by_relation": {r: (sum(lab[k["n"]][0] is True for k in mine if k["relation"] == r),
                                       sum(lab[k["n"]][0] is not None for k in mine if k["relation"] == r))
                                   for r, _ in Counter(k["relation"] for k in mine).most_common(12)}}
-    diffs = [d["ontology"] - d["open"] for d in draws if None not in d.values()]
+    diffs = [d["ontology"] - d["open"] for d in draws if None not in (d["ontology"], d["open"])]
     out["diff"] = (out["ontology"]["precision"] - out["open"]["precision"], *interval(diffs))
     return out
 
@@ -216,11 +226,10 @@ def stats(names: dict[str, str]) -> None:
     sample = set(pilots["ontology"]["units"])
     chunks = rows_of(next(Path("out/index").glob("229d294c8f/default/chunks.jsonl")))
     _, edges, _, _ = graph_rules.build(load_ontology("ontology/v1.yaml", Path(".")), pages, chunks)
-    cite = ("refers_to", "applies", "overrides")
-    rules = {(u["chunk_id"], e["source"], e["target"]) for e in edges if e["relation"] in cite for u in e["provenance"]
+    rules = {(u["chunk_id"], e["source"], e["target"]) for e in edges if e["relation"] in CITATIONS for u in e["provenance"]
              if u["chunk_id"] in sample}
     model = {(c, t["source"], t["target"]) for c, u in pilots["ontology"]["units"].items() for t in u.get("triples", [])
-             if t["relation"] in cite}
+             if t["relation"] in CITATIONS}
     print(f"article references in the same chunks: rules v1 {len(rules)}, ontology arm {len(model)}, both {len(rules & model)}")
     print_costs(costs(pilots))
 
@@ -229,14 +238,11 @@ def score(path: Path) -> None:
     key = rows_of(path.with_suffix(".key.jsonl"))
     head, key = key[0], key[1:]
     lab, pilots = labels(path, key), load(head["pilots"])
-    for a in ARMS:
-        if not any(k["arm"] == a and lab[k["n"]][0] is not None for k in key):
-            raise ValueError(f"{a}: no relation is labeled yet")
     p, cost = precision(key, lab), costs(pilots)
     blank = sum(v[0] is None for v in lab.values()) / len(lab)
-    for a in ARMS:
+    for a in (*ARMS, "model_only"):
         r = p[a]
-        print(f"{a:<9} precision {r['precision']:.3f} 95% CI [{r['ci'][0]:.3f}, {r['ci'][1]:.3f}] over {r['labeled']} of {r['n']} "
+        print(f"{a:<10} precision {r['precision']:.3f} 95% CI [{r['ci'][0]:.3f}, {r['ci'][1]:.3f}] over {r['labeled']} of {r['n']} "
               f"relations; counting only the facts {r['fact_only']:.3f}; errors {r['errors']}")
         print("   by relation: " + ", ".join(f"{k} {g}/{n}" for k, (g, n) in r["by_relation"].items()))
     d = p["diff"]
@@ -244,7 +250,7 @@ def score(path: Path) -> None:
     print_costs(cost)
     both, single = sum(cost[a]["upper"] for a in ARMS), max(cost[a]["upper"] for a in ARMS)
     checks = [(f"{a} precision >= {CRITERIA[a]['precision']} and lower end >= {CRITERIA[a]['lower']}",
-               p[a]["precision"] >= CRITERIA[a]["precision"] and p[a]["ci"][0] >= CRITERIA[a]["lower"]) for a in ARMS]
+               p[a]["precision"] >= CRITERIA[a]["precision"] and p[a]["ci"][0] >= CRITERIA[a]["lower"]) for a in (*ARMS, "model_only")]
     checks += [(f"{a} failed chunks <= {CRITERIA['failed_units']:.0%}",
                 pilots[a]["summary"].get("failed_units", 0) / pilots[a]["summary"]["units"] <= CRITERIA["failed_units"]) for a in ARMS]
     checks += [(f"unlabeled <= {CRITERIA['unlabeled']:.0%} ({blank:.1%})", blank <= CRITERIA["unlabeled"])]

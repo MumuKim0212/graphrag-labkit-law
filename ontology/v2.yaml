@@ -8,6 +8,8 @@ out_of_scope:
   - "paragraphs and items as entities: 제1항 or 제2호 of this article is this article, 제3조제2항 is 제3조"
   - "references without a number or a nameable law: 전조, 같은 조, 같은 법 제N조, 다른 법령"
   - "who acts (장관, 법원, 사업자): an actor appears in too many articles to say which ones belong together"
+  - "a law named without an article number"
+  - "as terms: phrases that only point to a delegated list (대통령령으로 정하는 경우, 총리령으로 정하는 사항, 그 밖에 …으로 정하는 것)"
   - amounts, periods and penalties as entities (3년 이하의 징역, 30일 이내), amendment history (<개정 2021.1.1>), 별표
 document_class: Law
 
@@ -43,20 +45,19 @@ relations:
   - name: applies
     domain: Article
     range: Article
-    description: the article applies another article with the necessary changes (…을 준용한다)
+    description: "the article applies another article with the necessary changes; only where the passage says 준용. 적용한다 and 적용하지 아니한다 are refers_to"
     patterns:
       - '(?P<target>(?:「[^」]+」\s*|{{alias:Law}}\s*)?제\d+조(?:의\d+)?)(?:제\d+[항호])*[^.\n]{0,60}준용'
   - name: overrides
     domain: Article
     range: Article
-    description: the article applies notwithstanding another article (…에도 불구하고)
+    description: "the article applies notwithstanding another article; only where the passage says 에도 불구하고"
     patterns:
       - '(?P<target>(?:「[^」]+」\s*|{{alias:Law}}\s*)?제\d+조(?:의\d+)?)(?:제\d+[항호])*(?:의\s*규정)?에도\s*불구하고'
-  - {name: refers_to, domain: Article, range: Article, description: the article cites another article}
-  - {name: cites, domain: Article, range: Law, description: the article names a law}
-  - {name: regulates, domain: Article, range: Matter, description: "the article sets a duty, permission, condition, procedure, right or effect for the matter (not a penalty)"}
+  - {name: refers_to, domain: Article, range: Article, description: "the article cites another article in any other way. One citation gives one relation: never refers_to beside applies or overrides for the same article"}
+  - {name: regulates, domain: Article, range: Matter, description: "the matter is what this article is mainly about: what it requires, permits, forbids or gives a right to (not a penalty). At most 2 per passage; not every condition, step or effect it mentions"}
   - {name: penalizes, domain: Article, range: Matter, description: "the article sets a criminal penalty, fine, 과태료, 과징금 or the loss of a licence for the matter"}
-  - {name: defines, domain: Article, range: Term, description: the article defines the term}
+  - {name: defines, domain: Article, range: Term, description: "the article defines the term, a name that keeps its meaning outside the article"}
 
 aliases:
   - class: Law

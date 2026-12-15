@@ -37,7 +37,7 @@ Keep guide comment in place after editing.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
 
 ## Open
-- Template `C:/work/graphrag-ontology-ko`, not committed there (397 tests pass): `graph_retrieve.py` (`expansion.seed_rest`, out-of-corpus nodes excluded), `graph_extract.py` ({ontology} filled in the system text, `{unit}`), `graph_rules.py` (`unit_labels`), and their tests. `docs/DESIGN.md` section 8's key list does not name `seed_rest` yet.
+- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `d51746b`. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
 - An extracted graph's article node holds the chunks that cite it, and its own chunks only if a relation was extracted there: settle before a full build.
 
 ## Blocked
