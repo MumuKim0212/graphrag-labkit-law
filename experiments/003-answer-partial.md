@@ -14,9 +14,9 @@ Keep guide comment in place after filling in.
 
 # 003: 거절 완화 답변 프롬프트 (answer_v2)
 
-Status: answer run done
+Status: decided
 Date: 2026-12-15
-Branch: `MumuKim0212/003-answer-partial` · Config: `configs/003-answer-partial.yaml`
+Branch: `MumuKim0212/003-answer-partial` · Config: removed, kept in git history at 9df95be
 
 ## 1. Hypothesis
 
@@ -72,9 +72,10 @@ Branch: `MumuKim0212/003-answer-partial` · Config: `configs/003-answer-partial.
 
 ## 7. Decision and notes
 
-- Decision: reject (채택 기준 미달) · Approved by: (소유자 결정 대기)
+- Decision: reject (채택 기준 미달) · Approved by: henry, 2026-12-15
 - Why, with question IDs: §3의 세 조건을 어겼다. 순증 5 < 8, 95% CI [−0.013, 0.071]가 0을 포함, 질문당 $0.000986 > 상한 $0.000939. 답변 불가 거절(21/21)만 충족했다.
 - 무엇이 일어났나: 거절은 줄었다(답할 수 있는 문항의 거절 17 → 6, art3 상태 일치 50% → 88%). art3 점수는 0.406 → 0.594로 크게 올랐다(16문항이라 노이즈 안의 차이일 수 있음). 그러나 "어떤 부분을 문서가 다루지 않는지 밝혀라"는 규칙이, 다룬 부분까지 "찾을 수 없다"고 말하게 만들어 2점 문항 8개를 1점으로 떨어뜨렸다. 0 → 1점 이득과 2 → 1점 손실이 상쇄됐다.
 - What the criteria missed, if anything: 비용 상한은 §1에서 예상한 대로 넘었다(1.575배). 판정 결과는 비용 없이도 같다(순증이 노이즈 안).
 - 다음 후보(새 카드, 소유자 결정): 부분 답은 허용하되 "다루지 않는 부분을 밝혀라" 문장을 빼고 "모든 문단을 확인한 뒤 답하라"로 바꾼 `answer_v3.md`. 같은 dev로 프롬프트를 두 번 고치므로 dev에 맞춰질 위험이 있고, 비용 상한도 다시 걸린다.
+- 정정: `prompts/answer_v2.md` 머리 주석의 "18 of the 28 questions ... were refusals"는 17이 맞다(`report/PROCESS.md` §5). 실행에 쓴 파일이라 고치지 않는다. 주석은 모델에 전달되지 않으므로 결과에는 영향이 없다.
 - If `main` moved while this branch was open: 해당 없음.
