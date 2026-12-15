@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 # 005: 규칙 기반 참조 그래프 확장
 
-Status: running
+Status: decided
 Date: 2026-12-15
 Branch: `MumuKim0212/005-graph-rules` · Config: `configs/005-graph-rules.yaml`
 
@@ -52,24 +52,45 @@ Branch: `MumuKim0212/005-graph-rules` · Config: `configs/005-graph-rules.yaml`
 
 ## 5. LLM-free results
 
-| Config | Proxy metric (dev) | Net vs baseline (+/−) | Context chars / est. tokens |
-|---|---|---|---|
-| baseline | | – | |
-| _variant_ | | | |
+인덱스 `157140d574` (2026-12-15): 조 8,250개, 조 사이 링크 11,272개(참조 10,534, 준용 671, 에도 불구하고 67), 스키마 오류 0. 임베딩 $0.4706. 다시 임베딩했지만 119문항 모두 상위 7개가 `dev_001_k10`의 상위 7개와 같으므로, 아래 차이는 더한 3개에서만 나온다.
 
-- Headroom: upside _N_ (_qids_), already correct among improved _N_, risk _N_ (_qids_)
-- Gates passed? _yes / no — if no, skip section 6 and decide in section 7_
+답할 수 있는 98문항:
+
+| Config | target_recall (dev) | Net vs `dev_001_k10` (+/−) | all_targets_hit | Context chars |
+|---|---|---|---|---|
+| `dev_001_k10` (검색 10) | 0.905 | – | 80.6% | 2,491 |
+| `dev_004_neighbors_retrieval` (검색 7 + 이웃 3) | 0.896 | +2 / −4 | 78.6% | 2,320 |
+| 005 `dev_005_graph_rules_retrieval` (검색 7 + 그래프 3) | 0.896 | +3 / −5 (차이 −0.009, 95% CI [−0.032, 0.014]) | 79.6% | 2,438 |
+| 참고: `dev_005_graph_rules_ppr_retrieval` (PPR) | 0.898 | +3 / −5 (차이 −0.007, 95% CI [−0.032, 0.017]) | 79.6% | 2,375 |
+
+글자 수는 답변 불가 문항을 포함한 119문항 평균이다(카드 004의 2,480과 2,306은 98문항 평균).
+
+| 세트 (target_recall) | `dev_001_k10` | 이웃 004 | 그래프 005 | PPR 참고 |
+|---|---|---|---|---|
+| art1 (40) | 0.975 | 0.975 | 0.975 | 0.975 |
+| art2 (42) | 0.881 | 0.869 | 0.869 | 0.881 |
+| art3 (16) | 0.792 | 0.771 | 0.771 | 0.750 |
+
+- 오른 문항 3: qa_102_3hop_175, qa_202_2hop_350, qa_608_3hop_919. 내린 문항 5: qa_104_3hop_182, qa_215_2hop_820_rand, qa_242_3hop_399, qa_450_2hop_717, qa_493_3hop_773(정답 조문이 검색 8~10위에 있어 빠짐).
+- 이웃 대조군 004와 비교: +1(qa_608_3hop_919) / −1(qa_493_3hop_773), 차이 0.000, 95% CI [−0.010, 0.010]. PPR과 비교하면 qa_608_3hop_919를 잃고 qa_26_2hop_104_rand를 얻는다.
+- 확장으로만 들어온 정답 조문: 4문항(qa_102_3hop_175, qa_202_2hop_350, qa_608_3hop_919, qa_67_2hop_261_rand). 더한 청크 266개 중 정답 조문이 아닌 비율 0.985(이웃 0.929, PPR 0.982). 링크를 하나도 못 따라간 문항 2(119 중), 3개를 다 채운 문항 98.
+- Headroom: upside 2 (qa_102_3hop_175, qa_608_3hop_919), already correct among improved 1 (qa_202_2hop_350), risk 3 (qa_215_2hop_820_rand, qa_242_3hop_399, qa_450_2hop_717). upside − risk = −1. PPR도 −1.
+- Gates passed? no (순증 −2 < 8, headroom −1 < 8)
 
 ## 6. Answer run (only if the gates passed)
 
-- Experiment name: _..._
-- Paired vs baseline: _B better N / A better N / same N, diff ±0.000, 95% CI [_, _]_
-- Tokens / latency vs baseline: _..._
-- LLM calls used: _answers __ + judge ___
+게이트에서 멈춰 답변을 실행하지 않았다(smoke 1문항 제외).
+
+- LLM calls used: answers 1 (smoke) + judge 0, 질의 임베딩 239, 인덱스 임베딩 12,954, 약 $0.479
 
 ## 7. Decision and notes
 
-- Decision: _adopt / reject / inconclusive / below criteria, adopted by the owner_ · Approved by: _name, date_
-- Why, with question IDs: _..._
-- What the criteria missed, if anything: _..._
-- If `main` moved while this branch was open: _which cards merged meanwhile; "combined effect not measured" or the rerun against the new chain_
+- Decision: reject (게이트 미통과) · Approved by: §3의 게이트 규칙에 따른 중단. 소유자(henry)가 2026-12-15에 이 순서와 "게이트에서 멈추면 결과로 기록"에 동의했다(`report/PROCESS.md` §0).
+- Why, with question IDs: 겨냥한 4문항 중 2문항에서 빠진 조문을 찾았다(qa_102_3hop_175의 형법 229조, qa_608_3hop_919의 근로기준법 2조). 나머지 2문항은 그래프에 맞는 링크가 있지만 다른 링크가 먼저 뽑혔다. qa_26_2hop_104_rand는 177조를 가리키는 조문이 135조와 185조 둘인데 이름 순서로 135조가 뽑혔고(PPR은 185조를 찾음), qa_352_3hop_554는 26조에 이어진 링크 5개 중 45조의2가 뽑혔다(PPR도 47조를 못 찾음).
+- 고르는 방식이 완벽해도 게이트를 통과할 수 없다(결과를 본 뒤의 분석). 상위 7개에서 정답 조문이 빠진 24문항 중, 빠진 조문이 상위 7개 조문과 링크 하나로 이어진 문항은 7개다(qa_202_2hop_350, qa_26_2hop_104_rand, qa_102_3hop_175, qa_352_3hop_554, qa_608_3hop_919, qa_67_2hop_261_rand, qa_74_3hop_116). 7은 게이트 8보다 작고, 8~10위를 버려서 잃는 문항도 있다.
+- H2: "이득은 정답 조문끼리 명시적으로 인용하는 질문에 한정되고 dev에서는 노이즈에 묻힌다"는 예측과 맞는다. 검색 단계의 결과이며 답변 점수는 재지 않았다.
+- 그래프와 이웃의 차이: 같은 자리 수에서 포함률이 같다(0.896). 이 조건에서 참조 그래프가 앞뒤 청크보다 낫다는 증거는 없다. 다만 qa_608_3hop_919처럼 다른 법령으로 가는 링크는 이웃 확장으로는 닿을 수 없다.
+- 구현에서 본 한계: 더한 청크 325개(119문항) 중 53개는 코퍼스에 없는 조문을 거쳐 왔다. 예를 들어 qa_352_3hop_554에서는 같은 외부 법령을 인용한다는 이유로 공직선거법 82조의4가 자리를 차지했다. 코퍼스에 없는 조문 노드를 시드에서 빼면 이 낭비는 없어지지만, 위의 상한 7은 그대로다.
+- 시험하지 않은 것: 컨텍스트를 10개보다 늘리는 경우, 2홉, 질문 내용으로 링크를 고르는 방식, LLM이 추출한 관계(H3, H4).
+- Config: 그래프 쪽 비교 대상으로 `configs/005-graph-rules.yaml`과 참고 설정 `configs/005-graph-rules-ppr.yaml`을 남긴다(카드 §3).
+- If `main` moved while this branch was open: 해당 없음.
