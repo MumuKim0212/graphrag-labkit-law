@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 # 004: 이웃 청크 확장 (비그래프 대조군)
 
-Status: planned
+Status: decided
 Date: 2026-12-15
 Branch: `MumuKim0212/004-neighbors` · Config: `configs/004-neighbors.yaml`
 
@@ -47,24 +47,34 @@ Branch: `MumuKim0212/004-neighbors` · Config: `configs/004-neighbors.yaml`
 
 ## 5. LLM-free results
 
-| Config | Proxy metric (dev) | Net vs baseline (+/−) | Context chars / est. tokens |
-|---|---|---|---|
-| baseline | | – | |
-| _variant_ | | | |
+`dev_004_neighbors_retrieval` (2026-12-15), 답할 수 있는 98문항.
 
-- Headroom: upside _N_ (_qids_), already correct among improved _N_, risk _N_ (_qids_)
-- Gates passed? _yes / no — if no, skip section 6 and decide in section 7_
+| Config | target_recall (dev) | Net vs `dev_001_k10` (+/−) | all_targets_hit | Context chars |
+|---|---|---|---|---|
+| `dev_001_k10` (검색 10) | 0.905 | – | 80.6% | 2,480 |
+| 004 (검색 7 + 이웃 3) | 0.896 | +2 / −4 (차이 −0.009, 95% CI [−0.031, 0.012]) | 78.6% | 2,306 |
+
+| 세트 | target_recall | all_targets_hit | 이웃으로만 들어온 정답 조문(문항당) | 더한 청크 중 정답 조문이 아닌 비율 |
+|---|---|---|---|---|
+| art1 (40) | 0.975 → 0.975 | 97.5% → 97.5% | 0 | 0.967 |
+| art2 (42) | 0.881 → 0.869 | 78.6% → 76.2% | 0.024 | 0.905 |
+| art3 (16) | 0.792 → 0.771 | 43.8% → 37.5% | 0.188 | 0.896 |
+
+- 오른 문항 2: qa_102_3hop_175, qa_202_2hop_350. 내린 문항 4: qa_104_3hop_182, qa_215_2hop_820_rand, qa_242_3hop_399, qa_450_2hop_717(정답 조문이 검색 8~10위에 있어 빠짐).
+- Headroom: upside 1 (qa_102_3hop_175), already correct among improved 1 (qa_202_2hop_350), risk 3 (qa_215_2hop_820_rand, qa_242_3hop_399, qa_450_2hop_717). upside − risk = −2.
+- Gates passed? no (순증 −2 < 8, headroom −2 < 8)
 
 ## 6. Answer run (only if the gates passed)
 
-- Experiment name: _..._
-- Paired vs baseline: _B better N / A better N / same N, diff ±0.000, 95% CI [_, _]_
-- Tokens / latency vs baseline: _..._
-- LLM calls used: _answers __ + judge ___
+게이트에서 멈춰 답변을 실행하지 않았다(smoke 1문항 제외).
+
+- LLM calls used: answers 1 (smoke) + judge 0, 질의 임베딩 120, 약 $0.005
 
 ## 7. Decision and notes
 
-- Decision: _adopt / reject / inconclusive / below criteria, adopted by the owner_ · Approved by: _name, date_
-- Why, with question IDs: _..._
-- What the criteria missed, if anything: _..._
-- If `main` moved while this branch was open: _which cards merged meanwhile; "combined effect not measured" or the rerun against the new chain_
+- Decision: reject (게이트 미통과) · Approved by: §3의 게이트 규칙에 따른 중단. 소유자(henry)가 2026-12-15에 이 순서와 "게이트에서 멈추면 결과로 기록"에 동의했다(`report/PROCESS.md` §0).
+- Why, with question IDs: 겨냥한 4문항 중 정답 조문이 모두 들어온 것은 qa_102_3hop_175 하나다. qa_493_3hop_773은 이웃으로 하나를 얻고 9위 조문을 잃어 그대로이고, qa_209_3hop_360과 qa_352_3hop_554는 이웃 3개가 더 높은 순위 청크에서 다 차서 닿지 못했다. 더한 청크의 93%는 정답 조문이 아니었다.
+- 읽기: 같은 10개 안에서는 검색 8~10위가 상위 청크의 이웃보다 낫다. H1의 "이웃 조문 확장만으로 포함률이 오른다"는 이 설정(청크 10개, 상위 청크부터 채움)에서는 지지되지 않는다. 컨텍스트를 늘려서 더하는 경우나 여러 상위 청크에 하나씩 나눠 주는 방식은 시험하지 않았다.
+- 그래프 카드가 이겨야 할 값: 채택 설정 `dev_001_k10`의 target_recall 0.905, 이 대조군의 0.896. 이웃으로만 들어온 정답 조문은 4문항(qa_202_2hop_350, qa_102_3hop_175, qa_493_3hop_773, qa_67_2hop_261_rand), 잡음 0.93.
+- Config kept: 그래프 카드의 대조군이므로 `configs/004-neighbors.yaml`을 남긴다(카드 002와 같은 이유).
+- If `main` moved while this branch was open: 해당 없음.
