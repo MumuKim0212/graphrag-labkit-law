@@ -27,6 +27,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 002 closed-book 대조군 | 6 | MumuKim0212 | done | `MumuKim0212/002-closed-book` | 2026-12-15 |
 | 5단계 triage (`dev_001_k10`) | 5 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 카드 003 거절 완화 프롬프트 (answer_v2) | 6 | MumuKim0212 | done | `MumuKim0212/003-answer-partial` | 2026-12-15 |
+| 카드 004 이웃 청크 확장 (비그래프 대조군) | 6 | MumuKim0212 | in progress | `MumuKim0212/004-neighbors` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
