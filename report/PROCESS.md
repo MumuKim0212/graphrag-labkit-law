@@ -14,13 +14,13 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: _N. name_ (_YYYY-MM-DD_). Best known setup on `main`: _config, experiment_. Next: _..._
+Current step: 1. corpus golden (2026-12-15). Best known setup on `main`: 없음(아직 실행 없음). Next: 골든셋 소유자 검토, judge 프롬프트와 `configs/baseline.yaml`.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
 | Task | Step | Owner (GitHub) | Status | Branch / PR | Updated |
 |---|---|---|---|---|---|
-| | | | | | |
+| 1단계 데이터: `corpus/pages.jsonl`, 골든셋 194+40, dev/test 분할 | 1 | MumuKim0212 | in review | `main` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
 
@@ -32,18 +32,40 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-14: 소유자 결정. 도메인은 한국 법령(KoBLEX + 법령 코퍼스), 질문은 KoBLEX에 직접 작성한 답변 불가 질문을 더함, 제공자는 Gemini(API 키는 `.env`), 마감 2026-12-30, 보고서는 한국어. 이유: 근거 조문 라벨과 큰 법령 코퍼스가 있는 한국어 데이터 중 가장 적합(`notes/02-data-candidates.md`).
 - 2026-12-14: 코퍼스 범위는 63개 법령, 8,250조(`corpus/scope_v1_laws.tsv`)이고 모든 시스템이 같은 범위를 쓴다. 남는 KoBLEX 질문은 194개. 이유: 15%를 넘기면 질문은 거의 늘지 않고 추출 비용만 는다(`notes/04-budget-estimate.md`).
 - 2026-12-14: 예산 상한 USD 35, USD 30에서 멈추고 보고. 이유: 처음에 원한 USD 20으로는 추출 카드 두 개(004, 005)를 같은 범위에서 비교하기 어렵다(추정, 파일럿에서 재확인).
+- 2026-12-15: labkit의 `page`는 조(條) 하나로 한다(법령별 1, 2, ... 코퍼스 순서, 조→페이지 대응은 `corpus/page_map.tsv`). 이유: 정답 라벨이 조·항 단위이고 labkit은 정수 페이지가 필요하며 `43조의2` 같은 조 번호는 정수가 아니다. 항·호는 페이지 안의 줄이고, 청크는 페이지를 넘지 않는다.
+- 2026-12-15: 시스템 코드는 템플릿 커밋 `c245969`에서 가져왔다(`README.md`).
+- 2026-12-15: 골든 `set`을 근거 문맥 수(`hop<n>`)가 아니라 정답 조의 서로 다른 수(`art<n>`)로 정하고 같은 시드로 다시 층화해 분할했다(PLAN §2). 이유: 페이지가 곧 조라서 같은 조의 두 항이 근거인 질문은 대상 페이지가 하나뿐이다. 처음 라벨에서는 dev hop2 53개 중 13개, hop3 20개 중 2개가 그런 질문이었고, 조 사이 연결이 필요 없는 질문이 다중 홉 유형에 섞여 H1·H2·H5의 유형별 결과를 흐렸을 것이다. 평가된 실행이 하나도 없는 때(2026-12-15)에 바꿨고 문항의 내용은 그대로이며 `set`과 `split`만 달라졌다. 이전 분할(dev 118 / test 116)은 쓰이지 않았다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
 
 ### 1.1 Extraction check
-_What you found (pages, kinds of damage), what you did about each._
+
+원본은 PDF가 아니라 KoBLEX 법령 코퍼스(parquet, 233,544행, 행 하나가 조 머리·항·호·편장절 제목 하나)이므로 OCR·표 문제는 없다. 변환은 `scripts/make_pages.py`(질문 파일은 읽지 않음). 결과: 63개 법령, 8,250페이지(조), 2,994,647자, 페이지 중앙값 194자, p90 832자, 최대 11,908자, 빈 페이지 0.
+
+| 발견 | 범위 | 조치 |
+|---|---|---|
+| 법령 전체가 코퍼스에 두 번 이상 들어 있음(같은 내용의 블록 반복) | 범위 안 4개: 조세범 처벌법, 형의 집행 및 수용자의 처우에 관한 법률, 공직선거법(각 2회), 소송촉진 등에 관한 특례법(3회) | 반복 블록이 첫 블록과 같음을 확인하고 첫 블록만 쓴다. 다르면 스크립트가 멈춘다 |
+| 편·장·절·관 제목 행이 제목 없는 다음 조 번호로 키가 붙어 있음(`민법 840조` → `제2관 재판상 이혼`) | 6,175행(전체 코퍼스) | 코퍼스가 붙인 대로 그 조 페이지의 첫 줄에 둔다. 검색에는 해가 적고 규칙 기반 온톨로지의 장·절 구간으로 쓸 수 있다 |
+| 조 번호가 정수가 아님(`43조 2` = 제43조의2) | 범위 안 다수 | 페이지는 순번, `page_map.tsv`에 `43조의2`로 기록 |
+| 제목 없는 조 | 474개: 삭제된 조 434(`제104조의2 삭제 <1988.12.31>`), 제목 없는 옛 법령 조문 40(귀속재산처리법 등) | 그대로 둔다. 건축사법 제42조는 본문 없이 `제42조`만 있다(원문 확인 필요, 질문과 무관) |
+| 항 행에는 호가 없고 호가 별도 행 | 전체 | 조의 모든 행을 순서대로 줄로 이어 붙이므로 페이지에는 호까지 있다. KoBLEX 근거 문맥 중 31개는 항과 호를 한 덩어리로 담고 있어 근거 인용은 줄 단위로 나눈다 |
+
 
 ### 1.2 Golden set
-_Sources, counts per set and split, the seed, review findings. Pointer to golden/review_log.md._
+
+- `golden/golden.jsonl`(`scripts/make_golden.py`): KoBLEX 226개 중 정답 조문이 모두 범위 안인 194개(밖 32개). 질문은 `background` + 빈 줄 + `question`, `set`은 정답 조의 서로 다른 수로 `art1` 79 / `art2` 84 / `art3` 31(KoBLEX 근거 문맥 수로는 48 / 106 / 40, 항목의 `n_contexts`). `targets`는 조 페이지(같은 조 안의 두 항은 페이지 하나), `evidence`는 문맥의 줄.
+- `golden/unanswerable.jsonl`(`scripts/make_unanswerable.py`): 직접 작성한 답변 불가 40개, `set: unanswerable`, `expected_behavior: abstain`. 종류: 범위 밖 법령 16(근접 오답: 주택 vs 상가건물 임대차, 도로교통법 vs 그 시행령 등), 삭제 조문 7(간통, 영아살해 등), 범위 안 법령이 시행령·고시·조례에 맡긴 사실 17. 시스템 결과 없이 코퍼스와 일반 법률 지식으로 썼다. 각 질문의 핵심어로 코퍼스를 검색해(`--probe`) 걸린 페이지를 읽고, 답이 있는 4개(공직선거법 선거비용제한액 산식, 국가배상법 장해배상 산식, 농지법 이행강제금 25%, 세무사법 보수교육 8시간)는 다른 질문으로 바꿨다.
+- 분할: 시드 20261215, KoBLEX는 `set`별, 답변 불가는 종류별로 섞어 앞의 절반(올림)을 dev. dev 119(art1 40, art2 42, art3 16, 답변 불가 21) / test 115(39, 42, 15, 19). 2026-12-15 고정, 시스템 실행 전.
+- `labkit golden-check`: 234개, 문제 0. KoBLEX 오류 2건은 코드로 고치고 항목 `note`와 `golden/review_log.md`에 기록.
+- 남은 검토(소유자): KoBLEX 정답의 원문 대조 표본, 질문이 단독으로 이해되는지, 답변 불가 40개가 정말 답이 없는지와 난이도.
 
 ### 1.3 Judge
-_Model, prompt version, why it differs from the answer models, how it was checked._
+
+- judge `rubric-v1`(`src/graphrag_ko/judge.py`), 모델 `gemini-3.6-flash`, 프롬프트 `prompts/judge_v1.md`, 0..2점. 답변 모델 `gemini-3.5-flash-lite`와 다르다(`labkit check` 4번 통과).
+- `judge_v1.md`는 템플릿 시작 버전을 법령용으로 고쳤다(2026-12-15, 첫 채점 전이라 제자리 수정, 헤더에 사유). 핵심 변경은 추가 진술의 규칙이다. 템플릿 판은 "참조 답과 근거가 뒷받침하지 않는 주장"을 근거 없음으로 감점했는데, judge는 시스템이 본 문맥을 보지 못한다. 이웃 조문이나 그래프 확장으로 문맥이 늘어난 시스템이 참조 답에 없는 맞는 법적 설명을 덧붙이면 감점되어 그래프·이웃 카드에 불리하다. 그래서 참조 답이나 근거와 모순될 때만 오류로 본다. 대가는 모순되지 않는 환각 사실을 잡지 못하는 것이다(감수). 핵심 사실에 법령명·조·기간·금액·벌칙 종류·요건·행위자를 명시했고, 근거로 든 법령·조가 참조 답과 다르면 오류로 본다.
+- `answer_v1.md`도 법령용으로 고쳤다(2026-12-15, 첫 실행 전): 다른 법령과 시행령·시행규칙은 해당 법령의 답이 아니고, 시행령 등에 위임만 한 조문과 삭제된 조문은 그 내용을 말하지 않으며, 여러 조문이 필요한 질문은 4문장 안팎까지 쓰고, 조문이 보이면 법령명과 조를 적는다. **주의**: 위임·삭제 규칙은 일반적인 법령 읽기 규칙이지만 직접 쓴 답변 불가 질문(test 절반 포함) 중 그런 종류가 있고 같은 사람이 썼다. 모든 시스템이 같은 프롬프트를 쓰므로 비교는 공정하지만 답변 불가 기권률은 그만큼 높게 나올 수 있고, 반대로 답할 수 있는 질문에서 과잉 기권이 늘 수 있다. 2단계에서 유형별 결과로 확인한다. 출처 표시의 `p.<번호>`는 조 번호가 아니라 법령 안 순번이다(템플릿 코드의 `format_context`; 사용자에게 보이는 출처가 어색한 문제로 남겨 둔다).
+- judge를 사람 판정과 대조하지 않았다. 첫 smoke 실행 뒤에 dev 15~20문항을 직접 채점해 비교한다.
 
 ## 2. Baseline
 
