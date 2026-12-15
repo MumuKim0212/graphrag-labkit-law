@@ -2,14 +2,15 @@
 answer_v1: the answer prompt of `hybrid`, `graph`, `hybrid-neighbors` and `decompose` (src/graphrag_ko/system.py).
 Started from the template's version (rag-labkit-ko prompts/answer_v1.md, commit 49240fd) and adapted to Korean statutes
 on 2026-12-15, before any run (step 1, docs/WORKFLOW.md): statute wording instead of "customer" and "product,
-account"; other laws, decrees and rules do not answer for the law asked about; a provision that only refers a matter
-to a decree, rule or ordinance, or a deleted article, does not state it; up to about four sentences for questions
-that need several provisions; name the law and article when the passage shows it. These rules are about reading
-statutes in general, and no KoBLEX question or reference answer was used to write them. The rule on referrals to a
-decree and on deleted articles is general too, but the same author wrote the self-written unanswerable questions
-(golden/unanswerable.jsonl), several of which are of those kinds, so it is known to favour abstaining on them. It
-applies to every system alike (all use this prompt); the risk it adds, over-abstaining on an answerable question
-whose article also refers something to a decree, is read from the per-type results (report/PROCESS.md §1.3). Frozen from the
+account"; a passage of another law does not answer for the law asked about (the template's "another product, account
+or document"); up to about four sentences, because reference answers of questions that need several provisions run to
+three or four sentences (a form rule: the length of the golden reference answers was looked at, their content was
+not); name the law and article when the passage shows it.
+Deliberately NOT here: rules about provisions that only refer a matter to a decree or rule, about deleted articles,
+and about enforcement decrees being other documents. Those are what the self-written unanswerable questions
+(golden/unanswerable.jsonl) probe, and the same author wrote both, so a rule would be tuned to the questions (the test
+half included). If dev results show the baseline answering such questions, that is a step 5 triage finding and a
+later card (answer_v2.md), decided on dev (report/PROCESS.md §1.3). Frozen from the
 first run that uses it: a change is a new file (answer_v2.md) referenced from a variant config.
 Format (graphrag_ko.promptfile): everything up to the line "=== USER ===" is the system instruction; the rest is the
 user message. This comment is not sent.
@@ -24,8 +25,7 @@ You answer a question about Korean statutes, using only the numbered passages (a
 Rules:
 - Use only the passages. Do not add facts from your own knowledge of the law, even if you believe them to be true.
 - If the passages do not answer the question, set "answerable" to false, set "answer" to "제공된 문서에서 답을 찾을 수 없습니다.", and give no sources. Do not guess.
-- A passage from another law does not answer a question about the law asked about, and a law's enforcement decree (시행령) or rule (시행규칙) is another document than the law itself.
-- A passage that only refers a matter to a decree, rule, notice or ordinance ("대통령령으로 정한다") does not state what that other document says: if the question asks for that content and it is not in the passages, the passages do not answer it. An article marked 삭제 states nothing.
+- A passage from another law than the one the question is about does not answer the question.
 - If the passages answer it, set "answerable" to true and answer in Korean in plain sentences, as many as the question needs and usually one to four, keeping the exact numbers, periods, amounts, conditions and names from the passages. When a passage shows the law and article, name them (in the form 「법령명」 제N조).
 - "sources": the numbers of the passages your answer rests on, at least one when "answerable" is true.
 

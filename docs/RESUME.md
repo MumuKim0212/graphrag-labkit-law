@@ -18,13 +18,13 @@ Keep guide comment in place after editing.
   - `golden/unanswerable.jsonl` (`scripts/make_unanswerable.py`): 40 self-written questions (out_of_scope_law 16 / deleted_article 7 / missing_fact 17).
   - Split: seed 20261215, stratified; dev 119 (art1 40, art2 42, art3 16, unanswerable 21) / test 115 (39, 42, 15, 19).
   - `labkit golden-check`: 0 problems. Two KoBLEX evidence errors are fixed in code and logged in `golden/review_log.md`.
-- Prompts adapted to statutes before any run: `prompts/answer_v1.md`, `prompts/judge_v1.md` (reasons in `report/PROCESS.md` §1.3: the judge penalises a contradiction only, not an unsupported extra statement; the answer prompt tells the model that a referral to a decree and a deleted article state nothing).
+- Prompts adapted to statutes before any run: `prompts/answer_v1.md`, `prompts/judge_v1.md` (reasons in `report/PROCESS.md` §1.3: the judge penalises a contradiction only, not an unsupported extra statement; the answer prompt has no rule about referrals to a decree or deleted articles on purpose: those are probed by the self-written unanswerable questions, so a baseline failure there is a step 5 finding and a later card).
 - `configs/baseline.yaml`: `hybrid`, max_chars 400, k 5, pool 20, gemini-embedding-2 768, answer gemini-3.5-flash-lite, judge gemini-3.6-flash. The system builds; the index is not built yet.
 
 ## Next (3)
 1. Owner:
    - review the golden set: sample KoBLEX answers against the statutes; check that questions stand alone; check that the 40 unanswerable questions are truly unanswerable and hard enough;
-   - read the two adapted prompts and `report/PROCESS.md` §1.3 (the judge no longer penalises extra statements that contradict nothing; the answer prompt may raise abstention on the unanswerable set);
+   - read the two adapted prompts and `report/PROCESS.md` §1.3 (the judge no longer penalises extra statements that contradict nothing; the answer prompt is deliberately plain, so the baseline may answer some `missing_fact` questions);
    - confirm PLAN and the cost cap, then approve step 1.
 2. Step 2:
    - add `.env` with `GEMINI_API_KEY`;
