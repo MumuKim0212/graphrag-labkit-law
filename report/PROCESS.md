@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 카드 002 병합, 거절 완화 프롬프트 카드(소유자 요청).
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 거절 완화 프롬프트 카드 003(소유자 요청).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -24,7 +24,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 2단계 베이스라인: 인덱스 구축, dev 실행·채점·평가 | 2 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 3단계 노이즈: 베이스라인 재실행, 재채점 | 3 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 4단계 대리 지표 | 4 | MumuKim0212 | done | `main` | 2026-12-15 |
-| 카드 002 closed-book 대조군 | 6 | MumuKim0212 | in progress | `MumuKim0212/002-closed-book` | 2026-12-15 |
+| 카드 002 closed-book 대조군 | 6 | MumuKim0212 | done | `MumuKim0212/002-closed-book` | 2026-12-15 |
 | 5단계 triage (`dev_001_k10`) | 5 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
@@ -165,6 +165,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 | Card | Experiment | Change | Proxy / score vs compare_to | Gates | Decision | Date |
 |---|---|---|---|---|---|---|
 | 001 | `dev_001_k10` | `retrieval.k` 5 → 10 | target_recall 0.808 → 0.905 (+21/−0); 점수 0.685 → 0.811 (+22/−2, 95% CI [0.071, 0.185]), 비용 1.497배 | 통과 (순증 21, headroom 20, 노이즈 7) | 채택 (henry, 2026-12-15) | 2026-12-15 |
+| 002 | `dev_002_closed_book` | 검색 없음(`closed_book`), 대조군 | 점수 0.811 → 0.496 (+14/−58, 95% CI [−0.424, −0.206]); 답할 수 있는 98문항 중 완전 정답 42; 답변 불가 21문항 중 18문항에 답함 | n/a (답변 단계 변경) | 대조군, 채택 안 함 (henry, 2026-12-15) | 2026-12-15 |
 
 ### 6.2 Adopted chain
 
@@ -207,3 +208,4 @@ Every batch of model calls, so total cost and call counts can be audited.
 | 2026-12-15 | 노이즈 (a) `dev_000_baseline_r2` 실행·채점 | 119 | 119 | 119 | 0.2099 | 13,670 |
 | 2026-12-15 | 노이즈 (b) `dev_000_baseline__regrade1` 재채점 | 0 | 119 | 0 | 0.1352 | 13,789 |
 | 2026-12-15 | 카드 001 `dev_001_k10_retrieval` + `dev_001_k10` (smoke 1 포함) 실행·채점 | 120 | 119 | 239 | 0.2530 | 14,267 |
+| 2026-12-15 | 카드 002 `dev_002_closed_book` (smoke 1 포함) 실행·채점 | 120 | 119 | 0 | 0.1864 | 14,506 |

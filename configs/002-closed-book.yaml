@@ -1,0 +1,11 @@
+base: 001-k10.yaml                      # change to the last adopted config (report/PROCESS.md §6.2)
+name: 002_closed_book
+card: experiments/002-closed-book.md
+description: 'closed-book 대조군: 검색 없이 답하기'
+# compare_to: dev_000_baseline    # the experiment of the chain this builds on
+
+# Only the keys this card changes go below: one change per card.
+compare_to: dev_001_k10
+system: closed_book
+answer:
+  prompt: prompts/closed_book_v1.md
