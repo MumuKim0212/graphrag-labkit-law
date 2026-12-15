@@ -7,22 +7,19 @@ Keep guide comment in place after editing.
 # RESUME (2026-12-15)
 
 ## State
-- Steps 1 and 2 approved by the owner (2026-12-15). Step 3 (noise) is current. Commit only when the owner asks; no `Co-Authored-By` line. No remote yet.
-- Branch: `main`. Template code at `7b15de5` (template `c245969`); data and prompts after it. The baseline ran on `e5571f1` (clean).
-- Data (git-ignored outputs): `corpus/pages.jsonl` 8,250 article pages; `golden/golden.jsonl` 194 KoBLEX + `golden/unanswerable.jsonl` 40 self-written. Dev 119 (art1 40, art2 42, art3 16, unanswerable 21) / test 115. Details in `report/PROCESS.md` §1.
-- Index: `out/index/229d294c8f/default`, 12,954 chunks, $0.4706 (build.json).
-- Baseline `dev_000_baseline` (`report/PROCESS.md` §2):
-  - correctness_mean 0.685, fully_correct 63.9%, target_recall 0.808;
-  - by set: art1 0.825 / art2 0.560 / art3 0.250 / unanswerable 1.000;
-  - 30 of 98 answerable questions abstained, 25 of them with a target article missing from the context. Multi-article retrieval is the main loss (a guess until step 5);
-  - $0.000626 per question; the run and grading cost $0.21.
-- Spent so far: $0.68 of the $30 cap (ledger §10).
-- `results/dev_000_baseline/runs.jsonl` is left uncommitted: it holds KoBLEX question text and statute text (the pool), which `.gitignore` keeps out of git. The owner decides.
+- Steps 1 and 2 approved. Step 3 (noise): 3 of 3 criteria claimed, waiting for the owner. Commit only when the owner asks; no `Co-Authored-By` line. No remote yet.
+- Working tree is on branch `MumuKim0212/001-k10`, nothing committed there. Uncommitted: step 3 (PROCESS §3, `report/state.yaml`, `results/dev_000_baseline_r2/`, `grades__regrade1.jsonl`) belongs on `main`; card 001 (card, config, `results/dev_001_k10*`) belongs on the branch. PROCESS, RESUME and `results/SUMMARY.md` hold both.
+- Data and index unchanged: `report/PROCESS.md` §1 and §2. Index `out/index/229d294c8f/default`.
+- Noise: (a) 7 of 119, (b) 3 of 119; use `--noise 7`. The unchanged rerun scored +0.021.
+- Proxy: `target_recall` (r 0.707). The card 001 direction check has 0 opposite.
+- Card 001 (k 5 to 10, run before steps 4 and 5 at the owner's request, PROCESS §0): 0.685 to 0.811, +22/-2, 1.497x cost, 21/21 abstentions kept. All criteria met; the owner has not decided.
+- Spent: $1.28 of the $30 stop line (ledger §10).
+- `results/*/runs.jsonl` is not committed: it holds KoBLEX questions and statute text. The owner decides.
 
 ## Next (3)
-1. Step 3 (noise): repeat the unchanged baseline config (allowed without a card) as `docs/steps/03-noise.md` says; the index is reused.
-2. The `k` card the owner asked for (2026-12-15), then the closed-book control card.
-3. Step 5 later: sort the 30 false abstentions (25 missing a target, 5 with all targets present) and the art2/art3 losses.
+1. Owner: approve step 3; adopt or reject card 001 (then PROCESS §6.2 and the next `base:` change); say whether the 1.5x cost cap stays relative to the first baseline, since k 10 already uses it up.
+2. Closed-book control card (planned in PLAN §3.1 and ONTOLOGY §1, not run yet): an answer-step card, gates `n/a`; adapt `configs/examples/closed-book.yaml` and read `prompts/closed_book_v1.md` first.
+3. Finish step 4 (the numbers are in PROCESS §4) and step 5 (read the failures; only a code-based split exists).
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.
