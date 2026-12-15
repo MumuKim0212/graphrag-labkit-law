@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 카드 004 이웃 확장, 그다음 규칙 기반 그래프, 질문 분해(§0).
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 카드 005 규칙 기반 그래프, 그다음 질문 분해(§0).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -28,6 +28,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 5단계 triage (`dev_001_k10`) | 5 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 카드 003 거절 완화 프롬프트 (answer_v2) | 6 | MumuKim0212 | done | `MumuKim0212/003-answer-partial` | 2026-12-15 |
 | 카드 004 이웃 청크 확장 (비그래프 대조군) | 6 | MumuKim0212 | done | `MumuKim0212/004-neighbors` | 2026-12-15 |
+| 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | in progress | `MumuKim0212/005-graph-rules` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
