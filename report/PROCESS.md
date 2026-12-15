@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 거절 완화 프롬프트 카드 003(소유자 요청).
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 카드 004 이웃 확장, 그다음 규칙 기반 그래프, 질문 분해(§0).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -47,7 +47,9 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-15: 소유자 결정. `results/*/runs.jsonl`은 커밋하지 않는다(`.gitignore`). 이유: KoBLEX 질문 원문(CC BY-NC 4.0)과 조문 원문(재배포 미확인)이 들어 있고, 골든 파일과 코퍼스도 같은 이유로 커밋하지 않는다. `results/README.md`의 "runs.jsonl은 커밋"에서 벗어나며, 답변 기록은 각자의 `out/runs.db`에만 남는다.
 - 2026-12-15: 소유자 결정. 카드 001(k 5 → 10)을 채택한다. 이후 카드는 `base: 001-k10.yaml`, `compare_to: dev_001_k10`. 이유: 카드 §3의 기준을 모두 충족했다(순증 20, 95% CI [0.071, 0.185], 비용 1.497배, 답변 불가 거절 21/21).
 - 2026-12-15: 소유자 결정. 비용 상한(질문당 답변 USD ≤ 1.5배, p90 ≤ 2배)은 계속 `dev_000_baseline` 기준이다. k 10이 상한을 거의 다 써서(1.497배), 컨텍스트를 더하는 카드(이웃 확장, 그래프 확장, 질문 분해)는 **답변 단계에 넘기는 청크 수를 10으로 맞춰** 비교한다: 예를 들어 `retrieval.k` 7 + `expansion.max_units` 3, 질문 분해는 `max_units` 10. 이유: 같은 청크 수에서 비교해야 이득이 컨텍스트 양이 아니라 무엇을 넣었는지에서 왔다고 말할 수 있고, 비용도 상한 안에 남는다. 이런 카드는 `k`와 확장을 함께 바꾸므로 "변경 하나"는 "10개 중 일부를 확장으로 채움"으로 본다.
-- 2026-12-15: 소유자 결정. 5단계 triage 뒤 다음 카드로 거절 완화 답변 프롬프트(카드 003, `answer_v2.md`)를 먼저 한다. PLAN §3.2와 `docs/WORKFLOW.md` Project deviations에 추가했다(결과 전). 이유: 실패 28문항 중 18문항이 거절이고 그중 13문항은 근거가 일부 또는 전부 있었다(§5). 비용 상한은 그대로 둔다. 답을 더 많이 하면 출력 토큰이 늘어 상한(1.5배)을 조금 넘을 것으로 예상된다(카드 §1).
+- 2026-12-15: 소유자 결정. 5단계 triage 뒤 다음 카드로 거절 완화 답변 프롬프트(카드 003, `answer_v2.md`)를 먼저 한다. PLAN §3.2와 `docs/WORKFLOW.md` Project deviations에 추가했다(결과 전). 이유: 실패 28문항 중 17문항(처음에 18로 잘못 적음)이 거절이고 그중 13문항은 근거가 일부 또는 전부 있었다(§5). 비용 상한은 그대로 둔다. 답을 더 많이 하면 출력 토큰이 늘어 상한(1.5배)을 조금 넘을 것으로 예상된다(카드 §1).
+- 2026-12-15: 소유자 결정. 채택 비용 상한 중 질문당 답변 USD를 `dev_000_baseline`의 1.5배에서 **2배**(≤ $0.001252)로 바꾼다. p90 지연(≤ 2배, 4.04초)은 그대로다. 이유: 채택된 k 10이 이미 1.497배라 청크 수가 같은 변형도 토큰 수의 우연한 차이로 상한을 넘을 수 있다. 카드 001~003의 결과를 본 뒤이지만 다음 카드(004)의 결과를 보기 전에 바꿨고, 카드 004부터 적용한다. 카드 003의 판정은 바뀌지 않는다(순증이 노이즈 안). 답변에 넘기는 청크 수를 10으로 맞추는 규칙도 그대로다.
+- 2026-12-15: 소유자 결정. 다음 순서: 이웃 조문 확장(비그래프 대조군) → 규칙 기반 그래프 → 질문 분해(7단계). 조 단위 문맥 카드는 비용 때문에 미룬다(§5). 이웃 확장과 규칙 기반 그래프는 겨냥하는 실패가 각각 4문항으로 노이즈 7보다 작아 게이트에서 멈출 수 있고, 그 경우 그 사실을 결과로 기록한다. 질문 분해는 비용이 상한을 넘더라도 그래프의 비교 대상(H6)으로 실행한다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
@@ -149,7 +151,7 @@ _Config, experiment name, dev n, headline numbers, cost per question._
 
 겹치는 표시(버킷과 별개, `docs/ONTOLOGY.md` §6):
 - 거절: 28문항 중 17문항이 거절이다. 검색 누락 16문항 중 8문항은 정답의 일부가 컨텍스트에 있었는데도 전체를 거절했다(qa_125_2hop_226, qa_26_2hop_104_rand, qa_602_2hop_910, qa_102_3hop_175, qa_352_3hop_554, qa_366_3hop_580, qa_493_3hop_773, qa_550_3hop_837). 과잉 거절 5문항과 합치면 13문항이다.
-- Hop missed(정답 조문 일부만 컨텍스트에): 12문항(qa_125, qa_421, qa_102_3hop_175, qa_209, qa_366, qa_493, qa_26, qa_602, qa_653, qa_352, qa_550, qa_608).
+- Hop missed(정답 조문 일부만 컨텍스트에): 13문항(qa_125, qa_421, qa_102_3hop_175, qa_209, qa_366, qa_493, qa_26, qa_602, qa_653, qa_352, qa_550, qa_608, qa_74; 처음에 qa_74를 빠뜨려 12로 적음).
 - Link not followed(빠진 조문과 들어온 조문 사이에 본문의 명시적 참조가 있음): 4문항. qa_26_2hop_104_rand(185조 "제177조의 규정을 위반한 자"), qa_102_3hop_175(형법 229조 "제225조 내지 제228조의 죄에 의하여 만들어진"), qa_352_3hop_554(47조 "제26조제1항을 위반한 자"), qa_608_3hop_919(퇴직급여법 2조 "「근로기준법」 제2조제1항제6호에 따른 평균임금"). 앞의 셋은 빠진 벌칙 조문이 들어온 조문을 가리키는 역방향 참조다. dev의 다중 조문 58문항 전체에서 정답 조문 사이에 명시적 참조가 있는 문항은 13문항(22%)이고, 그중 8문항은 k10이 이미 완전히 맞혔다(`scratch/tools/links.py`, 정규식 근사).
 - Parametric answer(closed-book 완전 정답, 카드 002): 10문항(qa_104_3hop_182, qa_125_2hop_226, qa_244_2hop_400, qa_273_2hop_431, qa_2_1hop_4, qa_366_3hop_580, qa_368_2hop_584, qa_493_3hop_773, qa_602_2hop_910, qa_62_1hop_94). 답할 수 있는 dev 98문항 전체로는 42문항이다.
 - 청크 경계: 답에 필요한 문장이 조문의 다른 청크에 있거나 청크 경계에서 잘린 경우가 있다(qa_14, qa_215, qa_102_2hop_400_rand의 "3. 오존(O3)"가 두 청크에 걸침).
