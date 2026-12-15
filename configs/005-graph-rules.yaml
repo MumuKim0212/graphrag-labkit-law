@@ -1,0 +1,20 @@
+base: 001-k10.yaml                      # the last adopted config (report/PROCESS.md §6.2)
+name: 005_graph_rules
+card: experiments/005-graph-rules.md
+description: 규칙 기반 참조 그래프 확장 (BFS 1홉, 양방향)
+
+# Only the keys this card changes go below: one change per card.
+compare_to: dev_001_k10
+system: graph
+graph:
+  ontology: ontology/v1.yaml
+  builder: rules                # no model call
+retrieval:
+  k: 7
+expansion:
+  max_units: 3                  # 7 + 3 = 10 units, the size of dev_001_k10 and 004
+  seed_rest: false              # a seed article's other chunks would take all 3 slots in 71 of 119 dev questions
+  hops: 1
+  fan_out: 1                    # one article per seed, best seed first, so one seed cannot take all slots
+  direction: both               # 3 of the 4 targeted links point back at the retrieved article
+  relations: [overrides, applies, refers_to]
