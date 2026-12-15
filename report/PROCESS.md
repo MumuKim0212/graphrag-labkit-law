@@ -29,6 +29,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 003 거절 완화 프롬프트 (answer_v2) | 6 | MumuKim0212 | done | `MumuKim0212/003-answer-partial` | 2026-12-15 |
 | 카드 004 이웃 청크 확장 (비그래프 대조군) | 6 | MumuKim0212 | done | `MumuKim0212/004-neighbors` | 2026-12-15 |
 | 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | done | `MumuKim0212/005-graph-rules` | 2026-12-15 |
+| 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | in progress | `MumuKim0212/006-decompose` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
