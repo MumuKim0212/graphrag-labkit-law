@@ -14,13 +14,15 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 1. corpus golden (2026-12-15). Best known setup on `main`: 없음(아직 실행 없음). Next: 골든셋 소유자 검토, judge 프롬프트와 `configs/baseline.yaml`.
+Current step: 3. noise (2026-12-15). Best known setup on `main`: `dev_000_baseline` (dev 119, correctness_mean 0.685). Next: 3단계 노이즈 실행, 그다음 k 카드(소유자 요청).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
 | Task | Step | Owner (GitHub) | Status | Branch / PR | Updated |
 |---|---|---|---|---|---|
-| 1단계 데이터: `corpus/pages.jsonl`, 골든셋 194+40, dev/test 분할 | 1 | MumuKim0212 | in review | `main` | 2026-12-15 |
+| 1단계 데이터: `corpus/pages.jsonl`, 골든셋 194+40, dev/test 분할 | 1 | MumuKim0212 | done | `main` | 2026-12-15 |
+| 2단계 베이스라인: 인덱스 구축, dev 실행·채점·평가 | 2 | MumuKim0212 | done | `main` | 2026-12-15 |
+| 3단계 노이즈: 베이스라인 재실행, 재채점 | 3 | MumuKim0212 | in progress | `main` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
 
@@ -35,6 +37,7 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-15: labkit의 `page`는 조(條) 하나로 한다(법령별 1, 2, ... 코퍼스 순서, 조→페이지 대응은 `corpus/page_map.tsv`). 이유: 정답 라벨이 조·항 단위이고 labkit은 정수 페이지가 필요하며 `43조의2` 같은 조 번호는 정수가 아니다. 항·호는 페이지 안의 줄이고, 청크는 페이지를 넘지 않는다.
 - 2026-12-15: 시스템 코드는 템플릿 커밋 `c245969`에서 가져왔다(`README.md`).
 - 2026-12-15: 골든 `set`을 근거 문맥 수(`hop<n>`)가 아니라 정답 조의 서로 다른 수(`art<n>`)로 정하고 같은 시드로 다시 층화해 분할했다(PLAN §2). 이유: 페이지가 곧 조라서 같은 조의 두 항이 근거인 질문은 대상 페이지가 하나뿐이다. 처음 라벨에서는 dev hop2 53개 중 13개, hop3 20개 중 2개가 그런 질문이었고, 조 사이 연결이 필요 없는 질문이 다중 홉 유형에 섞여 H1·H2·H5의 유형별 결과를 흐렸을 것이다. 평가된 실행이 하나도 없는 때(2026-12-15)에 바꿨고 문항의 내용은 그대로이며 `set`과 `split`만 달라졌다. 이전 분할(dev 118 / test 116)은 쓰이지 않았다.
+- 2026-12-15: 소유자 결정. 채택 비용 상한은 제안대로 확정한다: 질문당 답변 USD ≤ 베이스라인의 1.5배, p90 지연 ≤ 2배, 인덱스 구축 USD는 품질 옆에 보고하고 총예산으로 제한(`docs/WORKFLOW.md` Project facts). `report/PLAN.md`도 제안대로 확정했다. 이유: 결과가 하나도 없을 때 정해야 기준이 결과에 맞춰지지 않는다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
@@ -70,6 +73,24 @@ One bullet per decision, with its date and reason. A decision that changes later
 ## 2. Baseline
 
 _Config, experiment name, dev n, headline numbers, cost per question._
+
+- 실험: `dev_000_baseline` (2026-12-15), 설정 `configs/baseline.yaml` 그대로(changed = nothing), 커밋 `e5571f1`(clean), dev 119문항, `complete: true`, 오류 0.
+- 시스템: `hybrid` (kiwi 내용어 BM25 + gemini-embedding-2 768차원, RRF), 조문 페이지를 최대 400자 청크로 나눔(12,954청크, 400자 초과 문장 74개는 줄바꿈·공백에서 자름), pool 20 → k 5, 답변 1회 호출(gemini-3.5-flash-lite, `prompts/answer_v1.md`), 채점 rubric-v1(gemini-3.6-flash).
+- 인덱스: `out/index/229d294c8f/default`, 임베딩 12,954회 2,352,799 입력 토큰, $0.4706.
+
+| 세트 | n | correctness_mean (0–1) | fully_correct | status_ok | target_recall | all_targets_hit | citation_on_target |
+|---|---|---|---|---|---|---|---|
+| art1 (조문 1개) | 40 | 0.825 | 77.5% | 90.0% | 0.950 | 95.0% | 87.5% |
+| art2 (조문 2개) | 42 | 0.560 | 50.0% | 61.9% | 0.750 | 52.4% | 61.9% |
+| art3 (조문 3개) | 16 | 0.250 | 18.8% | 37.5% | 0.604 | 18.8% | 37.5% |
+| unanswerable | 21 | 1.000 | 100% | 100% | – | – | – |
+| 전체 | 119 | 0.685 | 63.9% | 74.8% | 0.808 | 64.3% | 68.4% |
+
+- 검색(답할 수 있는 98문항): page_hit@5 0.969, page_hit@1 0.755, MRR 0.846, evid@5 0.693, pool(20)에서 page_hit 1.000, pool_evid_full 0.684. 정답 조문 하나는 거의 늘 잡히지만, 두 번째·세 번째 조문이 k 5 안에 들지 못한다.
+- 비용: 답변 $0.0745(문항당 $0.000626, 1,512 토큰), smoke 1회분 낭비 $0.00097, 채점 $0.1355. 지연 p50 1.51초, p90 2.02초.
+- 상태: answered 68 / abstained 51. 답할 수 있는 98문항 중 30문항에서 답을 거절했다(art1 4, art2 16, art3 10). 그중 25문항은 정답 조문 중 하나 이상이 컨텍스트에 없었고, 5문항은 모두 있었는데도 거절했다. 답을 했지만 0점은 2문항이다. 미답변 21문항은 모두 거절해 맞았다.
+- 읽기(추정, 5단계 triage 전): 조문 수가 늘수록 점수가 떨어지는 주원인은 답변 단계가 아니라 다중 조문 검색이다. 그래프 확장(참조 조문 따라가기)이 노리는 지점과 맞는다. 자세한 원인 분류는 5단계에서 한다.
+- `results/dev_000_baseline/runs.jsonl`은 120행이다. smoke 실행 1행(`config.smoke: true`, qa_0_2hop_1_rand)이 함께 들어 있으며 점수에는 들어가지 않는다(labkit 설계, `results/README.md`).
 
 ## 3. Noise
 
@@ -139,4 +160,5 @@ Every batch of model calls, so total cost and call counts can be audited.
 
 | Date | Experiment / task | Answer calls | Judge calls | Embedding calls | USD | Cumulative calls |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 2026-12-15 | 베이스라인 인덱스 구축 (`229d294c8f`) | 0 | 0 | 12,954 | 0.4706 | 12,954 |
+| 2026-12-15 | `dev_000_baseline` smoke + dev 119 실행·채점 (질의 임베딩 120회 포함) | 120 | 119 | 120 | 0.2109 | 13,313 |
