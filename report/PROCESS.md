@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 4. proxy (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 4단계 확인, 5단계 triage(`dev_001_k10` 기준), closed-book 대조군 카드.
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 카드 002 병합, 거절 완화 프롬프트 카드(소유자 요청).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -23,6 +23,9 @@ Add or update your row before you start, and commit and push it so teammates see
 | 1단계 데이터: `corpus/pages.jsonl`, 골든셋 194+40, dev/test 분할 | 1 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 2단계 베이스라인: 인덱스 구축, dev 실행·채점·평가 | 2 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 3단계 노이즈: 베이스라인 재실행, 재채점 | 3 | MumuKim0212 | done | `main` | 2026-12-15 |
+| 4단계 대리 지표 | 4 | MumuKim0212 | done | `main` | 2026-12-15 |
+| 카드 002 closed-book 대조군 | 6 | MumuKim0212 | in progress | `MumuKim0212/002-closed-book` | 2026-12-15 |
+| 5단계 triage (`dev_001_k10`) | 5 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -123,25 +126,37 @@ _Config, experiment name, dev n, headline numbers, cost per question._
 
 ## 5. Triage
 
+대상: 채택 체인의 마지막 실험 `dev_001_k10`에서 완전 정답이 아닌 28문항(모두 답할 수 있는 문항; 답변 불가 21문항은 모두 맞음). 베이스라인이 아니라 k10을 쓴 이유는 다음 카드가 이 설정 위에서 비교되기 때문이다(§0). 문항마다 답, 컨텍스트 청크, 후보 20개, 판정 이유를 읽었다(2026-12-15). 분류는 같은 자료를 받은 별도 세션(에이전트, 내 분류를 보지 않음)이 독립적으로 한 번 더 했고, 28문항 중 23문항이 일치했다. 어긋난 5문항은 아래 "판정"에 적었다.
+
 | Bucket | n | Question IDs |
 |---|---|---|
-| Retrieval miss, gold in the pool | | |
-| Retrieval miss, gold not in the pool | | |
-| Evidence present, answer incomplete | | |
-| Over-abstention | | |
-| Answered an unanswerable question | | |
-| Data problem | | |
-| Evaluation error | | |
-| Ambiguous question | | |
+| Retrieval miss, gold in the pool | 8 | qa_62_1hop_94, qa_125_2hop_226, qa_421_2hop_650, qa_102_3hop_175, qa_209_3hop_360, qa_366_3hop_580, qa_493_3hop_773, qa_14_3hop_58_rand |
+| Retrieval miss, gold not in the pool | 8 | qa_244_2hop_400, qa_26_2hop_104_rand, qa_602_2hop_910, qa_653_2hop_987, qa_352_3hop_554, qa_550_3hop_837, qa_608_3hop_919, qa_215_2hop_820_rand |
+| Evidence present, answer incomplete | 4 | qa_102_2hop_400_rand, qa_279_3hop_1064_rand, qa_299_2hop_473, qa_5_2hop_8 |
+| Over-abstention | 5 | qa_250_2hop_955_rand, qa_2_1hop_4, qa_368_2hop_584, qa_104_3hop_182, qa_344_2hop_543 |
+| Answered an unanswerable question | 0 | |
+| Data problem | 2 | qa_145_2hop_559_rand, qa_74_3hop_116 |
+| Evaluation error | 1 | qa_273_2hop_431 |
+| Ambiguous question | 0 | |
 
-예비 분류(코드로만 나눔, 문항을 읽은 triage는 아직 아님, 2026-12-15): `dev_000_baseline`에서 완전 정답이 아닌 43문항. 조문이 여러 개인 질문은 `page_hit` 대신 정답 조문 전부를 기준으로 나눴다.
+판정(두 분류가 달랐던 문항):
+- qa_14_3hop_58_rand, qa_215_2hop_820_rand: 정답 조문 페이지는 컨텍스트에 있었지만, 답에 필요한 문장이 든 청크는 없었다(qa_14는 산지관리법 시행령 39조 ③이 후보 15위, qa_215는 공직선거법 59조 본문 청크가 후보 밖). 페이지 기준으로는 "답 불완전"이지만 고칠 곳은 검색이므로 검색 누락으로 셌다.
+- qa_74_3hop_116: 데이터 문제. 참조 답은 출국 신고 위반에 "1년 이하 징역 또는 500만원 이하 벌금"(50조)을 들지만, 코퍼스에서 43조의2 신고 위반은 52조 ①의 "300만원 이하의 과태료"다. 50조도 후보 밖이다.
+- qa_145_2hop_559_rand: 데이터 문제. 질문은 일반 "주식회사" 이사회를 묻는데 정답 조문은 신용보증기금법 15조의2(기금의 이사회)다. 상법은 코퍼스에 없어 거절이 타당하다.
+- qa_273_2hop_431: 평가 오류로 본다(다툼 있음). 답은 103조·104조로 두 계약 모두 무효라고 말했고, judge는 각 계약에 결론을 붙이지 않았다고 1점을 줬다. "답 불완전"으로 볼 수도 있다.
 
-- 빠진 조문이 모두 후보 20개 안에 있음 23: qa_102_3hop_175, qa_104_3hop_182, qa_125_2hop_226, qa_136_2hop_523_rand, qa_14_3hop_58_rand, qa_202_2hop_350, qa_209_3hop_360, qa_215_2hop_820_rand, qa_242_3hop_399, qa_279_3hop_1064_rand, qa_299_2hop_473, qa_366_3hop_580, qa_368_2hop_584, qa_401_2hop_619, qa_406_2hop_622, qa_421_2hop_650, qa_450_2hop_717, qa_493_3hop_773, qa_55_1hop_83, qa_5_2hop_8, qa_62_1hop_94, qa_633_2hop_954, qa_644_2hop_973
-- 빠진 조문 중 후보 20개에도 없는 것이 있음 8: qa_244_2hop_400, qa_26_2hop_104_rand, qa_352_3hop_554, qa_550_3hop_837, qa_602_2hop_910, qa_608_3hop_919, qa_653_2hop_987, qa_74_3hop_116
-- 정답 조문이 모두 컨텍스트에 있는데 거절 5: qa_145_2hop_559_rand, qa_192_2hop_334, qa_250_2hop_955_rand, qa_344_2hop_543, qa_49_2hop_75
-- 정답 조문이 모두 컨텍스트에 있는데 답이 불완전 7: qa_102_2hop_400_rand, qa_180_2hop_689_rand, qa_240_2hop_916_rand, qa_2_1hop_4, qa_422_3hop_653, qa_80_1hop_125, qa_85_1hop_135
+겹치는 표시(버킷과 별개, `docs/ONTOLOGY.md` §6):
+- 거절: 28문항 중 17문항이 거절이다. 검색 누락 16문항 중 8문항은 정답의 일부가 컨텍스트에 있었는데도 전체를 거절했다(qa_125_2hop_226, qa_26_2hop_104_rand, qa_602_2hop_910, qa_102_3hop_175, qa_352_3hop_554, qa_366_3hop_580, qa_493_3hop_773, qa_550_3hop_837). 과잉 거절 5문항과 합치면 13문항이다.
+- Hop missed(정답 조문 일부만 컨텍스트에): 12문항(qa_125, qa_421, qa_102_3hop_175, qa_209, qa_366, qa_493, qa_26, qa_602, qa_653, qa_352, qa_550, qa_608).
+- Link not followed(빠진 조문과 들어온 조문 사이에 본문의 명시적 참조가 있음): 4문항. qa_26_2hop_104_rand(185조 "제177조의 규정을 위반한 자"), qa_102_3hop_175(형법 229조 "제225조 내지 제228조의 죄에 의하여 만들어진"), qa_352_3hop_554(47조 "제26조제1항을 위반한 자"), qa_608_3hop_919(퇴직급여법 2조 "「근로기준법」 제2조제1항제6호에 따른 평균임금"). 앞의 셋은 빠진 벌칙 조문이 들어온 조문을 가리키는 역방향 참조다. dev의 다중 조문 58문항 전체에서 정답 조문 사이에 명시적 참조가 있는 문항은 13문항(22%)이고, 그중 8문항은 k10이 이미 완전히 맞혔다(`scratch/tools/links.py`, 정규식 근사).
+- Parametric answer(closed-book 완전 정답, 카드 002): 10문항(qa_104_3hop_182, qa_125_2hop_226, qa_244_2hop_400, qa_273_2hop_431, qa_2_1hop_4, qa_366_3hop_580, qa_368_2hop_584, qa_493_3hop_773, qa_602_2hop_910, qa_62_1hop_94). 답할 수 있는 dev 98문항 전체로는 42문항이다.
+- 청크 경계: 답에 필요한 문장이 조문의 다른 청크에 있거나 청크 경계에서 잘린 경우가 있다(qa_14, qa_215, qa_102_2hop_400_rand의 "3. 오존(O3)"가 두 청크에 걸침).
 
-Bottleneck chosen for step 6: _bucket, and why_
+Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 8 + 후보 밖 8)**. 두 버킷이 각각 8로 가장 크다. 고칠 수단이 갈린다:
+- 후보 안 8문항: k는 비용 상한(1.497배)에 닿아 더 늘릴 수 없다. 같은 청크 수 안에서 순서를 바꾸는 재순위화나 이웃 확장이 대상이다. 조 단위 문맥(PLAN 카드, H1)은 청크 경계 3문항을 겨냥하지만 비용 때문에 맞지 않는다: 지금의 10개 청크(평균 2,491자, 조문 약 9개)를 조 전체로 넓히면 평균 5,876자로 질문당 비용이 베이스라인의 약 2.5배가 되고, 상한 1.5배 안에는 조문이 약 4개만 들어가 다중 조문 질문에 불리하다(베이스라인 토큰 단가로 추정, 정답 라벨은 쓰지 않음).
+- 후보 밖 8문항: 4문항(qa_244, qa_653, qa_550, qa_608)은 정답 조문이 다른 법령에 있는 복합 질문이라 질문 분해(7단계)가 맞고, 명시적 참조로 닿는 문항은 3문항(qa_26과 qa_352는 역방향, qa_608은 다른 법령으로 가는 정방향)이다. 질문 분해는 질문마다 모델 호출이 하나 늘어 약 2.1배로 추정되므로 상한을 넘는다: 7단계 비교 대상으로 측정할 수는 있어도 기준 안에서 채택할 수는 없다.
+- 규칙 기반 그래프의 상한: "Link not followed"는 4문항으로 노이즈 7보다 작다. 그래프 카드(H2)는 dev에서 노이즈를 넘는 개선을 보이기 어렵다(H2의 예측과 같은 방향). 그래프 카드를 만든다면 링크를 양방향(역참조 포함)으로 따라가야 4문항을 모두 덮는다.
+- 과잉 거절(5 + 겹침 8)은 답변 단계 문제다. 프롬프트를 바꾸는 카드는 PLAN §3.2에 계획되어 있지 않으므로, 하려면 먼저 PLAN §3.2와 `docs/WORKFLOW.md` Project deviations에 넣어야 한다(소유자 결정).
 
 ## 6. Experiments
 
