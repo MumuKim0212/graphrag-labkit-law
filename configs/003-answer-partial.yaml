@@ -1,0 +1,10 @@
+base: 001-k10.yaml                      # change to the last adopted config (report/PROCESS.md §6.2)
+name: 003_answer_partial
+card: experiments/003-answer-partial.md
+description: 거절 완화 답변 프롬프트 (answer_v2)
+# compare_to: dev_000_baseline    # the experiment of the chain this builds on
+
+# Only the keys this card changes go below: one change per card.
+compare_to: dev_001_k10
+answer:
+  prompt: prompts/answer_v2.md
