@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 # 003: 거절 완화 답변 프롬프트 (answer_v2)
 
-Status: planned
+Status: answer run done
 Date: 2026-12-15
 Branch: `MumuKim0212/003-answer-partial` · Config: `configs/003-answer-partial.yaml`
 
@@ -53,14 +53,28 @@ Branch: `MumuKim0212/003-answer-partial` · Config: `configs/003-answer-partial.
 
 ## 6. Answer run (only if the gates passed)
 
-- Experiment name: _..._
-- Paired vs baseline: _B better N / A better N / same N, diff ±0.000, 95% CI [_, _]_
-- Tokens / latency vs baseline: _..._
-- LLM calls used: _answers __ + judge ___
+- Experiment name: `dev_003_answer_partial` (dev 119, complete, 오류 0; answered 92 / abstained 27, k10은 81 / 38)
+- Paired vs `dev_001_k10`: v2 better 13 / k10 better 8 / same 98, diff +0.029 (0.811 → 0.840), 95% CI [−0.013, 0.071]. 순증 5 < 노이즈 7.
+- Tokens / latency vs `dev_001_k10`: 질문당 $0.000986 (k10의 1.05배, `dev_000_baseline`의 1.575배, 상한 1.5배 초과), 2,526 토큰, p90 2.14초
+- LLM calls used: answers 120 (smoke 1 포함) + judge 119, 질의 임베딩 120, $0.2566
+
+| 세트 | n | 점수 k10 → v2 | fully_correct | 상태 일치 |
+|---|---|---|---|---|
+| art1 | 40 | 0.887 → 0.887 | 87.5% → 85.0% | 90.0% → 95.0% |
+| art2 | 42 | 0.798 → 0.809 | 71.4% → 66.7% | 88.1% → 95.2% |
+| art3 | 16 | 0.406 → 0.594 | 31.3% → 31.3% | 50.0% → 87.5% |
+| unanswerable | 21 | 1.000 → 1.000 | 100% → 100% | 100% → 100% |
+
+- 대상 14문항: 9문항이 올랐다. 2점이 된 문항 2(qa_2_1hop_4, qa_104_3hop_182), 0 → 1점 7(qa_125_2hop_226, qa_26_2hop_104_rand, qa_602_2hop_910, qa_102_3hop_175, qa_366_3hop_580, qa_493_3hop_773, qa_550_3hop_837). 그대로 4(qa_250_2hop_955_rand는 답했지만 0점, qa_368_2hop_584·qa_344_2hop_543·qa_352_3hop_554는 여전히 거절), qa_299_2hop_473은 1점 그대로.
+- 대상 밖에서 오른 문항 4: qa_273_2hop_431, qa_279_3hop_1064_rand, qa_608_3hop_919, qa_74_3hop_116.
+- 나빠진 8문항은 모두 2 → 1점이다. 그중 5문항(qa_406_2hop_622, qa_450_2hop_717, qa_59_2hop_90, qa_422_3hop_653, qa_498_3hop_782)은 컨텍스트에 있는 부분을 "문서에서 찾을 수 없다"고 답했다(judge 이유). qa_139_1hop_254는 결론 없이 법문만 제시했고, qa_240_2hop_916_rand·qa_197_2hop_752_rand는 요건 하나를 빠뜨렸다.
+- 답변 불가 21문항은 모두 거절했다(missing_fact 9문항 포함).
 
 ## 7. Decision and notes
 
-- Decision: _adopt / reject / inconclusive / below criteria, adopted by the owner_ · Approved by: _name, date_
-- Why, with question IDs: _..._
-- What the criteria missed, if anything: _..._
-- If `main` moved while this branch was open: _which cards merged meanwhile; "combined effect not measured" or the rerun against the new chain_
+- Decision: reject (채택 기준 미달) · Approved by: (소유자 결정 대기)
+- Why, with question IDs: §3의 세 조건을 어겼다. 순증 5 < 8, 95% CI [−0.013, 0.071]가 0을 포함, 질문당 $0.000986 > 상한 $0.000939. 답변 불가 거절(21/21)만 충족했다.
+- 무엇이 일어났나: 거절은 줄었다(답할 수 있는 문항의 거절 17 → 6, art3 상태 일치 50% → 88%). art3 점수는 0.406 → 0.594로 크게 올랐다(16문항이라 노이즈 안의 차이일 수 있음). 그러나 "어떤 부분을 문서가 다루지 않는지 밝혀라"는 규칙이, 다룬 부분까지 "찾을 수 없다"고 말하게 만들어 2점 문항 8개를 1점으로 떨어뜨렸다. 0 → 1점 이득과 2 → 1점 손실이 상쇄됐다.
+- What the criteria missed, if anything: 비용 상한은 §1에서 예상한 대로 넘었다(1.575배). 판정 결과는 비용 없이도 같다(순증이 노이즈 안).
+- 다음 후보(새 카드, 소유자 결정): 부분 답은 허용하되 "다루지 않는 부분을 밝혀라" 문장을 빼고 "모든 문단을 확인한 뒤 답하라"로 바꾼 `answer_v3.md`. 같은 dev로 프롬프트를 두 번 고치므로 dev에 맞춰질 위험이 있고, 비용 상한도 다시 걸린다.
+- If `main` moved while this branch was open: 해당 없음.

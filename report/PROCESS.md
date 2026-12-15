@@ -26,7 +26,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 4단계 대리 지표 | 4 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 카드 002 closed-book 대조군 | 6 | MumuKim0212 | done | `MumuKim0212/002-closed-book` | 2026-12-15 |
 | 5단계 triage (`dev_001_k10`) | 5 | MumuKim0212 | done | `main` | 2026-12-15 |
-| 카드 003 거절 완화 프롬프트 (answer_v2) | 6 | MumuKim0212 | in progress | `MumuKim0212/003-answer-partial` | 2026-12-15 |
+| 카드 003 거절 완화 프롬프트 (answer_v2) | 6 | MumuKim0212 | in review | `MumuKim0212/003-answer-partial` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -168,6 +168,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 |---|---|---|---|---|---|---|
 | 001 | `dev_001_k10` | `retrieval.k` 5 → 10 | target_recall 0.808 → 0.905 (+21/−0); 점수 0.685 → 0.811 (+22/−2, 95% CI [0.071, 0.185]), 비용 1.497배 | 통과 (순증 21, headroom 20, 노이즈 7) | 채택 (henry, 2026-12-15) | 2026-12-15 |
 | 002 | `dev_002_closed_book` | 검색 없음(`closed_book`), 대조군 | 점수 0.811 → 0.496 (+14/−58, 95% CI [−0.424, −0.206]); 답할 수 있는 98문항 중 완전 정답 42; 답변 불가 21문항 중 18문항에 답함 | n/a (답변 단계 변경) | 대조군, 채택 안 함 (henry, 2026-12-15) | 2026-12-15 |
+| 003 | `dev_003_answer_partial` | 답변 프롬프트 v1 → v2 (부분 답 허용, 거절 완화) | 점수 0.811 → 0.840 (+13/−8, 순증 5 < 노이즈 7, 95% CI [−0.013, 0.071]); 비용 $0.000986 (상한 초과); 답변 불가 21/21 거절 | n/a (답변 단계 변경) | 기준 미달, reject 제안 (소유자 결정 대기) | 2026-12-15 |
 
 ### 6.2 Adopted chain
 
@@ -211,3 +212,4 @@ Every batch of model calls, so total cost and call counts can be audited.
 | 2026-12-15 | 노이즈 (b) `dev_000_baseline__regrade1` 재채점 | 0 | 119 | 0 | 0.1352 | 13,789 |
 | 2026-12-15 | 카드 001 `dev_001_k10_retrieval` + `dev_001_k10` (smoke 1 포함) 실행·채점 | 120 | 119 | 239 | 0.2530 | 14,267 |
 | 2026-12-15 | 카드 002 `dev_002_closed_book` (smoke 1 포함) 실행·채점 | 120 | 119 | 0 | 0.1864 | 14,506 |
+| 2026-12-15 | 카드 003 `dev_003_answer_partial` (smoke 1 포함) 실행·채점 | 120 | 119 | 120 | 0.2566 | 14,865 |
