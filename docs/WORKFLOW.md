@@ -25,6 +25,7 @@ Fill in before step 1. Budget and cost cap are decided now, before any results e
 
 Project deviations from the steps below (also in `report/PROCESS.md` §0):
 - 2026-12-14: the eight steps are unchanged. `docs/ONTOLOGY.md` adds a graph and ontology layer: graph audit set (step 1), closed-book control card (step 2), build noise (step 3), extra triage buckets (step 5), an ontology and extraction-pilot track before the first graph card, and step 7 not skipped by default.
+- 2026-12-15: one more answer-step card beyond the closed-book control and step 7: a partial-answer prompt (`prompts/answer_v2.md`, card 003), decided by the owner after the step 5 triage and before its results (`report/PLAN.md` §3.2). It always gets an answer run; its gate lines say `n/a`.
 
 ## The eight steps
 

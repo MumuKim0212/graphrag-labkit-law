@@ -26,6 +26,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 4단계 대리 지표 | 4 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 카드 002 closed-book 대조군 | 6 | MumuKim0212 | done | `MumuKim0212/002-closed-book` | 2026-12-15 |
 | 5단계 triage (`dev_001_k10`) | 5 | MumuKim0212 | done | `main` | 2026-12-15 |
+| 카드 003 거절 완화 프롬프트 (answer_v2) | 6 | MumuKim0212 | in progress | `MumuKim0212/003-answer-partial` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -46,6 +47,7 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-15: 소유자 결정. `results/*/runs.jsonl`은 커밋하지 않는다(`.gitignore`). 이유: KoBLEX 질문 원문(CC BY-NC 4.0)과 조문 원문(재배포 미확인)이 들어 있고, 골든 파일과 코퍼스도 같은 이유로 커밋하지 않는다. `results/README.md`의 "runs.jsonl은 커밋"에서 벗어나며, 답변 기록은 각자의 `out/runs.db`에만 남는다.
 - 2026-12-15: 소유자 결정. 카드 001(k 5 → 10)을 채택한다. 이후 카드는 `base: 001-k10.yaml`, `compare_to: dev_001_k10`. 이유: 카드 §3의 기준을 모두 충족했다(순증 20, 95% CI [0.071, 0.185], 비용 1.497배, 답변 불가 거절 21/21).
 - 2026-12-15: 소유자 결정. 비용 상한(질문당 답변 USD ≤ 1.5배, p90 ≤ 2배)은 계속 `dev_000_baseline` 기준이다. k 10이 상한을 거의 다 써서(1.497배), 컨텍스트를 더하는 카드(이웃 확장, 그래프 확장, 질문 분해)는 **답변 단계에 넘기는 청크 수를 10으로 맞춰** 비교한다: 예를 들어 `retrieval.k` 7 + `expansion.max_units` 3, 질문 분해는 `max_units` 10. 이유: 같은 청크 수에서 비교해야 이득이 컨텍스트 양이 아니라 무엇을 넣었는지에서 왔다고 말할 수 있고, 비용도 상한 안에 남는다. 이런 카드는 `k`와 확장을 함께 바꾸므로 "변경 하나"는 "10개 중 일부를 확장으로 채움"으로 본다.
+- 2026-12-15: 소유자 결정. 5단계 triage 뒤 다음 카드로 거절 완화 답변 프롬프트(카드 003, `answer_v2.md`)를 먼저 한다. PLAN §3.2와 `docs/WORKFLOW.md` Project deviations에 추가했다(결과 전). 이유: 실패 28문항 중 18문항이 거절이고 그중 13문항은 근거가 일부 또는 전부 있었다(§5). 비용 상한은 그대로 둔다. 답을 더 많이 하면 출력 토큰이 늘어 상한(1.5배)을 조금 넘을 것으로 예상된다(카드 §1).
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
