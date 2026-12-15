@@ -8,14 +8,19 @@ Keep guide comment in place after editing.
 
 ## Split
 
-- Seed and method: _how dev and test were drawn (stratified by what), and the random seed_
-- Date split fixed: _YYYY-MM-DD_
+- Seed and method: seed 20261215. `golden.jsonl` is stratified by `set` (art1/art2/art3: the number of distinct articles among the gold provisions), `unanswerable.jsonl` by `kind`; each group is sorted by qid, shuffled with `random.Random(20261215)` (one generator per script, groups in sorted order), and the first half (rounded up) is dev. Scripts: `scripts/make_golden.py`, `scripts/make_unanswerable.py`.
+- Date split fixed: 2026-12-15 (before any system run). dev 119 / test 115 (art1 40/39, art2 42/42, art3 16/15, unanswerable 21/19).
 
 ## Changes
 
 | Date | qid | What changed | Why | By |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-15 | qa_503_2hop_790 | evidence: dropped 9 lines (items 1-9 of 폐기물관리법 제2조(정의)) from the 2조의2 context | KoBLEX appended 제2조's definitions to its 2조의2 context; the answer uses only 2조의2's sentence and 제4조; `labkit golden-check` found them on no target page | MumuKim0212 (agent) |
+| 2026-12-15 | qa_148_3hop_273 | evidence: removed a stray period after `<개정 2022.1.18>` in 14조의3 ① | KoBLEX's text differs from the corpus by that period; golden-check | MumuKim0212 (agent) |
+| 2026-12-15 | all 194 `golden.jsonl` items | `set` changed from `hop<n_contexts>` to `art<n_articles>` and the split redrawn with the same seed (97 items changed split); question, answer, evidence and targets are unchanged | a page is an article, so two paragraphs of one article are one target page; with the old labels 13 of 53 dev `hop2` and 2 of 20 dev `hop3` items needed no cross-article link and would have blurred the per-type results. Done before any run; the first split (dev 118 / test 116) was never used | MumuKim0212 (agent) |
+| 2026-12-15 | U026, U033, U037, U038 | replaced before the file was written (draft questions on 선거비용제한액, 장해배상, 농지 이행강제금, 세무사 교육시간) | the corpus answers or gives the formula for them (공직선거법 121조, 국가배상법 3조, 농지법 63조, 세무사법 12조의6) | MumuKim0212 (agent) |
+
+Not yet reviewed by a person: KoBLEX `target_answer` against the statute text (a sample), whether each question stands alone, and the 40 unanswerable questions (truly unanswerable, hard enough). Record that review here.
 
 ## Archived files
 

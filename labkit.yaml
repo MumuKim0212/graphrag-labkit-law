@@ -3,7 +3,7 @@
 # Human-readable project facts (corpus, models, budget, deadline) live in docs/WORKFLOW.md, not here.
 
 golden:
-  files: [golden.jsonl]            # exactly these files in golden/ are loaded; others are ignored
+  files: [golden.jsonl, unanswerable.jsonl]          # exactly these files in golden/ are loaded; others are ignored
   pages: corpus/pages.jsonl        # extracted page text, one {"file", "page", "text"} per line, for `labkit golden-check`
 
 max_score: 2                       # a fully correct answer scores this; grades are 0..max_score

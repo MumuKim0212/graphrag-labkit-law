@@ -65,8 +65,9 @@ The golden set is the yardstick for every decision. Mistakes in it look like sys
 
 ## This project
 
-_Files, counts, the split seed, which sets are dev/test, and where each set came from._
+Built 2026-12-15 by scripts from local data (the files are git-ignored: KoBLEX is CC BY-NC 4.0); seed 20261215, details in `review_log.md` and `report/PROCESS.md` §1.2. Pages: `corpus/pages.jsonl`, one page per article (`scripts/make_pages.py`, map in `corpus/page_map.tsv`).
 
 | File | Contents | Split |
 |---|---|---|
-| | | |
+| `golden.jsonl` | KoBLEX questions whose gold provisions lie in the 63 laws: 194, sets `art1` 79 / `art2` 84 / `art3` 31, by the number of distinct gold articles (`scripts/make_golden.py`) | dev 98 / test 96, stratified by set |
+| `unanswerable.jsonl` | self-written unanswerable questions: 40, set `unanswerable`, kinds out_of_scope_law 16 / deleted_article 7 / missing_fact 17 (`scripts/make_unanswerable.py`) | dev 21 / test 19, stratified by kind |

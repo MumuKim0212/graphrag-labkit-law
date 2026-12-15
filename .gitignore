@@ -6,6 +6,7 @@ scratch/
 # (derived from KoBLEX, CC BY-NC 4.0). Experiment cards, results and step approvals are committed: they are the record.
 corpus/raw/
 corpus/pages.jsonl
+corpus/page_map.tsv
 golden/*.jsonl
 
 # Secrets

@@ -1,0 +1,36 @@
+# Written by `labkit tick / approve / revoke`. Do not edit by hand; this is the audit record.
+version: 1
+steps:
+  1:
+    criteria:
+      1:
+        digest: 577a23d2
+        evidence: 'report/PROCESS.md §1.1: 4 laws duplicated in the corpus (first
+          block kept, identity checked), heading rows keyed to the next article (kept
+          as its first line), non-integer article ids (page_map.tsv), 474 untitled
+          articles (434 deleted), items as separate rows; scripts/make_pages.py'
+        by: henry
+        at: '2026-12-15T09:37:06'
+      2:
+        digest: 8dae46f7
+        evidence: 'labkit golden-check 2026-12-15: 234 items, 0 with problems, 0 problems
+          (pages: corpus/pages.jsonl); 2 KoBLEX evidence errors fixed in scripts/make_golden.py
+          FIXES, logged in golden/review_log.md'
+        by: henry
+        at: '2026-12-15T09:37:10'
+log:
+- at: '2026-12-15T09:37:06'
+  by: henry
+  action: tick
+  step: 1
+  detail: '1: report/PROCESS.md §1.1: 4 laws duplicated in the corpus (first block
+    kept, identity checked), heading rows keyed to the next article (kept as its first
+    line), non-integer article ids (page_map.tsv), 474 untitled articles (434 deleted),
+    items as separate rows; scripts/make_pages.py'
+- at: '2026-12-15T09:37:10'
+  by: henry
+  action: tick
+  step: 1
+  detail: '2: labkit golden-check 2026-12-15: 234 items, 0 with problems, 0 problems
+    (pages: corpus/pages.jsonl); 2 KoBLEX evidence errors fixed in scripts/make_golden.py
+    FIXES, logged in golden/review_log.md'
