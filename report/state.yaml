@@ -70,6 +70,28 @@ steps:
           agreement card 001: 13 same, 0 opposite of 24 changed'
         by: henry
         at: '2026-12-15T13:34:31'
+    approved:
+      by: henry
+      at: '2026-12-15T13:38:52'
+      note: ''
+  5:
+    criteria:
+      1:
+        digest: 405ed292
+        evidence: 'report/PROCESS.md §5: 28 dev_001_k10 failures in 8 buckets with
+          question IDs; second independent classification agreed on 23 of 28'
+        by: henry
+        at: '2026-12-15T16:24:56'
+      2:
+        digest: 55a7b52c
+        evidence: 'report/PROCESS.md §5: bottleneck retrieval miss, 16 (8 in pool
+          + 8 not in pool); link-reachable 4 < noise 7'
+        by: henry
+        at: '2026-12-15T16:24:57'
+    approved:
+      by: henry
+      at: '2026-12-15T16:34:49'
+      note: ''
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -135,3 +157,25 @@ log:
   detail: '1: report/PROCESS.md §4: target_recall chosen, r 0.707 over 98 answerable
     dev questions (0.696 over art2+art3), page_hit 0.240, mrr 0.171; direction agreement
     card 001: 13 same, 0 opposite of 24 changed'
+- at: '2026-12-15T13:38:52'
+  by: henry
+  action: approve
+  step: 4
+  detail: ''
+- at: '2026-12-15T16:24:56'
+  by: henry
+  action: tick
+  step: 5
+  detail: '1: report/PROCESS.md §5: 28 dev_001_k10 failures in 8 buckets with question
+    IDs; second independent classification agreed on 23 of 28'
+- at: '2026-12-15T16:24:57'
+  by: henry
+  action: tick
+  step: 5
+  detail: '2: report/PROCESS.md §5: bottleneck retrieval miss, 16 (8 in pool + 8 not
+    in pool); link-reachable 4 < noise 7'
+- at: '2026-12-15T16:34:49'
+  by: henry
+  action: approve
+  step: 5
+  detail: ''
