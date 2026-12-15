@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 4. proxy (2026-12-15). Best known setup on `main`: `dev_000_baseline` (dev 119, 0.685). Next: 카드 001(k 5 → 10) 결정, closed-book 대조군 카드, 4·5단계 마무리.
+Current step: 4. proxy (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 4단계 확인, 5단계 triage(`dev_001_k10` 기준), closed-book 대조군 카드.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -23,7 +23,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 1단계 데이터: `corpus/pages.jsonl`, 골든셋 194+40, dev/test 분할 | 1 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 2단계 베이스라인: 인덱스 구축, dev 실행·채점·평가 | 2 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 3단계 노이즈: 베이스라인 재실행, 재채점 | 3 | MumuKim0212 | done | `main` | 2026-12-15 |
-| 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | in progress | `MumuKim0212/001-k10` | 2026-12-15 |
+| 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
 
@@ -41,6 +41,8 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-15: 소유자 결정. 채택 비용 상한은 제안대로 확정한다: 질문당 답변 USD ≤ 베이스라인의 1.5배, p90 지연 ≤ 2배, 인덱스 구축 USD는 품질 옆에 보고하고 총예산으로 제한(`docs/WORKFLOW.md` Project facts). `report/PLAN.md`도 제안대로 확정했다. 이유: 결과가 하나도 없을 때 정해야 기준이 결과에 맞춰지지 않는다.
 - 2026-12-15: 소유자 요청으로 k 변경 카드(001, 6단계)를 4·5단계 승인 전에 먼저 실행한다. 이유: 베이스라인의 완전 정답이 아닌 43문항 중 23문항은 빠진 조문이 모두 후보 20개 안에 있다(§5). PLAN §3.1의 "k는 step 2에서 정하고 이후 고정"에서 벗어나는 변경이며, k가 채택되면 이후 카드는 모두 그 설정 위에서 비교한다. 카드에 필요한 노이즈(§3), 대리 지표(§4), 버킷(§5)은 카드 작성 전에 베이스라인 자료로 구했다. 4·5단계의 기준 표시와 승인은 그대로 남아 있다.
 - 2026-12-15: 소유자 결정. `results/*/runs.jsonl`은 커밋하지 않는다(`.gitignore`). 이유: KoBLEX 질문 원문(CC BY-NC 4.0)과 조문 원문(재배포 미확인)이 들어 있고, 골든 파일과 코퍼스도 같은 이유로 커밋하지 않는다. `results/README.md`의 "runs.jsonl은 커밋"에서 벗어나며, 답변 기록은 각자의 `out/runs.db`에만 남는다.
+- 2026-12-15: 소유자 결정. 카드 001(k 5 → 10)을 채택한다. 이후 카드는 `base: 001-k10.yaml`, `compare_to: dev_001_k10`. 이유: 카드 §3의 기준을 모두 충족했다(순증 20, 95% CI [0.071, 0.185], 비용 1.497배, 답변 불가 거절 21/21).
+- 2026-12-15: 소유자 결정. 비용 상한(질문당 답변 USD ≤ 1.5배, p90 ≤ 2배)은 계속 `dev_000_baseline` 기준이다. k 10이 상한을 거의 다 써서(1.497배), 컨텍스트를 더하는 카드(이웃 확장, 그래프 확장, 질문 분해)는 **답변 단계에 넘기는 청크 수를 10으로 맞춰** 비교한다: 예를 들어 `retrieval.k` 7 + `expansion.max_units` 3, 질문 분해는 `max_units` 10. 이유: 같은 청크 수에서 비교해야 이득이 컨텍스트 양이 아니라 무엇을 넣었는지에서 왔다고 말할 수 있고, 비용도 상한 안에 남는다. 이런 카드는 `k`와 확장을 함께 바꾸므로 "변경 하나"는 "10개 중 일부를 확장으로 채움"으로 본다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
@@ -117,7 +119,7 @@ _Config, experiment name, dev n, headline numbers, cost per question._
 | mrr | 0.171 | 0.231 |
 
 - `all_targets_hit`와 사실상 같지만 3개 조문 질문의 부분 개선까지 보이는 `target_recall`을 쓴다. 컨텍스트 전체에서 재는 값이라 k를 바꿔도 비교된다(`gold@5` 같은 `@5` 지표는 k를 늘려도 변하지 않는다).
-- 두 설정 사이의 방향 일치: 첫 답변 실행 카드(001)에서 기록한다.
+- 방향 일치(`dev_000_baseline` → `dev_001_k10`, `direction_agreement`): 점수가 바뀐 24문항 중 같은 방향 13, 반대 방향 0, 지표 변화 없음 11. 반대가 없으므로 `target_recall`을 유지한다. 11문항은 지표가 설명하지 못한 변화(답변 노이즈 또는 주변 청크의 영향)다.
 
 ## 5. Triage
 
@@ -147,7 +149,7 @@ Bottleneck chosen for step 6: _bucket, and why_
 
 | Card | Experiment | Change | Proxy / score vs compare_to | Gates | Decision | Date |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 001 | `dev_001_k10` | `retrieval.k` 5 → 10 | target_recall 0.808 → 0.905 (+21/−0); 점수 0.685 → 0.811 (+22/−2, 95% CI [0.071, 0.185]), 비용 1.497배 | 통과 (순증 21, headroom 20, 노이즈 7) | 채택 (henry, 2026-12-15) | 2026-12-15 |
 
 ### 6.2 Adopted chain
 
@@ -156,6 +158,7 @@ The last row is what new cards build on (`base:` this config, `compare_to:` this
 | Order | Card | Config | Experiment | Adopted by (name, date) |
 |---|---|---|---|---|
 | 0 | baseline | `configs/baseline.yaml` | `dev_000_baseline` | |
+| 1 | 001 k 5 → 10 | `configs/001-k10.yaml` | `dev_001_k10` | henry, 2026-12-15 |
 
 ## 7. Added structure
 
@@ -188,3 +191,4 @@ Every batch of model calls, so total cost and call counts can be audited.
 | 2026-12-15 | `dev_000_baseline` smoke + dev 119 실행·채점 (질의 임베딩 120회 포함) | 120 | 119 | 120 | 0.2109 | 13,313 |
 | 2026-12-15 | 노이즈 (a) `dev_000_baseline_r2` 실행·채점 | 119 | 119 | 119 | 0.2099 | 13,670 |
 | 2026-12-15 | 노이즈 (b) `dev_000_baseline__regrade1` 재채점 | 0 | 119 | 0 | 0.1352 | 13,789 |
+| 2026-12-15 | 카드 001 `dev_001_k10_retrieval` + `dev_001_k10` (smoke 1 포함) 실행·채점 | 120 | 119 | 239 | 0.2530 | 14,267 |
