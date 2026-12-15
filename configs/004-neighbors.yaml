@@ -1,0 +1,14 @@
+base: 001-k10.yaml                      # change to the last adopted config (report/PROCESS.md §6.2)
+name: 004_neighbors
+card: experiments/004-neighbors.md
+description: 이웃 청크 확장 (비그래프 대조군)
+# compare_to: dev_000_baseline    # the experiment of the chain this builds on
+
+# Only the keys this card changes go below: one change per card.
+compare_to: dev_001_k10
+system: hybrid-neighbors
+retrieval:
+  k: 7
+expansion:
+  max_units: 3                  # 7 + 3 = 10 units, the size of dev_001_k10
+  window: 1                     # the chunk before and after a seed chunk in its law, best seed first
