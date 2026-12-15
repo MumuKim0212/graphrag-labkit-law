@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. Next: LLM 추출 파일럿(§6.0). 소유자가 `report/PILOT_EXTRACT.md` §3의 기준을 확인하면 실행한다.
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. Next: LLM 추출 파일럿(§6.0). 1차를 실행했고, 라벨링 전에 프롬프트 결함을 고쳐 다시 뽑을지 소유자 결정을 기다린다(`report/PILOT_EXTRACT.md` §7.2).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -30,7 +30,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 004 이웃 청크 확장 (비그래프 대조군) | 6 | MumuKim0212 | done | `MumuKim0212/004-neighbors` | 2026-12-15 |
 | 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | done | `MumuKim0212/005-graph-rules` | 2026-12-15 |
 | 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
-| LLM 추출 파일럿 (H3·H4) | 6 (§6.0) | MumuKim0212 | in progress | `main` | 2026-12-15 |
+| LLM 추출 파일럿 (H3·H4): 1차 실행, 라벨링 전 결정 대기 | 6 (§6.0) | MumuKim0212 | on hold | `main` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -187,6 +187,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 
 - 2026-12-15: 추출 파일럿 준비(아직 실행하지 않음, 모델 호출 0). 기준 제안과 라벨링 방법은 `report/PILOT_EXTRACT.md`, 온톨로지는 `ontology/v2.yaml`(v1 + 규율 대상, 정의어), 설정은 `configs/pilot-extract-open.yaml`과 `configs/pilot-extract-ontology.yaml`, 라벨 시트와 채점은 `scripts/pilot_audit.py`.
 - 2026-12-15: 준비 중에 찾아 템플릿에서 고친 것 두 가지(`graph_extract.py`). 첫째, 시스템 프롬프트의 `{ontology}`가 채워지지 않아 온톨로지가 모델에 전달되지 않았다. 그대로 실행했다면 두 방식의 비교가 무의미했다. 둘째, 조문의 두 번째 이후 청크(전체의 36%)는 어느 조문인지 적혀 있지 않아 관계의 주어를 알 수 없었다. 이제 프롬프트에 `{unit}`으로 조문 이름을 넘긴다. 이전에 이 코드를 쓴 실행은 없다.
+- 2026-12-15: 추출 파일럿 1차 실행(302회, $0.2576, 실패 0). 라벨링 전에 두 방식 모두의 프롬프트 결함을 찾아 멈췄다: 조문 이름에 프롬프트 문구 `Passage of`가 붙고(A 11개, B 21개 관계), 항 번호가 붙은 조문 이름이 조문과 합쳐지지 않는다. 비용은 표준가로 기준 4에 미달(상한 합계 $23.76 > $21), Batch 가격으로는 충족($11.88). 수치와 근거는 `report/PILOT_EXTRACT.md` §7. 프롬프트를 고쳐 다시 추출할지, 감사 청크를 늘릴지는 소유자 결정 대기.
 - 본 구축 전에 풀어야 할 것: 추출한 그래프에서 "형법 제225조" 같은 조문 노드의 출처는 그 조문을 인용한 청크까지 포함하고, 그 조문 자신의 청크는 거기서 관계가 뽑혔을 때만 들어간다. 본 구축을 하게 되면 카드 전에 정한다.
 
 ### 6.1 Experiment table
@@ -253,3 +254,4 @@ Every batch of model calls, so total cost and call counts can be audited.
 | 2026-12-15 | 카드 005 그래프 인덱스 구축 (`157140d574`) | 0 | 0 | 12,954 | 0.4706 | 27,940 |
 | 2026-12-15 | 카드 005 `dev_005_graph_rules_retrieval`, `dev_005_graph_rules_ppr_retrieval` + smoke 1 | 1 | 0 | 239 | 0.0082 | 28,180 |
 | 2026-12-15 | 카드 006 `dev_006_decompose` (smoke 1 포함) 실행·채점. 답변 호출에 분해 120회 포함 | 240 | 119 | 355 | 0.2673 | 28,894 |
+| 2026-12-15 | 추출 파일럿 1차 `pilot_open_v1`, `pilot_onto_v1` (smoke 2 포함). 추출 호출 302회를 답변 열에 적음 | 302 | 0 | 0 | 0.2576 | 29,196 |
