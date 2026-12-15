@@ -1,27 +1,42 @@
-# Baseline configuration. Every experiment starts from this file.
+# Baseline. Every experiment starts from this file (report/PLAN.md §3.1). Model ids are the Project facts' (docs/WORKFLOW.md);
+# chunk size, k and pool are starting values that step 2 settles before the baseline run, then frozen.
 # A variant is a separate file that names this one with `base:` and lists ONLY the keys it changes;
-# see configs/README.md. Do not edit values here after the baseline run: that changes every comparison.
+# see configs/README.md and configs/examples/. Do not edit values here after the baseline run: that changes every
+# comparison.
 
 name: 000_baseline
 card: null
-description: _what the baseline is, in one line_
+description: hybrid (kiwi BM25 + gemini-embedding-2, RRF) over article pages cut into chunks of up to 400 characters, k=5, one-call answer (gemini-3.5-flash-lite)
 
-system: my-rag                  # a name registered with @register_system
+system: hybrid                  # src/graphrag_ko/system.py
 
-# Settings of your own pipeline go here. Typical groups: corpus, chunking, embedding, retrieval, answer.
-# Whatever you put here becomes part of config_hash, and a variant that changes it shows up in `changed`.
+corpus:
+  pages: corpus/pages.jsonl     # one page per article: python -I scripts/make_pages.py ... (corpus/page_map.tsv)
+
+chunking:
+  max_chars: 400                # sentences packed up to this length, never across an article (page); step 2
+
 retrieval:
-  method: vector
-  k: 5
+  method: hybrid                # bm25 | hybrid
+  tokenizer: ko_kiwi_content    # src/graphrag_ko/tokenizers.py
+  k: 5                          # step 2
+  pool: 20                      # candidates kept in steps["pool"] before the cut to k
+
+embedding:
+  provider: gemini
+  model: gemini-embedding-2
+  dims: 768
 
 answer:
-  model: example-answer-model
+  provider: gemini
+  model: gemini-3.5-flash-lite
   prompt: prompts/answer_v1.md
   temperature: 0
 
 judge:
-  name: my-judge                # a name registered with @register_judge
-  model: example-judge-model    # a different model from every answer candidate; fixed for the project
+  name: rubric-v1               # src/graphrag_ko/judge.py
+  provider: gemini
+  model: gemini-3.6-flash       # differs from every answer model; fixed for the project
   prompt: prompts/judge_v1.md
 
 run:
