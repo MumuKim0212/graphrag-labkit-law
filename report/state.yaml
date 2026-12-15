@@ -18,6 +18,31 @@ steps:
           FIXES, logged in golden/review_log.md'
         by: henry
         at: '2026-12-15T09:37:10'
+      6:
+        digest: a8985b6a
+        evidence: labkit.yaml filled (golden files, pages, behaviors, modules, measures,
+          index_keys); docs/WORKFLOW.md Project facts complete, cost cap confirmed
+          by the owner 2026-12-15; report/PLAN.md confirmed 2026-12-15; decision in
+          report/PROCESS.md §0
+        by: henry
+        at: '2026-12-15T10:08:41'
+    approved:
+      by: henry
+      at: '2026-12-15T10:22:09'
+      note: ''
+  2:
+    criteria:
+      4:
+        digest: 1e811da2
+        evidence: 'report/PROCESS.md §2: dev_000_baseline, dev 119, complete; correctness_mean
+          0.685, fully_correct 63.9%, target_recall 0.808, per-set table art1/art2/art3/unanswerable,
+          $0.000626/question'
+        by: henry
+        at: '2026-12-15T10:40:02'
+    approved:
+      by: henry
+      at: '2026-12-15T11:29:09'
+      note: ''
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -34,3 +59,28 @@ log:
   detail: '2: labkit golden-check 2026-12-15: 234 items, 0 with problems, 0 problems
     (pages: corpus/pages.jsonl); 2 KoBLEX evidence errors fixed in scripts/make_golden.py
     FIXES, logged in golden/review_log.md'
+- at: '2026-12-15T10:08:41'
+  by: henry
+  action: tick
+  step: 1
+  detail: '6: labkit.yaml filled (golden files, pages, behaviors, modules, measures,
+    index_keys); docs/WORKFLOW.md Project facts complete, cost cap confirmed by the
+    owner 2026-12-15; report/PLAN.md confirmed 2026-12-15; decision in report/PROCESS.md
+    §0'
+- at: '2026-12-15T10:22:09'
+  by: henry
+  action: approve
+  step: 1
+  detail: ''
+- at: '2026-12-15T10:40:02'
+  by: henry
+  action: tick
+  step: 2
+  detail: '4: report/PROCESS.md §2: dev_000_baseline, dev 119, complete; correctness_mean
+    0.685, fully_correct 63.9%, target_recall 0.808, per-set table art1/art2/art3/unanswerable,
+    $0.000626/question'
+- at: '2026-12-15T11:29:09'
+  by: henry
+  action: approve
+  step: 2
+  detail: ''
