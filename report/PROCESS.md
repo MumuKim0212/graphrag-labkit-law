@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 3. noise (2026-12-15). Best known setup on `main`: `dev_000_baseline` (dev 119, correctness_mean 0.685). Next: 3단계 노이즈 실행, 그다음 k 카드(소유자 요청).
+Current step: 4. proxy (2026-12-15). Best known setup on `main`: `dev_000_baseline` (dev 119, 0.685). Next: 카드 001(k 5 → 10) 결정, closed-book 대조군 카드, 4·5단계 마무리.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -22,7 +22,8 @@ Add or update your row before you start, and commit and push it so teammates see
 |---|---|---|---|---|---|
 | 1단계 데이터: `corpus/pages.jsonl`, 골든셋 194+40, dev/test 분할 | 1 | MumuKim0212 | done | `main` | 2026-12-15 |
 | 2단계 베이스라인: 인덱스 구축, dev 실행·채점·평가 | 2 | MumuKim0212 | done | `main` | 2026-12-15 |
-| 3단계 노이즈: 베이스라인 재실행, 재채점 | 3 | MumuKim0212 | in progress | `main` | 2026-12-15 |
+| 3단계 노이즈: 베이스라인 재실행, 재채점 | 3 | MumuKim0212 | done | `main` | 2026-12-15 |
+| 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | in progress | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
 
@@ -38,6 +39,8 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-15: 시스템 코드는 템플릿 커밋 `c245969`에서 가져왔다(`README.md`).
 - 2026-12-15: 골든 `set`을 근거 문맥 수(`hop<n>`)가 아니라 정답 조의 서로 다른 수(`art<n>`)로 정하고 같은 시드로 다시 층화해 분할했다(PLAN §2). 이유: 페이지가 곧 조라서 같은 조의 두 항이 근거인 질문은 대상 페이지가 하나뿐이다. 처음 라벨에서는 dev hop2 53개 중 13개, hop3 20개 중 2개가 그런 질문이었고, 조 사이 연결이 필요 없는 질문이 다중 홉 유형에 섞여 H1·H2·H5의 유형별 결과를 흐렸을 것이다. 평가된 실행이 하나도 없는 때(2026-12-15)에 바꿨고 문항의 내용은 그대로이며 `set`과 `split`만 달라졌다. 이전 분할(dev 118 / test 116)은 쓰이지 않았다.
 - 2026-12-15: 소유자 결정. 채택 비용 상한은 제안대로 확정한다: 질문당 답변 USD ≤ 베이스라인의 1.5배, p90 지연 ≤ 2배, 인덱스 구축 USD는 품질 옆에 보고하고 총예산으로 제한(`docs/WORKFLOW.md` Project facts). `report/PLAN.md`도 제안대로 확정했다. 이유: 결과가 하나도 없을 때 정해야 기준이 결과에 맞춰지지 않는다.
+- 2026-12-15: 소유자 요청으로 k 변경 카드(001, 6단계)를 4·5단계 승인 전에 먼저 실행한다. 이유: 베이스라인의 완전 정답이 아닌 43문항 중 23문항은 빠진 조문이 모두 후보 20개 안에 있다(§5). PLAN §3.1의 "k는 step 2에서 정하고 이후 고정"에서 벗어나는 변경이며, k가 채택되면 이후 카드는 모두 그 설정 위에서 비교한다. 카드에 필요한 노이즈(§3), 대리 지표(§4), 버킷(§5)은 카드 작성 전에 베이스라인 자료로 구했다. 4·5단계의 기준 표시와 승인은 그대로 남아 있다.
+- 2026-12-15: 소유자 결정. `results/*/runs.jsonl`은 커밋하지 않는다(`.gitignore`). 이유: KoBLEX 질문 원문(CC BY-NC 4.0)과 조문 원문(재배포 미확인)이 들어 있고, 골든 파일과 코퍼스도 같은 이유로 커밋하지 않는다. `results/README.md`의 "runs.jsonl은 커밋"에서 벗어나며, 답변 기록은 각자의 `out/runs.db`에만 남는다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
@@ -94,13 +97,27 @@ _Config, experiment name, dev n, headline numbers, cost per question._
 
 ## 3. Noise
 
-- (a) rerun, identical config: _X of N questions changed_
-- (b) regrade, same answers: _Y of N questions changed_
-- Noise figure used in later comparisons: _N_
+- (a) rerun, identical config: 7 of 119 changed (`dev_000_baseline_r2`, 2026-12-15): 나아짐 6(qa_180_2hop_689_rand, qa_209_3hop_360, qa_240_2hop_916_rand, qa_2_1hop_4, qa_5_2hop_8, qa_85_1hop_135), 나빠짐 1(qa_401_2hop_619). correctness_mean 0.685 → 0.706, 차이 +0.021, 95% CI [0.000, 0.042].
+- (b) regrade, same answers: 3 of 119 changed (`results/dev_000_baseline/grades__regrade1.jsonl`): qa_197_2hop_752_rand, qa_209_3hop_360, qa_422_3hop_653. 평균 0.685 → 0.689.
+- Noise figure used in later comparisons: **7** (`--noise 7`). 변화는 모두 1점 차이이고 답변 불가 21문항에서는 하나도 바뀌지 않았다. 검색 결과(target_recall)는 두 실행에서 같고, 상태가 바뀐 문항은 2개(qa_401_2hop_619, qa_5_2hop_8)다.
+- 주의: 아무것도 바꾸지 않은 재실행이 +0.021 올랐다. 이 정도의 평균 차이는 개선의 증거가 아니다.
 
 ## 4. Proxy metric
 
-_Metric, the correlations that justify it, direction agreement once available._
+대리 지표는 `target_recall`(정답 조문 중 컨텍스트에 들어온 비율). `dev_000_baseline`의 답변 점수와의 Pearson 상관(`labkit.eval.metrics.proxy_check`):
+
+| 지표 | 답할 수 있는 98문항 | art2+art3 58문항 |
+|---|---|---|
+| target_recall | **0.707** | **0.696** |
+| all_targets_hit | 0.705 | 0.680 |
+| evid | 0.611 | 0.669 |
+| evid_full | 0.610 | 0.655 |
+| gold | 0.298 | 0.548 |
+| page_hit | 0.240 | 0.134 |
+| mrr | 0.171 | 0.231 |
+
+- `all_targets_hit`와 사실상 같지만 3개 조문 질문의 부분 개선까지 보이는 `target_recall`을 쓴다. 컨텍스트 전체에서 재는 값이라 k를 바꿔도 비교된다(`gold@5` 같은 `@5` 지표는 k를 늘려도 변하지 않는다).
+- 두 설정 사이의 방향 일치: 첫 답변 실행 카드(001)에서 기록한다.
 
 ## 5. Triage
 
@@ -114,6 +131,13 @@ _Metric, the correlations that justify it, direction agreement once available._
 | Data problem | | |
 | Evaluation error | | |
 | Ambiguous question | | |
+
+예비 분류(코드로만 나눔, 문항을 읽은 triage는 아직 아님, 2026-12-15): `dev_000_baseline`에서 완전 정답이 아닌 43문항. 조문이 여러 개인 질문은 `page_hit` 대신 정답 조문 전부를 기준으로 나눴다.
+
+- 빠진 조문이 모두 후보 20개 안에 있음 23: qa_102_3hop_175, qa_104_3hop_182, qa_125_2hop_226, qa_136_2hop_523_rand, qa_14_3hop_58_rand, qa_202_2hop_350, qa_209_3hop_360, qa_215_2hop_820_rand, qa_242_3hop_399, qa_279_3hop_1064_rand, qa_299_2hop_473, qa_366_3hop_580, qa_368_2hop_584, qa_401_2hop_619, qa_406_2hop_622, qa_421_2hop_650, qa_450_2hop_717, qa_493_3hop_773, qa_55_1hop_83, qa_5_2hop_8, qa_62_1hop_94, qa_633_2hop_954, qa_644_2hop_973
+- 빠진 조문 중 후보 20개에도 없는 것이 있음 8: qa_244_2hop_400, qa_26_2hop_104_rand, qa_352_3hop_554, qa_550_3hop_837, qa_602_2hop_910, qa_608_3hop_919, qa_653_2hop_987, qa_74_3hop_116
+- 정답 조문이 모두 컨텍스트에 있는데 거절 5: qa_145_2hop_559_rand, qa_192_2hop_334, qa_250_2hop_955_rand, qa_344_2hop_543, qa_49_2hop_75
+- 정답 조문이 모두 컨텍스트에 있는데 답이 불완전 7: qa_102_2hop_400_rand, qa_180_2hop_689_rand, qa_240_2hop_916_rand, qa_2_1hop_4, qa_422_3hop_653, qa_80_1hop_125, qa_85_1hop_135
 
 Bottleneck chosen for step 6: _bucket, and why_
 
@@ -162,3 +186,5 @@ Every batch of model calls, so total cost and call counts can be audited.
 |---|---|---|---|---|---|---|
 | 2026-12-15 | 베이스라인 인덱스 구축 (`229d294c8f`) | 0 | 0 | 12,954 | 0.4706 | 12,954 |
 | 2026-12-15 | `dev_000_baseline` smoke + dev 119 실행·채점 (질의 임베딩 120회 포함) | 120 | 119 | 120 | 0.2109 | 13,313 |
+| 2026-12-15 | 노이즈 (a) `dev_000_baseline_r2` 실행·채점 | 119 | 119 | 119 | 0.2099 | 13,670 |
+| 2026-12-15 | 노이즈 (b) `dev_000_baseline__regrade1` 재채점 | 0 | 119 | 0 | 0.1352 | 13,789 |
