@@ -1,0 +1,16 @@
+base: 001-k10.yaml                      # the last adopted config (report/PROCESS.md §6.2)
+name: 006_decompose
+card: experiments/006-decompose.md
+description: 질문 분해 검색 (그래프의 비그래프 비교 대상, 7단계)
+
+# Only the keys this card changes go below: one change per card.
+compare_to: dev_001_k10
+system: decompose
+decompose:
+  provider: gemini
+  model: gemini-3.5-flash-lite  # the answer model; one more model call per question
+  prompt: prompts/decompose_v1.md
+  temperature: 0
+  max_queries: 3
+  k_per_query: 7                # the question's own top 7 first, then the sub-questions' results in turn
+  max_units: 10                 # 7 + at most 3 = 10 units, the shape of cards 004 and 005
