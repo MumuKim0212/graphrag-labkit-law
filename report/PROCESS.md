@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). Next: 카드 006 질문 분해(§0).
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. Next: 소유자 결정 — LLM 추출 파일럿(H3, H4)으로 갈지, 답변 단계를 더 볼지(§7).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -29,7 +29,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 003 거절 완화 프롬프트 (answer_v2) | 6 | MumuKim0212 | done | `MumuKim0212/003-answer-partial` | 2026-12-15 |
 | 카드 004 이웃 청크 확장 (비그래프 대조군) | 6 | MumuKim0212 | done | `MumuKim0212/004-neighbors` | 2026-12-15 |
 | 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | done | `MumuKim0212/005-graph-rules` | 2026-12-15 |
-| 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | in progress | `MumuKim0212/006-decompose` | 2026-12-15 |
+| 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -186,6 +186,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 | 003 | `dev_003_answer_partial` | 답변 프롬프트 v1 → v2 (부분 답 허용, 거절 완화) | 점수 0.811 → 0.840 (+13/−8, 순증 5 < 노이즈 7, 95% CI [−0.013, 0.071]); 비용 $0.000986 (상한 초과); 답변 불가 21/21 거절 | n/a (답변 단계 변경) | 기준 미달, reject (henry, 2026-12-15) | 2026-12-15 |
 | 004 | `dev_004_neighbors_retrieval` | 청크 10개 중 3개를 이웃 청크로 (k 7 + 3), 비그래프 대조군 | target_recall 0.905 → 0.896 (+2/−4) | 미통과 (순증 −2, headroom −2, 노이즈 7) | 게이트에서 중단, reject. 그래프 대조군으로 설정 유지 | 2026-12-15 |
 | 005 | `dev_005_graph_rules_retrieval` (참고 `dev_005_graph_rules_ppr_retrieval`) | 청크 10개 중 3개를 명시적 참조로 이어진 조문으로 (k 7 + 3, 규칙 기반 그래프, 온톨로지 v1) | target_recall 0.905 → 0.896 (+3/−5); 이웃 대조군 004와 차이 0.000 (+1/−1); PPR 0.898 | 미통과 (순증 −2, headroom −1, 노이즈 7) | 게이트에서 중단, reject. H2의 예측과 같은 방향; 링크 하나로 닿는 문항이 7개뿐 | 2026-12-15 |
+| 006 | `dev_006_decompose` | 청크 10개 중 3개를 하위 질문의 검색 결과로 (k 7 + 3, 질문마다 모델 호출 1회 추가), 7단계 비교 대상 | target_recall 0.905 → 0.934 (+9/−2); 그래프 005보다 +8/−0 (95% CI [0.014, 0.065]); 점수 0.811 → 0.824 (+10/−8, 95% CI [−0.038, 0.063]); 비용 1.73배, p90 4.68초 (상한 4.04초 초과) | n/a (검색 중 모델 호출) | 기준 미달, reject. 비교 대상으로 설정 유지 | 2026-12-15 |
 
 ### 6.2 Adopted chain
 
@@ -198,7 +199,13 @@ The last row is what new cards build on (`base:` this config, `compare_to:` this
 
 ## 7. Added structure
 
-_Triage redone on the tuned chain, the structure and who reads each of its outputs, attribution numbers._
+소유자가 §0에서 정한 순서에 따라 6단계 승인 전에 비교 카드(006)로 실행했다. 채택한 구조는 없다.
+
+- **Triage**: 채택 체인이 `dev_001_k10` 그대로이므로 §5의 triage가 조정된 체인의 triage다. 근거는 다른 법령의 조문이 필요한 복합 질문 4문항(qa_244_2hop_400, qa_653_2hop_987, qa_550_3hop_837, qa_608_3hop_919)과 H6이다.
+- **구조**: 모델이 질문을 하위 질문 최대 3개로 나누고, 각 하위 질문을 검색해 원래 질문의 상위 7개 뒤에 최대 3개를 더한다. 하위 질문은 검색만 읽고, 답변 단계는 원래 질문과 청크만 본다.
+- **같은 자리 3개를 채우는 방법 비교**(답할 수 있는 dev 98문항, target_recall): 검색 8~10위 0.905, 이웃 0.896, 규칙 기반 그래프 0.896, 하위 질문 0.934. 하위 질문이 그래프보다 +8/−0으로 노이즈 7보다 크다.
+- **귀속**: 하위 질문으로만 들어온 정답 조문이 12문항에 있다. 겨냥한 4문항 중 3문항에서 빠진 조문이 들어왔지만(qa_244, qa_550, qa_608) 점수가 오른 문항은 없다: 둘은 거절, 하나는 부분 답 그대로다.
+- **점수**: 0.811 → 0.824, 순증 2로 노이즈 안이다. 정답 조문이 모두 들어와 있는데도 완전히 맞히지 못한 문항이 13에서 16으로 늘었다. 남은 병목은 검색보다 답변 단계 쪽으로 옮겨 갔다(카드 006 §7).
 
 ## 8. Final test
 
@@ -233,3 +240,4 @@ Every batch of model calls, so total cost and call counts can be audited.
 | 2026-12-15 | 카드 004 `dev_004_neighbors_retrieval` + smoke 1 | 1 | 0 | 120 | 0.0049 | 14,986 |
 | 2026-12-15 | 카드 005 그래프 인덱스 구축 (`157140d574`) | 0 | 0 | 12,954 | 0.4706 | 27,940 |
 | 2026-12-15 | 카드 005 `dev_005_graph_rules_retrieval`, `dev_005_graph_rules_ppr_retrieval` + smoke 1 | 1 | 0 | 239 | 0.0082 | 28,180 |
+| 2026-12-15 | 카드 006 `dev_006_decompose` (smoke 1 포함) 실행·채점. 답변 호출에 분해 120회 포함 | 240 | 119 | 355 | 0.2673 | 28,894 |

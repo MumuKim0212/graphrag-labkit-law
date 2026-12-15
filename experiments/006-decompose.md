@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 # 006: 질문 분해 (그래프의 비교 대상)
 
-Status: running
+Status: decided
 Date: 2026-12-15
 Branch: `MumuKim0212/006-decompose` · Config: `configs/006-decompose.yaml`
 
@@ -48,24 +48,37 @@ Branch: `MumuKim0212/006-decompose` · Config: `configs/006-decompose.yaml`
 
 ## 5. LLM-free results
 
-| Config | Proxy metric (dev) | Net vs baseline (+/−) | Context chars / est. tokens |
-|---|---|---|---|
-| baseline | | – | |
-| _variant_ | | | |
+검색 중에 모델을 부르므로 LLM-free가 아니다. 아래는 답변 실행 `dev_006_decompose`(2026-12-15)의 컨텍스트로 계산했다. 답할 수 있는 98문항. 원래 질문의 상위 7개는 119문항 모두 `dev_001_k10`과 같으므로, 차이는 더한 3개에서만 나온다.
 
-- Headroom: upside _N_ (_qids_), already correct among improved _N_, risk _N_ (_qids_)
-- Gates passed? _yes / no — if no, skip section 6 and decide in section 7_
+| Config (모두 청크 최대 10개) | target_recall | Net vs `dev_001_k10` (+/−) | all_targets_hit | art1 (40) / art2 (42) / art3 (16) |
+|---|---|---|---|---|
+| `dev_001_k10` (검색 10) | 0.905 | – | 80.6% | 0.975 / 0.881 / 0.792 |
+| `dev_004_neighbors_retrieval` (7 + 이웃 3) | 0.896 | +2 / −4 | 78.6% | 0.975 / 0.869 / 0.771 |
+| `dev_005_graph_rules_retrieval` (7 + 그래프 3) | 0.896 | +3 / −5 | 79.6% | 0.975 / 0.869 / 0.771 |
+| 006 (7 + 하위 질문 3) | 0.934 | +9 / −2 (차이 +0.029, 95% CI [0.003, 0.056]) | 85.7% | 0.975 / 0.917 / 0.875 |
+
+- 그래프 005와 비교: +8 / −0, 차이 +0.037, 95% CI [0.014, 0.065], 노이즈 7보다 큼. 이웃 004와 비교: +9 / −0, 차이 +0.037, 95% CI [0.015, 0.063], 노이즈 7보다 큼.
+- `dev_001_k10`보다 오른 문항 9: qa_102_3hop_175, qa_125_2hop_226, qa_202_2hop_350, qa_209_3hop_360, qa_244_2hop_400, qa_421_2hop_650, qa_493_3hop_773, qa_550_3hop_837, qa_608_3hop_919. 내린 문항 2: qa_104_3hop_182, qa_450_2hop_717.
+- 귀속: 하위 질문으로만 들어온 정답 조문이 12문항에 있다. 조문을 찾은 하위 질문에서 그 조문의 가장 높은 순위는 1위 7문항, 2위 2문항, 3위 이하 3문항이다. 하위 질문 수는 1개 17, 2개 90, 3개 12문항이고 분해 실패는 0이다. 더한 청크 281개 중 정답 조문이 아닌 비율 0.925.
+- Headroom(참고): upside 8, already correct among improved 1, risk 1 (qa_450_2hop_717). upside − risk = 7로, 게이트가 있었다면(≥ 8) 하나 차이로 미통과다.
+- Gates passed? n/a (검색 중 모델을 부르는 7단계 비교 카드, §3)
 
 ## 6. Answer run (only if the gates passed)
 
-- Experiment name: _..._
-- Paired vs baseline: _B better N / A better N / same N, diff ±0.000, 95% CI [_, _]_
-- Tokens / latency vs baseline: _..._
-- LLM calls used: _answers __ + judge ___
+- Experiment name: `dev_006_decompose` (dev 119)
+- Paired vs `dev_001_k10`: 006 better 10 / `dev_001_k10` better 8 / same 101, 0.811 → 0.824 (차이 +0.013, 95% CI [−0.038, 0.063]). 순증 2 < 노이즈 7
+- 세트별 점수: art1 0.887 → 0.875 (+2/−3), art2 0.798 → 0.821 (+6/−4), art3 0.406 → 0.469 (+2/−1), 답변 불가 21/21 거절 유지
+- Tokens / latency vs `dev_001_k10`: 질문당 $0.000937 → $0.00108 (`dev_000_baseline`의 1.73배, 상한 안), 토큰 2,409 → 2,616, p50 1.48 → 3.85초, p90 1.96 → 4.68초 (상한 4.04초 초과)
+- LLM calls used: 분해 120 + answers 120 (smoke 1 포함) + judge 119, 질의 임베딩 355, $0.267
 
 ## 7. Decision and notes
 
-- Decision: _adopt / reject / inconclusive / below criteria, adopted by the owner_ · Approved by: _name, date_
-- Why, with question IDs: _..._
-- What the criteria missed, if anything: _..._
-- If `main` moved while this branch was open: _which cards merged meanwhile; "combined effect not measured" or the rerun against the new chain_
+- Decision: below criteria, reject (채택 설정은 `dev_001_k10` 그대로) · Approved by: §3의 기준에 따른 판정(순증 2 < 8, CI가 0을 포함, p90 초과). 소유자(henry)가 이 카드를 비교용으로 실행하는 데 2026-12-15에 동의했다(`report/PROCESS.md` §0). 판정의 확인은 아직 받지 않았다.
+- H6: 같은 자리 수에서 질문 분해가 규칙 기반 그래프보다 정답 조문을 더 많이 찾는다(+8/−0). 그래프가 찾은 정답 조문 중 분해가 놓친 것은 없다. 이 코퍼스와 질문에서는 빠진 조문을 찾는 데 명시적 참조보다 질문을 나누는 것이 낫다. LLM 추출 그래프(H3, H4)와는 비교하지 않았다.
+- 검색은 나아졌는데 점수가 오르지 않은 이유, with question IDs: 정답 조문이 더 들어온 9문항 중 점수가 오른 것은 3문항(qa_125_2hop_226, qa_421_2hop_650, qa_493_3hop_773)이다. 1문항(qa_202_2hop_350)은 이미 만점이었고, 4문항은 여전히 거절이거나 새로 거절했다(qa_102_3hop_175와 qa_209_3hop_360은 정답 조문이 모두 있는데 거절, qa_244_2hop_400과 qa_550_3hop_837은 일부만 있음). qa_608_3hop_919는 평균임금의 정의를 조문 번호로만 답해 1점 그대로다.
+- 점수가 바뀐 18문항 중 13문항은 들어온 정답 조문 수가 그대로다(좋아짐 7, 나빠짐 6). 더한 청크 3개가 달라지거나 답변이 흔들려 생긴 변화로 보이며(추정), 검색에서 얻은 차이를 가린다.
+- 남은 실패 27문항 중 16문항은 정답 조문 페이지가 모두 컨텍스트에 있다(`dev_001_k10`은 28문항 중 13). 그중 6문항이 거절이다. 검색을 더 고쳐도 답변 단계가 그대로면 점수에 다 나타나지 않는다.
+- What the criteria missed, if anything: 지연 상한. 검색을 차례로 하므로 하위 질문마다 임베딩 약 0.6초가 더해진다. 하위 질문 검색을 동시에 하면 줄겠지만 시험하지 않았고, 줄어도 순증 2로는 채택 기준에 못 미친다.
+- 시험하지 않은 것: 분해와 완화 답변 프롬프트(`prompts/answer_v2.md`, 카드 003)의 결합. 003은 qa_102_3hop_175와 qa_550_3hop_837에서 1점, qa_608_3hop_919에서 2점을 받았다.
+- Config: 비교 대상이므로 `configs/006-decompose.yaml`을 남긴다.
+- If `main` moved while this branch was open: 해당 없음.

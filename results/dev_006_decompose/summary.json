@@ -1,0 +1,502 @@
+{
+  "experiment": "dev_006_decompose",
+  "card": "experiments/006-decompose.md",
+  "split": "dev",
+  "sets": null,
+  "system": "decompose",
+  "retrieval_only": false,
+  "complete": true,
+  "incomplete": [],
+  "n_expected": 119,
+  "n_questions": 119,
+  "n_errors": 0,
+  "n_graded": 119,
+  "max_score": 2,
+  "project_settings": {
+    "golden_files": [
+      "golden.jsonl",
+      "unanswerable.jsonl"
+    ],
+    "max_score": 2,
+    "answerable_default": "answer_with_citation",
+    "behaviors": {
+      "answer_with_citation": {
+        "group": "answer",
+        "statuses": [
+          "answered"
+        ]
+      },
+      "abstain": {
+        "group": "abstain",
+        "statuses": [
+          "abstained"
+        ]
+      }
+    }
+  },
+  "pricing_hash": "6312c599f2",
+  "prices_used": {
+    "gemini-3.5-flash-lite": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "gemini-3.6-flash": {
+      "input": 0.75,
+      "output": 3.75
+    },
+    "gemini-embedding-2": {
+      "input": 0.2,
+      "output": 0
+    }
+  },
+  "index_key": "229d294c8f",
+  "file_hashes": {
+    "configs/001-k10.yaml": "24f31c4926",
+    "configs/006-decompose.yaml": "433b2710b0",
+    "configs/baseline.yaml": "a710ae5737",
+    "corpus/pages.jsonl": "7b9206d94d",
+    "golden/golden.jsonl": "e5bf7c6a05",
+    "golden/unanswerable.jsonl": "5c2c5ef70e",
+    "prompts/answer_v1.md": "d8d50c514b",
+    "prompts/decompose_v1.md": "9af3e13a74",
+    "prompts/judge_v1.md": "edbeeaa6c1"
+  },
+  "file_check": {
+    "changed_since_run": []
+  },
+  "card_check": {
+    "file": "experiments/006-decompose.md",
+    "hash_at_first_run": "71f6bd2dc5",
+    "hash_now": "71f6bd2dc5",
+    "first_run_experiment": "dev_006_decompose",
+    "first_run_at": "2026-12-15T08:30:20+00:00",
+    "edited_after_run": false
+  },
+  "compare_to": "dev_001_k10",
+  "changed": {
+    "decompose.k_per_query": {
+      "from": null,
+      "to": 7
+    },
+    "decompose.max_queries": {
+      "from": null,
+      "to": 3
+    },
+    "decompose.max_units": {
+      "from": null,
+      "to": 10
+    },
+    "decompose.model": {
+      "from": null,
+      "to": "gemini-3.5-flash-lite"
+    },
+    "decompose.prompt": {
+      "from": null,
+      "to": "prompts/decompose_v1.md"
+    },
+    "decompose.provider": {
+      "from": null,
+      "to": "gemini"
+    },
+    "decompose.temperature": {
+      "from": null,
+      "to": 0
+    },
+    "retrieval.k": {
+      "from": 5,
+      "to": 10
+    },
+    "system": {
+      "from": "hybrid",
+      "to": "decompose"
+    }
+  },
+  "changed_from_base": {
+    "decompose.k_per_query": {
+      "from": null,
+      "to": 7
+    },
+    "decompose.max_queries": {
+      "from": null,
+      "to": 3
+    },
+    "decompose.max_units": {
+      "from": null,
+      "to": 10
+    },
+    "decompose.model": {
+      "from": null,
+      "to": "gemini-3.5-flash-lite"
+    },
+    "decompose.prompt": {
+      "from": null,
+      "to": "prompts/decompose_v1.md"
+    },
+    "decompose.provider": {
+      "from": null,
+      "to": "gemini"
+    },
+    "decompose.temperature": {
+      "from": null,
+      "to": 0
+    },
+    "system": {
+      "from": "hybrid",
+      "to": "decompose"
+    }
+  },
+  "description": "질문 분해 검색 (그래프의 비그래프 비교 대상, 7단계)",
+  "config_file": "configs/006-decompose.yaml",
+  "config_hash": "4e0eedf1a5",
+  "config": {
+    "system": "decompose",
+    "corpus": {
+      "pages": "corpus/pages.jsonl"
+    },
+    "chunking": {
+      "max_chars": 400
+    },
+    "retrieval": {
+      "method": "hybrid",
+      "tokenizer": "ko_kiwi_content",
+      "k": 10,
+      "pool": 20
+    },
+    "embedding": {
+      "provider": "gemini",
+      "model": "gemini-embedding-2",
+      "dims": 768
+    },
+    "answer": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt": "prompts/answer_v1.md",
+      "temperature": 0
+    },
+    "judge": {
+      "name": "rubric-v1",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "prompt": "prompts/judge_v1.md"
+    },
+    "run": {
+      "timeout_s": 120,
+      "max_retries": 2
+    },
+    "decompose": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt": "prompts/decompose_v1.md",
+      "temperature": 0,
+      "max_queries": 3,
+      "k_per_query": 7,
+      "max_units": 10
+    },
+    "environment": {
+      "python": "3.13.13",
+      "git": {
+        "commit": "d278ff5",
+        "branch": "MumuKim0212/006-decompose",
+        "dirty": false,
+        "changes": null
+      },
+      "packages": {
+        "rag-labkit": "0.1.10",
+        "kiwipiepy": "0.25.1",
+        "kiwipiepy-model": "0.25.0",
+        "pymupdf": "2.2",
+        "rank-bm25": "0.2.2",
+        "google-genai": "3.6.1",
+        "numpy": "2.5.5",
+        "networkx": "3.7",
+        "pytest": "9.2.0"
+      }
+    },
+    "retrieval_only": false,
+    "file_hashes": {
+      "configs/001-k10.yaml": "24f31c4926",
+      "configs/006-decompose.yaml": "433b2710b0",
+      "configs/baseline.yaml": "a710ae5737",
+      "corpus/pages.jsonl": "7b9206d94d",
+      "golden/golden.jsonl": "e5bf7c6a05",
+      "golden/unanswerable.jsonl": "5c2c5ef70e",
+      "prompts/answer_v1.md": "d8d50c514b",
+      "prompts/decompose_v1.md": "9af3e13a74",
+      "prompts/judge_v1.md": "edbeeaa6c1"
+    },
+    "project_settings": {
+      "golden_files": [
+        "golden.jsonl",
+        "unanswerable.jsonl"
+      ],
+      "max_score": 2
+    },
+    "selection": {
+      "split": "dev",
+      "sets": null
+    },
+    "card_check": {
+      "file": "experiments/006-decompose.md",
+      "sections_hash": "71f6bd2dc5",
+      "at": "2026-12-15T08:30:20+00:00",
+      "config_named": true
+    },
+    "index_key": "229d294c8f"
+  },
+  "run": {
+    "concurrency": 4,
+    "timeout_s": 120,
+    "max_retries": 2
+  },
+  "environment": {
+    "python": "3.13.13",
+    "git": {
+      "commit": "d278ff5",
+      "branch": "MumuKim0212/006-decompose",
+      "dirty": false,
+      "changes": null
+    },
+    "packages": {
+      "rag-labkit": "0.1.10",
+      "kiwipiepy": "0.25.1",
+      "kiwipiepy-model": "0.25.0",
+      "pymupdf": "2.2",
+      "rank-bm25": "0.2.2",
+      "google-genai": "3.6.1",
+      "numpy": "2.5.5",
+      "networkx": "3.7",
+      "pytest": "9.2.0"
+    }
+  },
+  "environment_check": {
+    "git_commits": [
+      "d278ff5"
+    ],
+    "code_versions": [
+      "d278ff5"
+    ],
+    "mixed_commits": false
+  },
+  "scores": {
+    "correctness_mean": 0.8235,
+    "fully_correct": 0.7731
+  },
+  "metrics": {
+    "all_targets_hit": 0.8571,
+    "chars": 2348.0918,
+    "citation_in_context": 1.0,
+    "citation_n_citations": 1.2773,
+    "citation_on_target": 0.8571,
+    "evid": 0.8033,
+    "evid@1": 0.4098,
+    "evid@10": 0.8033,
+    "evid@3": 0.6318,
+    "evid@5": 0.6926,
+    "evid_full": 0.6327,
+    "first_chars": 1734.9898,
+    "first_evid": 0.7645,
+    "first_evid_full": 0.5816,
+    "first_gold": 1.7755,
+    "first_page_hit": 0.9796,
+    "first_rank": 1.4742,
+    "first_units": 7.0,
+    "gold": 1.9898,
+    "gold@1": 0.7551,
+    "gold@10": 1.9898,
+    "gold@3": 1.398,
+    "gold@5": 1.5714,
+    "mrr": 0.8493,
+    "n_targets": 1.7551,
+    "page_hit": 0.9898,
+    "page_hit@1": 0.7551,
+    "page_hit@10": 0.9898,
+    "page_hit@3": 0.9286,
+    "page_hit@5": 0.9694,
+    "pool_chars": 4917.1122,
+    "pool_evid": 0.8309,
+    "pool_evid_full": 0.6837,
+    "pool_gold": 2.2449,
+    "pool_page_hit": 1.0,
+    "pool_units": 20.0,
+    "status_ok": 0.8908,
+    "target_recall": 0.9337,
+    "units": 9.8673
+  },
+  "by_set": {
+    "art1": {
+      "n": 40,
+      "correctness_mean": 0.875,
+      "fully_correct": 0.85,
+      "metrics": {
+        "all_targets_hit": 0.975,
+        "chars": 2421.625,
+        "citation_in_context": 1.0,
+        "citation_n_citations": 1.3,
+        "citation_on_target": 0.925,
+        "evid": 0.8344,
+        "evid@1": 0.5656,
+        "evid@10": 0.8344,
+        "evid@3": 0.7594,
+        "evid@5": 0.8094,
+        "evid_full": 0.75,
+        "first_chars": 1829.15,
+        "first_evid": 0.8344,
+        "first_evid_full": 0.75,
+        "first_gold": 1.45,
+        "first_page_hit": 0.975,
+        "first_rank": 1.5128,
+        "first_units": 7.0,
+        "gold": 1.5,
+        "gold@1": 0.725,
+        "gold@10": 1.5,
+        "gold@3": 1.275,
+        "gold@5": 1.375,
+        "mrr": 0.8208,
+        "n_targets": 1.0,
+        "page_hit": 0.975,
+        "page_hit@1": 0.725,
+        "page_hit@10": 0.975,
+        "page_hit@3": 0.9,
+        "page_hit@5": 0.95,
+        "pool_chars": 4969.0,
+        "pool_evid": 0.8594,
+        "pool_evid_full": 0.775,
+        "pool_gold": 1.6,
+        "pool_page_hit": 1.0,
+        "pool_units": 20.0,
+        "status_ok": 0.95,
+        "target_recall": 0.975,
+        "units": 9.725
+      }
+    },
+    "art2": {
+      "n": 42,
+      "correctness_mean": 0.8214,
+      "fully_correct": 0.7381,
+      "metrics": {
+        "all_targets_hit": 0.8333,
+        "chars": 2318.6667,
+        "citation_in_context": 1.0,
+        "citation_n_citations": 1.7857,
+        "citation_on_target": 0.9048,
+        "evid": 0.7998,
+        "evid@1": 0.3401,
+        "evid@10": 0.7998,
+        "evid@3": 0.5855,
+        "evid@5": 0.651,
+        "evid_full": 0.619,
+        "first_chars": 1678.6905,
+        "first_evid": 0.7559,
+        "first_evid_full": 0.5714,
+        "first_gold": 1.881,
+        "first_page_hit": 0.9762,
+        "first_rank": 1.5714,
+        "first_units": 7.0,
+        "gold": 2.0952,
+        "gold@1": 0.7381,
+        "gold@10": 2.0952,
+        "gold@3": 1.4048,
+        "gold@5": 1.619,
+        "mrr": 0.8427,
+        "n_targets": 2.0,
+        "page_hit": 1.0,
+        "page_hit@1": 0.7381,
+        "page_hit@10": 1.0,
+        "page_hit@3": 0.9286,
+        "page_hit@5": 0.9762,
+        "pool_chars": 4901.5714,
+        "pool_evid": 0.8323,
+        "pool_evid_full": 0.6667,
+        "pool_gold": 2.4762,
+        "pool_page_hit": 1.0,
+        "pool_units": 20.0,
+        "status_ok": 0.9048,
+        "target_recall": 0.9167,
+        "units": 9.9524
+      }
+    },
+    "art3": {
+      "n": 16,
+      "correctness_mean": 0.4688,
+      "fully_correct": 0.375,
+      "metrics": {
+        "all_targets_hit": 0.625,
+        "chars": 2241.5,
+        "citation_in_context": 1.0,
+        "citation_n_citations": 1.5625,
+        "citation_on_target": 0.5625,
+        "evid": 0.7351,
+        "evid@1": 0.2033,
+        "evid@10": 0.7351,
+        "evid@3": 0.4342,
+        "evid@5": 0.5099,
+        "evid_full": 0.375,
+        "first_chars": 1647.375,
+        "first_evid": 0.6122,
+        "first_evid_full": 0.1875,
+        "first_gold": 2.3125,
+        "first_page_hit": 1.0,
+        "first_rank": 1.125,
+        "first_units": 7.0,
+        "gold": 2.9375,
+        "gold@1": 0.875,
+        "gold@10": 2.9375,
+        "gold@3": 1.6875,
+        "gold@5": 1.9375,
+        "mrr": 0.9375,
+        "n_targets": 3.0,
+        "page_hit": 1.0,
+        "page_hit@1": 0.875,
+        "page_hit@10": 1.0,
+        "page_hit@3": 1.0,
+        "page_hit@5": 1.0,
+        "pool_chars": 4828.1875,
+        "pool_evid": 0.7559,
+        "pool_evid_full": 0.5,
+        "pool_gold": 3.25,
+        "pool_page_hit": 1.0,
+        "pool_units": 20.0,
+        "status_ok": 0.5625,
+        "target_recall": 0.875,
+        "units": 10.0
+      }
+    },
+    "unanswerable": {
+      "n": 21,
+      "correctness_mean": 1.0,
+      "fully_correct": 1.0,
+      "metrics": {
+        "citation_n_citations": 0.0,
+        "status_ok": 1.0
+      }
+    }
+  },
+  "cost": {
+    "usd": 0.128541,
+    "wasted_usd": 0.001419,
+    "total_usd": 0.12996,
+    "usd_per_question": 0.00108,
+    "usd_by_model": {
+      "gemini-embedding-2": 0.004571,
+      "gemini-3.5-flash-lite": 0.12397
+    },
+    "judge_usd": 0.137304,
+    "judge_regrade_usd": 0.0,
+    "index_build_usd": 0.47056,
+    "input_tokens": 294230,
+    "output_tokens": 17023,
+    "thinking_tokens": 0,
+    "tokens_per_question": 2615.6
+  },
+  "calls": {
+    "llm": 238,
+    "llm_per_question": 2.0,
+    "searches_per_question": 2.958,
+    "judge": 119
+  },
+  "latency_s": {
+    "p50": 3.846,
+    "p90": 4.681
+  },
+  "created_at": "2026-12-15T17:35:58"
+}
