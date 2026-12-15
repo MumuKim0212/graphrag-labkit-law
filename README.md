@@ -8,5 +8,5 @@
 - 마감 2026-12-30, 예산 $35($30에서 중단)
 
 시스템 코드는 템플릿에서 가져온다. 버그는 템플릿에서 고친 뒤 여기로 복사한다.
-- 가져온 것: 템플릿 커밋 `c245969`(2026-12-15)의 `src/graphrag_ko/`(`demo.py` 제외: 템플릿의 `tests/`를 읽는다), `third_party/autorag/`(라이선스), `prompts/`(시작 버전), `configs/examples/`, `labkit.yaml`, `requirements.txt`, `docs/ONTOLOGY.md`와 각 폴더 README. 테스트는 템플릿에만 있다.
+- 가져온 것: 템플릿 커밋 `c245969`(2026-12-15)의 `src/graphrag_ko/`(`demo.py` 제외: 템플릿의 `tests/`를 읽는다), `third_party/autorag/`(라이선스), `prompts/`(시작 버전), `configs/examples/`, `labkit.yaml`, `requirements.txt`, `docs/ONTOLOGY.md`와 각 폴더 README. 테스트는 템플릿에만 있다. 2026-12-15에 `src/graphrag_ko/graph_retrieve.py`를 다시 복사했다(`expansion.seed_rest` 추가; 템플릿에는 아직 커밋되지 않음).
 KoBLEX(CC BY-NC 4.0) 원본은 `scratch/`(git 무시)에만 두고 커밋하지 않는다.
