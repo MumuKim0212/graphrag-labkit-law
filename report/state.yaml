@@ -61,6 +61,15 @@ steps:
       by: henry
       at: '2026-12-15T13:09:59'
       note: ''
+  4:
+    criteria:
+      1:
+        digest: 5c1c95ea
+        evidence: 'report/PROCESS.md §4: target_recall chosen, r 0.707 over 98 answerable
+          dev questions (0.696 over art2+art3), page_hit 0.240, mrr 0.171; direction
+          agreement card 001: 13 same, 0 opposite of 24 changed'
+        by: henry
+        at: '2026-12-15T13:34:31'
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -119,3 +128,10 @@ log:
   action: approve
   step: 3
   detail: ''
+- at: '2026-12-15T13:34:31'
+  by: henry
+  action: tick
+  step: 4
+  detail: '1: report/PROCESS.md §4: target_recall chosen, r 0.707 over 98 answerable
+    dev questions (0.696 over art2+art3), page_hit 0.240, mrr 0.171; direction agreement
+    card 001: 13 same, 0 opposite of 24 changed'
