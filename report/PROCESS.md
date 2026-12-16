@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. Next: LLM 추출 파일럿(§6.0). 2차 실행과 감사 1단계 채점까지 했고 결론은 아직 정해지지 않았다. 2단계 라벨 방식의 소유자 결정을 기다린다(`report/PILOT_EXTRACT.md` §7.5).
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. Next: LLM 추출 파일럿(§6.0). 2차 실행과 감사 1단계 채점까지 했고 결론은 아직 정해지지 않았다. 2단계는 Opus가 라벨을 매겼고 소유자의 확인을 기다린다(`report/PILOT_EXTRACT.md` §4.4).
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -30,7 +30,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 004 이웃 청크 확장 (비그래프 대조군) | 6 | MumuKim0212 | done | `MumuKim0212/004-neighbors` | 2026-12-15 |
 | 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | done | `MumuKim0212/005-graph-rules` | 2026-12-15 |
 | 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
-| LLM 추출 파일럿 (H3·H4): 감사 1단계 채점, 2단계 라벨 방식 결정 대기 | 6 (§6.0) | MumuKim0212 | in review | `main` | 2026-12-16 |
+| LLM 추출 파일럿 (H3·H4): 감사 2단계, 소유자 확인 대기 | 6 (§6.0) | MumuKim0212 | in review | `main` | 2026-12-16 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
