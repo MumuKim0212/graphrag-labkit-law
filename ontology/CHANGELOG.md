@@ -2,7 +2,7 @@
 
 One entry per version: what changed, why, and what it was designed from. A version a run used is never edited.
 
-## v3 (2026-12-16)
+## v3 (2026-12-16, used by the second extraction pilot)
 
 For the second extraction pilot (`report/PILOT_EXTRACT.md` §7.3). Classes, relations and descriptions are v2's; the text
 the model gets is identical.

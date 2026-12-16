@@ -4,7 +4,7 @@ here. Keep it under one screen. Facts and numbers come from report/PROCESS.md, n
 Keep guide comment in place after editing.
 -->
 
-# RESUME (2026-12-15)
+# RESUME (2026-12-16)
 
 ## State
 - Steps 1-5 approved. Step 6 (experiments) is current; its exit criteria are not ticked yet. Commit only when the owner asks; no `Co-Authored-By` line. No remote yet. All card branches are merged into `main`.
@@ -14,11 +14,11 @@ Keep guide comment in place after editing.
 - Filling the same 3 of 10 slots, target_recall on 98 answerable dev questions: search ranks 8-10 0.905, neighbors 0.896, rule graph 0.896 (PPR 0.898), sub-questions 0.934. Decomposition beats the graph +8/-0 (more than noise 7).
 - Card 005: stopped at the gate. Even with perfect link choice only 7 questions are one link away from a missing target (gate 8).
 - Card 006: score 0.824 (+10/-8, within noise), USD 1.73x, p90 4.68 s (over the cap). Of its 27 failures, 16 have every target page in the context.
-- Spent: $2.73 of the $30 stop line (ledger §10).
+- Spent: $2.98 of the $30 stop line (ledger §10).
 
 ## Next (3)
-1. Owner: decide on the pilot's prompt flaw (`report/PILOT_EXTRACT.md` §7.2) before any label. If it is to be fixed: prompts v3 for both arms (new files), paragraph numbers dropped from article names in the template's `canonical_key`, rerun under `pilot_*_v2` with the same seed ($0.26), new sheet `pilot_audit_v2.csv`. The criteria (§3) stay as confirmed.
-2. Owner labels the sheet (§4); then `score`, re-estimate the $30 total from the real cost (§2), record the result in §7 and PROCESS §6.0. A full build needs the owner's approval; below the criteria there is none.
+1. Owner labels `golden/pilot_audit_v2_1.csv` only (`report/PILOT_EXTRACT.md` §4). Then `python scripts/pilot_audit.py score --audit golden/pilot_audit_v2_1.csv`; its `NEXT` line follows the rule fixed before labeling (§4.1) and says whether sheet 2 is needed. Never open or quote the key files to the owner before that.
+2. Record the verdict in §7 and PROCESS §6.0 (criteria §3, H4 separately), and the label date in `golden/review_log.md`. A full build needs the owner's approval; below the criteria there is none. Standard price already misses criterion 4 (USD 22.89 > 21), the Batch price meets it (11.45): ask about Batch only if the precision criteria pass.
 3. After the pilot: the graph setting for the final test (owner); tick the step 6 criteria on `main` when no more cards are planned.
 
 ## Rules that bite
@@ -33,11 +33,11 @@ Keep guide comment in place after editing.
 - `ontology/v1.yaml` is used by a run: frozen. A graph config has its own index, so a build embeds all chunks again ($0.47, about 12 minutes).
 - The golden set is not corrected (owner): report dev scores also without qa_74_3hop_116 and qa_145_2hop_559_rand (`report/EVALUATION.md` §7).
 - Card 005 ran before out-of-corpus nodes were excluded from graph expansion; a replay gives the same recall.
-- Prompts v2, `ontology/v2.yaml` and the pilot configs were used by the pilot: frozen.
+- Extraction prompts v2 and v3, `ontology/v2.yaml`, `v3.yaml` and the four pilot configs were used by the pilots: frozen. The first pilot (`pilot_*_v1`) had a prompt flaw and is not labeled.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
 
 ## Open
-- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `d51746b`. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
+- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `d51746b` plus `subparts` (`ontology.py`, `graph_extract.py`, tests), not committed there yet. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
 - An extracted graph's article node holds the chunks that cite it, and its own chunks only if a relation was extracted there: settle before a full build.
 
 ## Blocked
