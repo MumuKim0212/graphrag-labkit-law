@@ -148,6 +148,21 @@ steps:
       by: henry
       at: '2026-12-16T13:15:49'
       note: ''
+  8:
+    criteria:
+      1:
+        digest: 8b3283cf
+        evidence: PROCESS §8.1 configs committed before 5d311bb; five test experiments,
+          115 questions each, run once, results b3999d4; no config, criterion or prompt
+          changed after
+        by: henry
+        at: '2026-12-16T13:54:32'
+      4:
+        digest: 26d1b87c
+        evidence: report/RETROSPECTIVE.md, all sections, numbers from EVALUATION.md
+          and the cards
+        by: henry
+        at: '2026-12-16T13:54:33'
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -288,3 +303,16 @@ log:
   action: approve
   step: 7
   detail: ''
+- at: '2026-12-16T13:54:32'
+  by: henry
+  action: tick
+  step: 8
+  detail: '1: PROCESS §8.1 configs committed before 5d311bb; five test experiments,
+    115 questions each, run once, results b3999d4; no config, criterion or prompt
+    changed after'
+- at: '2026-12-16T13:54:33'
+  by: henry
+  action: tick
+  step: 8
+  detail: '4: report/RETROSPECTIVE.md, all sections, numbers from EVALUATION.md and
+    the cards'
