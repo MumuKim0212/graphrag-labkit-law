@@ -17,7 +17,7 @@ Keep guide comment in place after editing.
 - Spent: $2.98 of the $30 stop line (ledger §10).
 
 ## Next (3)
-1. Stage 1 is scored (`report/PILOT_EXTRACT.md` §7.5): not settled, so sheet 2 (`golden/pilot_audit_v2_2.csv`, 115 relations) is needed. Its labels came from Sonnet and Opus, settled by Claude (§4.2), kappa 0.16; with Sonnet's labels alone stage 1 would pass. The owner decides how sheet 2 is labeled and whether a person labels a blind sample. Then `python scripts/pilot_audit.py score --audit golden/pilot_audit_v2_1.csv golden/pilot_audit_v2_2.csv`.
+1. Stage 1 is scored (`report/PILOT_EXTRACT.md` §7.5): not settled, so sheet 2 (`golden/pilot_audit_v2_2.csv`, 115 relations) is needed. Its labels came from Sonnet and Opus, settled by Claude (§4.2), kappa 0.16; with Sonnet's labels alone stage 1 would pass. The owner first settles the 25 disputed rows in `scratch/audit_v2_1/review_25.csv`: copy those verdicts into sheet 1 (keep a copy of the old one), score stage 1 again and follow §4.1; the rule is in §4.3. If sheet 2 is still needed, ask how it is labeled. Then `python scripts/pilot_audit.py score --audit golden/pilot_audit_v2_1.csv golden/pilot_audit_v2_2.csv`.
 2. Record the verdict in §7 and PROCESS §6.0 (criteria §3, H4 separately), and the label date in `golden/review_log.md`. A full build needs the owner's approval; below the criteria there is none. Standard price already misses criterion 4 (USD 22.89 > 21), the Batch price meets it (11.45): ask about Batch only if the precision criteria pass.
 3. After the pilot: the graph setting for the final test (owner); tick the step 6 criteria on `main` when no more cards are planned.
 
