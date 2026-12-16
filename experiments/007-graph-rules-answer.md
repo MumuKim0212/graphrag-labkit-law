@@ -64,6 +64,7 @@ Branch: `MumuKim0212/007-graph-rules-answer` · Config: `configs/007-graph-rules
 
 dev의 검색 결과는 카드 005 §5에 있다(target_recall 0.896 대 k 10의 0.905, +3 / −5). 다시 실행하지 않는다.
 
+- dev smoke 1문항(qa_0_2hop_1_rand, 2026-12-16): 검색 7 + 그래프 3 = 청크 10개로 정상 동작. 인덱스를 다시 만들지 않았다.
 - Gates passed? n/a: 소유자가 승인한 보고용 예외(§1). 같은 설정은 카드 005의 게이트를 통과하지 못했다
 
 ## 6. Answer run (only if the gates passed)
