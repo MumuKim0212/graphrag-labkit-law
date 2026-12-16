@@ -126,6 +126,24 @@ steps:
       by: henry
       at: '2026-12-16T13:14:04'
       note: ''
+  7:
+    criteria:
+      1:
+        digest: 210280bb
+        evidence: 'card 006: sections 1-4 unchanged since the first run, 5-7 filled;
+          PROCESS §6.1 row and §10 ledger; not adopted, card and results merged (ff54c0b),
+          config kept as the graph''s comparison; attribution: 12 questions got a
+          target only through a sub-question, first_context against final context,
+          sub-question ranks (card 006 §5)'
+        by: henry
+        at: '2026-12-16T13:15:02'
+      2:
+        digest: d28fa670
+        evidence: 'report/PROCESS.md §7: the chain is still dev_001_k10, so §5 is
+          its triage; 4 compound questions needing another law (qa_244, qa_653, qa_550,
+          qa_608) and H6; flow in report/SYSTEM_DESIGN.md'
+        by: henry
+        at: '2026-12-16T13:15:04'
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -245,3 +263,19 @@ log:
   action: approve
   step: 6
   detail: ''
+- at: '2026-12-16T13:15:02'
+  by: henry
+  action: tick
+  step: 7
+  detail: '1: card 006: sections 1-4 unchanged since the first run, 5-7 filled; PROCESS
+    §6.1 row and §10 ledger; not adopted, card and results merged (ff54c0b), config
+    kept as the graph''s comparison; attribution: 12 questions got a target only through
+    a sub-question, first_context against final context, sub-question ranks (card
+    006 §5)'
+- at: '2026-12-16T13:15:04'
+  by: henry
+  action: tick
+  step: 7
+  detail: '2: report/PROCESS.md §7: the chain is still dev_001_k10, so §5 is its triage;
+    4 compound questions needing another law (qa_244, qa_653, qa_550, qa_608) and
+    H6; flow in report/SYSTEM_DESIGN.md'
