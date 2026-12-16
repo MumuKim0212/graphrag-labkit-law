@@ -18,7 +18,7 @@ Keep guide comment in place after editing.
 - Spent: $2.98 of the $30 stop line (ledger §10).
 
 ## Next
-1. Owner: approve step 7 (criteria claimed 2026-12-16: card 006, PROCESS §7). Step 6 is approved; card 007's sections 6-7 follow the test.
+1. Step 7 approved 2026-12-16; the owner started the test run the same day (PROCESS §8). If it stopped midway, rerun the same command: finished questions are skipped.
 2. Step 8, when the owner starts it: five systems once each from `main` (PROCESS §8.1). Primary comparison: rule graph (card 007) against k 10 by answer score; verdict rule in card 007 §3, fixed before the run. Never add `--final` on your own.
 3. Report every comparison also without the questions closed-book got fully right: `python -m graphrag_ko.eval_by_type --a .. --b .. --without-correct test_002_closed_book --final`. Not for comparisons with closed-book itself.
 
@@ -39,7 +39,7 @@ Keep guide comment in place after editing.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
 
 ## Open
-- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `2dbce5e` plus `eval_by_type --without-correct` (and its test), not committed there yet. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
+- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `2dbce5e` (then `f2fccb0` for `eval_by_type`). `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
 - An extracted graph's article node holds the chunks that cite it, and its own chunks only if a relation was extracted there: settle before a full build.
 
 ## Blocked
