@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. LLM 추출 파일럿(§6.0)은 기준 미달로 끝났고 본 구축은 하지 않는다. 최종 test의 시스템 네 개를 정했다(§0). Next: 규칙 기반 그래프를 test에서 답변까지 실행할 방법을 소유자가 정하고, 6단계를 승인한다.
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. LLM 추출 파일럿(§6.0)은 기준 미달로 끝났고 본 구축은 하지 않는다. 최종 test의 시스템 네 개를 정했다(§0). Next: 카드 007(test의 주 비교)을 병합한 뒤 소유자가 6단계를 승인한다.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -31,6 +31,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | done | `MumuKim0212/005-graph-rules` | 2026-12-15 |
 | 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
 | LLM 추출 파일럿 (H3·H4): 기준 미달, 본 구축 없음 | 6 (§6.0) | MumuKim0212 | done | `main` | 2026-12-16 |
+| 카드 007 규칙 기반 그래프의 답변 비교 (보고용, test의 주 비교) | 6, 8 | MumuKim0212 | in progress | `MumuKim0212/007-graph-rules-answer` | 2026-12-16 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -69,7 +70,9 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-16: 소유자가 2단계의 Opus 판정에 모두 동의했다. 시트를 따로 채우지 않았으므로 계획한 독립 확인은 아니다. Opus의 라벨을 최종으로 쓴다(`report/PILOT_EXTRACT.md` §4.4). 채점 전에 기록했다.
 - 2026-12-16: 추출 파일럿이 정밀도 기준에 미달해, 2026-12-15의 소유자 결정(기준에 못 미치면 본 구축 없이 기록)에 따라 LLM 추출 그래프의 본 구축은 하지 않는다.
 - 2026-12-16: 소유자 결정. 최종 test는 시스템 네 개로 한다: 베이스라인, k 10(`configs/001-k10.yaml`, 채택된 설정이자 최종 시스템), 규칙 기반 그래프(카드 005의 설정), 질문 분해(카드 006). LLM 추출 그래프는 만들지 않았으므로 넣지 않는다. 추정 비용 약 $1.00(`report/PILOT_EXTRACT.md` §2). 그래프와 질문 분해는 dev에서 채택되지 않았지만, 프로젝트의 질문("그래프가 도움이 되는가")에 답하는 비교라 넣는다(`docs/steps/08-final-test.md` 1).
-- 2026-12-16: 미결(소유자 결정 필요). 카드 005는 게이트 미통과(`Gates passed? no`)라 `labkit run`이 답변 실행을 거부하고, test도 마찬가지다. 카드의 그 줄은 결과이므로 고치지 않는다. test 전에 실행 방법을 정한다: 보고용 비교 카드를 새로 만들거나, 그래프는 test에서도 검색만 비교한다.
+- 2026-12-16: 소유자 결정. 규칙 기반 그래프를 test에서 답변까지 실행하기 위해 보고용 비교 카드 007을 만든다. **예외다:** 같은 설정이 카드 005의 dev 게이트를 통과하지 못했으므로(순증 −2, headroom −1), 보통은 답변을 실행하지 않는다. `labkit run`도 005의 `Gates passed? no` 때문에 거부한다. 그 기록은 고치지 않는다. 이유: 프로젝트의 질문이 "그래프가 답변에 도움이 되는가"인데 검색 비교만으로는 답할 수 없고, 8단계 문서도 보고에 필요한 비교는 dev에서 진 구조라도 실행하라고 한다. 007은 채택 후보가 아니다: 최종 시스템은 test 결과와 상관없이 k 10이다.
+- 2026-12-16: 소유자 결정. 최종 test의 **주 비교는 규칙 기반 그래프 대 k 10의 답변 점수**다. 판정 규칙은 test 전에 카드 007 §3에 적는다.
+- 2026-12-16: 소유자 결정. closed-book(카드 002)도 test에 넣어 시스템은 다섯 개가 된다. closed-book이 완전히 맞힌 문항을 뺀 점수를 모든 비교에 함께 보고한다(`eval_by_type --without-correct`).
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
