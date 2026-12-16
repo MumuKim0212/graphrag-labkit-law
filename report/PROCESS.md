@@ -63,6 +63,7 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-15: 소유자 결정. 최종 test에 넣을 그래프 설정은 파일럿 결과를 보고 정한다.
 - 2026-12-16: 소유자 결정. 추출 파일럿을 고친 프롬프트로 다시 실행한다(`report/PILOT_EXTRACT.md` §7.2의 결함). 1차는 라벨 없이 버리고, §3의 기준은 그대로 둔다.
 - 2026-12-16: 소유자가 감사 청크를 적게 시작해 나중에 늘릴 수 있는지 물었다. 가능하되 늘리는 조건은 라벨 전에 정한다: 40개를 먼저 보고 99% 구간으로 분명할 때만 멈추며, 아니면 80개까지 본다(`report/PILOT_EXTRACT.md` §4.1). §3의 기준값은 그대로다.
+- 2026-12-16: 소유자 결정. 파일럿 감사의 라벨 방식을 바꿨다. 소유자가 직접 매기기로 했으나(2026-12-15), 1단계(관계 121개)는 Claude Sonnet과 Opus가 따로 매기고 Claude가 전부 다시 읽어 확정했다. 사람이 매긴 라벨은 없다. 불일치 25개는 모두 Opus 쪽으로 확정되어 최종 라벨은 Opus 라벨과 같다. 방식과 한계는 `report/PILOT_EXTRACT.md` §4.2, §6. 이 기록은 채점 전에 커밋했고, §3의 기준값과 §4.1의 규칙은 그대로다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
