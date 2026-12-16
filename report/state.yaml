@@ -92,6 +92,36 @@ steps:
       by: henry
       at: '2026-12-15T16:34:49'
       note: ''
+  6:
+    criteria:
+      1:
+        digest: bf985206
+        evidence: 'cards 001-006: sections 5-7 filled; sections 1-4 unchanged since
+          the first run (card_check.edited_after_run false in results/*/summary.json,
+          and no difference in git)'
+        by: henry
+        at: '2026-12-16T11:41:14'
+      2:
+        digest: c12c32f4
+        evidence: 'report/PROCESS.md §6.1 rows 001-006, §6.2 adopted chain (baseline,
+          001), §10 ledger: every card''s calls and both extraction pilots, 29,498
+          calls'
+        by: henry
+        at: '2026-12-16T11:41:15'
+      3:
+        digest: 7c1fb3a3
+        evidence: '001 adopted by henry 2026-12-15, merged (a81b82e); no remote, so
+          local --no-ff merges instead of PRs. 002-006 not adopted: card and results
+          merged; 003''s config removed, 002 and 004-006 configs kept on main as controls
+          for comparison (not in the adopted chain)'
+        by: henry
+        at: '2026-12-16T11:41:16'
+      4:
+        digest: 355cdbb7
+        evidence: 'report/PROCESS.md §4: card 001, 24 changed questions: 13 same direction,
+          0 opposite, 11 unchanged proxy; target_recall kept'
+        by: henry
+        at: '2026-12-16T11:41:18'
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -179,3 +209,30 @@ log:
   action: approve
   step: 5
   detail: ''
+- at: '2026-12-16T11:41:14'
+  by: henry
+  action: tick
+  step: 6
+  detail: '1: cards 001-006: sections 5-7 filled; sections 1-4 unchanged since the
+    first run (card_check.edited_after_run false in results/*/summary.json, and no
+    difference in git)'
+- at: '2026-12-16T11:41:15'
+  by: henry
+  action: tick
+  step: 6
+  detail: '2: report/PROCESS.md §6.1 rows 001-006, §6.2 adopted chain (baseline, 001),
+    §10 ledger: every card''s calls and both extraction pilots, 29,498 calls'
+- at: '2026-12-16T11:41:16'
+  by: henry
+  action: tick
+  step: 6
+  detail: '3: 001 adopted by henry 2026-12-15, merged (a81b82e); no remote, so local
+    --no-ff merges instead of PRs. 002-006 not adopted: card and results merged; 003''s
+    config removed, 002 and 004-006 configs kept on main as controls for comparison
+    (not in the adopted chain)'
+- at: '2026-12-16T11:41:18'
+  by: henry
+  action: tick
+  step: 6
+  detail: '4: report/PROCESS.md §4: card 001, 24 changed questions: 13 same direction,
+    0 opposite, 11 unchanged proxy; target_recall kept'
