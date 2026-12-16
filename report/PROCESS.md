@@ -66,6 +66,7 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-16: 소유자 결정. 파일럿 감사의 라벨 방식을 바꿨다. 소유자가 직접 매기기로 했으나(2026-12-15), 1단계(관계 121개)는 Claude Sonnet과 Opus가 따로 매기고 Claude가 전부 다시 읽어 확정했다. 사람이 매긴 라벨은 없다. 불일치 25개는 모두 Opus 쪽으로 확정되어 최종 라벨은 Opus 라벨과 같다. 방식과 한계는 `report/PILOT_EXTRACT.md` §4.2, §6. 이 기록은 채점 전에 커밋했고, §3의 기준값과 §4.1의 규칙은 그대로다.
 - 2026-12-16: 소유자 결정. 1단계에서 두 모델이 갈린 25개는 Sonnet 서브에이전트의 절충안까지 나란히 보고 소유자가 직접 확정한다. 소유자의 판정이 최종 라벨이 되고 §4.1의 규칙을 다시 적용한다. 반영 방법과 한계는 소유자가 보기 전에 적었다(`report/PILOT_EXTRACT.md` §4.3).
 - 2026-12-16: 소유자 결정. 2단계(관계 115개)는 Claude Opus가 매기고, 소유자가 틀림과 경계 전부와 맞음 중 무작위 20개를 확인한다. 소유자의 시트에는 Opus의 판정을 싣지 않는다. 반영 규칙은 라벨 전에 정했다(`report/PILOT_EXTRACT.md` §4.4).
+- 2026-12-16: 소유자가 2단계의 Opus 판정에 모두 동의했다. 시트를 따로 채우지 않았으므로 계획한 독립 확인은 아니다. Opus의 라벨을 최종으로 쓴다(`report/PILOT_EXTRACT.md` §4.4). 채점 전에 기록했다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
