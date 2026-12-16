@@ -7,27 +7,24 @@ Keep guide comment in place after editing.
 # RESUME (2026-12-16)
 
 ## State
-- Steps 1-6 approved. Step 7 (card 006) is current, criteria claimed. Commit only when the owner asks; no `Co-Authored-By` line. No remote yet. All card branches are merged into `main`.
-- Adopted chain: baseline (0.685), then card 001 `retrieval.k` 10 (`dev_001_k10`, 0.811). New cards: `base: 001-k10.yaml`, `compare_to: dev_001_k10`.
-- Cost cap since card 004: answer USD/question ≤ 0.001252 (2x baseline), p90 ≤ 4.04 s. The answer step always gets 10 chunks (PROCESS §0).
-- Cards since: 002 closed-book (control, 0.496), 003 answer_v2 (rejected, +13/-8), 004 neighbors, 005 rule graph, 006 decomposition. The order the owner set (004, 005, 006) is finished.
-- Filling the same 3 of 10 slots, target_recall on 98 answerable dev questions: search ranks 8-10 0.905, neighbors 0.896, rule graph 0.896 (PPR 0.898), sub-questions 0.934. Decomposition beats the graph +8/-0 (more than noise 7).
-- Card 005: stopped at the gate. Even with perfect link choice only 7 questions are one link away from a missing target (gate 8).
-- Card 006: score 0.824 (+10/-8, within noise), USD 1.73x, p90 4.68 s (over the cap). Of its 27 failures, 16 have every target page in the context.
-- Extraction pilot: finished, below the precision criteria, no full build (`report/PILOT_EXTRACT.md` §7.7). Precision 0.676 without a schema, 0.809 with the ontology (H4's precision part supported, not without the citations). Labels are Claude Opus's, agreed by the owner.
-- Spent: $2.98 of the $30 stop line (ledger §10).
+- Steps 1-7 approved. Step 8: all five test runs are finished, graded and written up. **The test split is spent: never run it again, and change no config, criterion or prompt because of it.**
+- Final system: `configs/001-k10.yaml` (k 10), test 0.800, dev 0.811. Baseline 0.683, rule graph 0.743, decomposition 0.830 (within noise of k 10), closed-book 0.513.
+- Primary comparison, by the rule fixed in card 007 §3: the rule graph lowers the answer score, -0.057, 95% CI [-0.109, -0.004], 6 better / 16 worse. Borderline: one judge inconsistency on identical answers (U032) decides it (`report/EVALUATION.md` §4.1). Report it with that sentence, never as "the graph clearly hurts".
+- Cause found: in 6 questions the graph's chunks displaced the search ranks 8-10 that k 10 cited; no answer cited a chunk only the graph brought (`scripts/test_changes.py`).
+- LLM-extracted graph: not built (precision below the criteria, `report/PILOT_EXTRACT.md` §7.7).
+- Spent: $4.11 of the $30 stop line (ledger §10). Commit only when the owner asks; no `Co-Authored-By` line. No remote yet.
 
 ## Next
-1. Step 7 approved 2026-12-16; the owner started the test run the same day (PROCESS §8). If it stopped midway, rerun the same command: finished questions are skipped.
-2. Step 8, when the owner starts it: five systems once each from `main` (PROCESS §8.1). Primary comparison: rule graph (card 007) against k 10 by answer score; verdict rule in card 007 §3, fixed before the run. Never add `--final` on your own.
-3. Report every comparison also without the questions closed-book got fully right: `python -m graphrag_ko.eval_by_type --a .. --b .. --without-correct test_002_closed_book --final`. Not for comparisons with closed-book itself.
+1. The owner fills `scratch/judge_check/sheet.md` (10 answers, judge grades hidden; git ignored). Do not tell the owner any grade of those questions before that. If the sheet is lost, `python scripts/judge_check.py make` writes the same sample again.
+2. Then `python scripts/judge_check.py score`; write the agreement and every disagreement into `report/EVALUATION.md` §7 "Judge reliability" and `report/PROCESS.md` §8.3, tick criterion 3 of step 8, and commit.
+3. The owner approves step 8. Never approve a step yourself.
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.
 - Count hops by `contexts`, not by `n_hops`. The `train` file equals `test`.
 - For multi-hop questions use `target_recall` and `all_targets_hit` (measure `all_targets`), not `page_hit`.
 - `set` is `art<n>` by distinct articles. The answer's `출처: [1] 민법 p.284` shows a position in the law, not an article number (`corpus/page_map.tsv` maps it).
-- The unanswerable questions (test half included) are written out in `scripts/make_unanswerable.py`. Their test results stay locked until step 8.
+- The unanswerable questions (test half included) are written out in `scripts/make_unanswerable.py`.
 - `results/<exp>/runs.jsonl` (git-ignored) includes the smoke row (`config.smoke: true`); it is not scored.
 - Fix code in the template, then copy it here. This folder has its own `.venv`: `.venv/Scripts/labkit.exe`; run `python -m graphrag_ko.*` with `PYTHONPATH=src`.
 - `git checkout` turns working files into CRLF: normalize before a scripted edit.
