@@ -14,12 +14,13 @@ Keep guide comment in place after editing.
 - Filling the same 3 of 10 slots, target_recall on 98 answerable dev questions: search ranks 8-10 0.905, neighbors 0.896, rule graph 0.896 (PPR 0.898), sub-questions 0.934. Decomposition beats the graph +8/-0 (more than noise 7).
 - Card 005: stopped at the gate. Even with perfect link choice only 7 questions are one link away from a missing target (gate 8).
 - Card 006: score 0.824 (+10/-8, within noise), USD 1.73x, p90 4.68 s (over the cap). Of its 27 failures, 16 have every target page in the context.
+- Extraction pilot: finished, below the precision criteria, no full build (`report/PILOT_EXTRACT.md` §7.7). Precision 0.676 without a schema, 0.809 with the ontology (H4's precision part supported, not without the citations). Labels are Claude Opus's, agreed by the owner. The template's `graph_extract` fix is not committed there yet.
 - Spent: $2.98 of the $30 stop line (ledger §10).
 
-## Next (3)
-1. Stage 1 is scored (`report/PILOT_EXTRACT.md` §7.5): not settled, so sheet 2 (`golden/pilot_audit_v2_2.csv`, 115 relations) is needed. Its labels came from Sonnet and Opus, settled by Claude (§4.2), kappa 0.16; with Sonnet's labels alone stage 1 would pass. The owner settled the 25 disputed rows, all as Opus had them (§7.6): the score stands. Sheet 2 is labeled by Opus and checked by the owner as §4.4 says (Opus is done; the owner fills `scratch/audit_v2_2/check_owner.csv`; which rows came from where: `check_selection.json` there); no scoring and no talk of Opus's verdicts before the owner is done. Then `python scripts/pilot_audit.py score --audit golden/pilot_audit_v2_1.csv golden/pilot_audit_v2_2.csv`.
-2. Record the verdict in §7 and PROCESS §6.0 (criteria §3, H4 separately), and the label date in `golden/review_log.md`. A full build needs the owner's approval; below the criteria there is none. Standard price already misses criterion 4 (USD 22.89 > 21), the Batch price meets it (11.45): ask about Batch only if the precision criteria pass.
-3. After the pilot: the graph setting for the final test (owner); tick the step 6 criteria on `main` when no more cards are planned.
+## Next
+1. Owner: which graph setting goes into the final test (PROCESS §0 left this until the pilot was done). The only built graph is card 005's rule graph, rejected at the gate on dev; `report/PLAN.md` §3 plans the baseline, the best non-graph setting and the best graph setting.
+2. Claim the step 6 criteria (`labkit tick`, on `main`, with evidence), then the owner approves step 6. Card 006 already covers the step 7 comparison (H6).
+3. Step 8: commit the final configs before the first test run; the owner starts it. Never add `--final` on your own.
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.

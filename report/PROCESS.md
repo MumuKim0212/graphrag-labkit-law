@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. Next: LLM 추출 파일럿(§6.0). 2차 실행과 감사 1단계 채점까지 했고 결론은 아직 정해지지 않았다. 2단계는 Opus가 라벨을 매겼고 소유자의 확인을 기다린다(`report/PILOT_EXTRACT.md` §4.4).
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. LLM 추출 파일럿(§6.0)은 기준 미달로 끝났고 본 구축은 하지 않는다. Next: 최종 test에 넣을 그래프 설정을 소유자가 정한다.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -30,7 +30,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 004 이웃 청크 확장 (비그래프 대조군) | 6 | MumuKim0212 | done | `MumuKim0212/004-neighbors` | 2026-12-15 |
 | 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | done | `MumuKim0212/005-graph-rules` | 2026-12-15 |
 | 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
-| LLM 추출 파일럿 (H3·H4): 감사 2단계, 소유자 확인 대기 | 6 (§6.0) | MumuKim0212 | in review | `main` | 2026-12-16 |
+| LLM 추출 파일럿 (H3·H4): 기준 미달, 본 구축 없음 | 6 (§6.0) | MumuKim0212 | done | `main` | 2026-12-16 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -67,6 +67,7 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-16: 소유자 결정. 1단계에서 두 모델이 갈린 25개는 Sonnet 서브에이전트의 절충안까지 나란히 보고 소유자가 직접 확정한다. 소유자의 판정이 최종 라벨이 되고 §4.1의 규칙을 다시 적용한다. 반영 방법과 한계는 소유자가 보기 전에 적었다(`report/PILOT_EXTRACT.md` §4.3).
 - 2026-12-16: 소유자 결정. 2단계(관계 115개)는 Claude Opus가 매기고, 소유자가 틀림과 경계 전부와 맞음 중 무작위 20개를 확인한다. 소유자의 시트에는 Opus의 판정을 싣지 않는다. 반영 규칙은 라벨 전에 정했다(`report/PILOT_EXTRACT.md` §4.4).
 - 2026-12-16: 소유자가 2단계의 Opus 판정에 모두 동의했다. 시트를 따로 채우지 않았으므로 계획한 독립 확인은 아니다. Opus의 라벨을 최종으로 쓴다(`report/PILOT_EXTRACT.md` §4.4). 채점 전에 기록했다.
+- 2026-12-16: 추출 파일럿이 정밀도 기준에 미달해, 2026-12-15의 소유자 결정(기준에 못 미치면 본 구축 없이 기록)에 따라 LLM 추출 그래프의 본 구축은 하지 않는다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
@@ -197,6 +198,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 - 2026-12-16: 추출 파일럿 2차 실행(302회, $0.2462, 실패 0). 프롬프트 v3과 `ontology/v3.yaml`(항·호를 조문에 합침). 찾은 결함은 사라졌고(A의 항 번호 22개만 남음), B의 조문 참조 58개 중 55개가 규칙 v1과 같다. 비용은 표준가로 기준 4에 미달(상한 합계 $22.89 > $21), Batch 가격으로는 충족($11.45). 소유자의 1단계 라벨 대기(`report/PILOT_EXTRACT.md` §7.4).
 - 2026-12-16: 파일럿 감사 1단계 채점(관계 121개, Claude 라벨). 정밀도는 스키마 없음 0.734, 온톨로지 0.833, 모델만 뽑을 수 있는 관계 0.767이고, 미리 정한 규칙으로는 정해지지 않아 2단계가 필요하다. 애매한 10개를 맞음으로 바꿔도 같다. 다만 Sonnet 라벨만 쓰면 통과라, 결론이 라벨 기준에 달려 있다(`report/PILOT_EXTRACT.md` §7.5).
 - 2026-12-16: 두 모델이 갈린 25개를 소유자가 모두 틀림으로 확정했다(25개 모두 Opus와 같음). 라벨과 수치가 바뀌지 않아 2단계로 간다(`report/PILOT_EXTRACT.md` §7.6).
+- 2026-12-16: **파일럿 최종 판정: 기준 미달, 본 구축 없음.** 청크 80개, 관계 236개에서 정밀도는 스키마 없음 0.676(기준 0.70), 온톨로지 0.809(0.85), 모델만 뽑을 수 있는 관계 0.723(0.85)이다. H4의 정밀도 부분은 지지(+0.132, 95% CI [+0.011, +0.252])지만 조문 참조를 빼면 확인되지 않는다. H3과 H4의 다중 홉 포함률은 시험하지 않음으로 남는다. 라벨은 Claude Opus의 것이고 소유자가 동의했다(`report/PILOT_EXTRACT.md` §7.7).
 - 본 구축 전에 풀어야 할 것: 추출한 그래프에서 "형법 제225조" 같은 조문 노드의 출처는 그 조문을 인용한 청크까지 포함하고, 그 조문 자신의 청크는 거기서 관계가 뽑혔을 때만 들어간다. 본 구축을 하게 되면 카드 전에 정한다.
 
 ### 6.1 Experiment table
