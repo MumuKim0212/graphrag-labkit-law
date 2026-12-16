@@ -2,7 +2,16 @@
 
 One entry per version: what changed, why, and what it was designed from. A version a run used is never edited.
 
-## v2 (2026-12-15, not used by a run yet)
+## v3 (2026-12-16)
+
+For the second extraction pilot (`report/PILOT_EXTRACT.md` §7.3). Classes, relations and descriptions are v2's; the text
+the model gets is identical.
+
+- **Added:** `subparts` on `Article`. A name the model ends with a paragraph or item (형법 제10조제1항) is the article's
+  node (형법 제10조), as in the rules graph. In the first pilot 20 of 218 relations named a paragraph and would have
+  split the article into several nodes.
+
+## v2 (2026-12-15, used by the first extraction pilot)
 
 For the extraction cards (H4). v1 plus what a pattern cannot find. Designed by hand from the corpus text and the step 5
 triage of dev questions; no test question or test result was read.

@@ -1,0 +1,16 @@
+base: 001-k10.yaml
+name: pilot_extract_open_v2
+card: null                      # a pilot, not an experiment: report/PILOT_EXTRACT.md holds its criteria
+description: 추출 파일럿 2차. 스키마 없는 추출 (H3). 온톨로지 파일은 조 머리와 약칭을 찾는 데만 쓰고 프롬프트에는 넣지 않음
+
+# Read by `python -m graphrag_ko.graph_extract --pilot`. A full build needs its own card and config.
+graph:
+  ontology: ontology/v3.yaml
+  builder: extract
+  extract:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    prompt: prompts/extract_open_v3.md
+    temperature: 0
+    schema: open
+    max_failed_units: 0
