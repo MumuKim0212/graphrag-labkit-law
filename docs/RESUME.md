@@ -18,9 +18,9 @@ Keep guide comment in place after editing.
 - Spent: $2.98 of the $30 stop line (ledger §10).
 
 ## Next
-1. Owner: how the rule graph gets an answer run on test. The four test systems are decided (baseline, k 10, card 005's rule graph, card 006's decomposition; PROCESS §0), but `labkit run` refuses card 005's config: its card says `Gates passed? no`, which is a result and stays. Either a new comparison card whose exception the owner approves beforehand, or a retrieval-only comparison on test. Never edit that line in card 005.
-2. Owner: approve step 6 (criteria claimed for cards 001-006 on 2026-12-16), then step 7 (card 006, PROCESS §7).
-3. Step 8: fill PROCESS §8.1 and commit the final configs before the first test run; the owner starts it. Never add `--final` on your own.
+1. Owner: approve step 6 (criteria claimed 2026-12-16 for cards 001-006; card 007 is the test comparison, its sections 6-7 follow the test). Then claim step 7 (card 006, PROCESS §7) for the owner's approval.
+2. Step 8, when the owner starts it: five systems once each from `main` (PROCESS §8.1). Primary comparison: rule graph (card 007) against k 10 by answer score; verdict rule in card 007 §3, fixed before the run. Never add `--final` on your own.
+3. Report every comparison also without the questions closed-book got fully right: `python -m graphrag_ko.eval_by_type --a .. --b .. --without-correct test_002_closed_book --final`. Not for comparisons with closed-book itself.
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.
@@ -33,12 +33,13 @@ Keep guide comment in place after editing.
 - `git checkout` turns working files into CRLF: normalize before a scripted edit.
 - `ontology/v1.yaml` is used by a run: frozen. A graph config has its own index, so a build embeds all chunks again ($0.47, about 12 minutes).
 - The golden set is not corrected (owner): report dev scores also without qa_74_3hop_116 and qa_145_2hop_559_rand (`report/EVALUATION.md` §7).
+- Card 007 is the only exception to the gate rule (owner, PROCESS §0). Card 005 keeps `Gates passed? no`.
 - Card 005 ran before out-of-corpus nodes were excluded from graph expansion; a replay gives the same recall.
 - Extraction prompts v2 and v3, `ontology/v2.yaml`, `v3.yaml` and the four pilot configs were used by the pilots: frozen. The first pilot (`pilot_*_v1`) had a prompt flaw and is not labeled.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
 
 ## Open
-- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `2dbce5e`. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
+- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `2dbce5e` plus `eval_by_type --without-correct` (and its test), not committed there yet. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
 - An extracted graph's article node holds the chunks that cite it, and its own chunks only if a relation was extracted there: settle before a full build.
 
 ## Blocked

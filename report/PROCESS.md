@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. LLM 추출 파일럿(§6.0)은 기준 미달로 끝났고 본 구축은 하지 않는다. 최종 test의 시스템 네 개를 정했다(§0). Next: 카드 007(test의 주 비교)을 병합한 뒤 소유자가 6단계를 승인한다.
+Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. LLM 추출 파일럿(§6.0)은 기준 미달로 끝났고 본 구축은 하지 않는다. 최종 test의 시스템 네 개를 정했다(§0). test의 계획(§8.1, 카드 007)은 실행 전에 커밋했다. Next: 소유자가 6단계와 7단계를 승인한다.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -31,7 +31,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 005 규칙 기반 참조 그래프 | 6 | MumuKim0212 | done | `MumuKim0212/005-graph-rules` | 2026-12-15 |
 | 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
 | LLM 추출 파일럿 (H3·H4): 기준 미달, 본 구축 없음 | 6 (§6.0) | MumuKim0212 | done | `main` | 2026-12-16 |
-| 카드 007 규칙 기반 그래프의 답변 비교 (보고용, test의 주 비교) | 6, 8 | MumuKim0212 | in progress | `MumuKim0212/007-graph-rules-answer` | 2026-12-16 |
+| 카드 007 규칙 기반 그래프의 답변 비교 (보고용, test의 주 비교): test 실행 대기 | 6, 8 | MumuKim0212 | on hold | `MumuKim0212/007-graph-rules-answer` | 2026-12-16 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -216,6 +216,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 | 004 | `dev_004_neighbors_retrieval` | 청크 10개 중 3개를 이웃 청크로 (k 7 + 3), 비그래프 대조군 | target_recall 0.905 → 0.896 (+2/−4) | 미통과 (순증 −2, headroom −2, 노이즈 7) | 게이트에서 중단, reject. 그래프 대조군으로 설정 유지 | 2026-12-15 |
 | 005 | `dev_005_graph_rules_retrieval` (참고 `dev_005_graph_rules_ppr_retrieval`) | 청크 10개 중 3개를 명시적 참조로 이어진 조문으로 (k 7 + 3, 규칙 기반 그래프, 온톨로지 v1) | target_recall 0.905 → 0.896 (+3/−5); 이웃 대조군 004와 차이 0.000 (+1/−1); PPR 0.898 | 미통과 (순증 −2, headroom −1, 노이즈 7) | 게이트에서 중단, reject. H2의 예측과 같은 방향; 링크 하나로 닿는 문항이 7개뿐 | 2026-12-15 |
 | 006 | `dev_006_decompose` | 청크 10개 중 3개를 하위 질문의 검색 결과로 (k 7 + 3, 질문마다 모델 호출 1회 추가), 7단계 비교 대상 | target_recall 0.905 → 0.934 (+9/−2); 그래프 005보다 +8/−0 (95% CI [0.014, 0.065]); 점수 0.811 → 0.824 (+10/−8, 95% CI [−0.038, 0.063]); 비용 1.73배, p90 4.68초 (상한 4.04초 초과) | n/a (검색 중 모델 호출) | 기준 미달, reject. 비교 대상으로 설정 유지 | 2026-12-15 |
+| 007 | `test_007_graph_rules_answer` (예정) | 카드 005의 설정 그대로, 답변까지 실행 (보고용) | test에서 잰다(주 비교) | n/a (소유자가 승인한 예외, 005는 미통과) | 채택 후보 아님 | 2026-12-16 |
 
 ### 6.2 Adopted chain
 
@@ -242,7 +243,15 @@ The last row is what new cards build on (`base:` this config, `compare_to:` this
 
 | Run | Config | Commit | Why this system |
 |---|---|---|---|
-| T1 | | | |
+| T1 | `configs/baseline.yaml` | `7615792` | 출발점 |
+| T2 | `configs/001-k10.yaml` | `7609339` | 채택된 설정이자 **최종 시스템**. 조정의 효과 = T2 − T1 |
+| T3 | `configs/007-graph-rules-answer.yaml` | `eb61e6c` | 규칙 기반 그래프. **주 비교 = T3 − T2의 답변 점수** (판정 규칙은 카드 007 §3) |
+| T4 | `configs/006-decompose.yaml` | `d278ff5` | 질문 분해. 그래프의 비그래프 비교 대상 (H6) |
+| T5 | `configs/002-closed-book.yaml` | `3a6e4fd` | 검색 없음. 완전히 맞힌 문항을 빼고 다시 비교하는 기준 |
+
+- 실행 전에 정한 것(2026-12-16): 주 비교와 판정 규칙, 보조 비교(카드 007 §2), 최종 시스템(k 10, test 결과와 상관없음), 노이즈 7, 가격(`configs/pricing.yaml`).
+- 마지막 dev 답변 실행 뒤 T1, T2, T4, T5가 쓰는 시스템 코드는 바뀌지 않았다. T3의 그래프 확장만 바뀌어 dev smoke 1문항으로 확인했다(카드 007 §5).
+- 추정 비용: 다섯 시스템 실행과 채점에 약 $1.15(dev의 실제 비용 기준).
 
 ### 8.2 Results
 _Pointer to EVALUATION.md. Whether test was seen more than once, and why._
@@ -272,3 +281,4 @@ Every batch of model calls, so total cost and call counts can be audited.
 | 2026-12-15 | 카드 006 `dev_006_decompose` (smoke 1 포함) 실행·채점. 답변 호출에 분해 120회 포함 | 240 | 119 | 355 | 0.2673 | 28,894 |
 | 2026-12-15 | 추출 파일럿 1차 `pilot_open_v1`, `pilot_onto_v1` (smoke 2 포함). 추출 호출 302회를 답변 열에 적음 | 302 | 0 | 0 | 0.2576 | 29,196 |
 | 2026-12-16 | 추출 파일럿 2차 `pilot_open_v2`, `pilot_onto_v2` (smoke 2 포함) | 302 | 0 | 0 | 0.2462 | 29,498 |
+| 2026-12-16 | 카드 007 dev smoke 1 | 1 | 0 | 1 | 0.0015 | 29,500 |
