@@ -14,13 +14,13 @@ Keep guide comment in place after editing.
 - Filling the same 3 of 10 slots, target_recall on 98 answerable dev questions: search ranks 8-10 0.905, neighbors 0.896, rule graph 0.896 (PPR 0.898), sub-questions 0.934. Decomposition beats the graph +8/-0 (more than noise 7).
 - Card 005: stopped at the gate. Even with perfect link choice only 7 questions are one link away from a missing target (gate 8).
 - Card 006: score 0.824 (+10/-8, within noise), USD 1.73x, p90 4.68 s (over the cap). Of its 27 failures, 16 have every target page in the context.
-- Extraction pilot: finished, below the precision criteria, no full build (`report/PILOT_EXTRACT.md` §7.7). Precision 0.676 without a schema, 0.809 with the ontology (H4's precision part supported, not without the citations). Labels are Claude Opus's, agreed by the owner. The template's `graph_extract` fix is not committed there yet.
+- Extraction pilot: finished, below the precision criteria, no full build (`report/PILOT_EXTRACT.md` §7.7). Precision 0.676 without a schema, 0.809 with the ontology (H4's precision part supported, not without the citations). Labels are Claude Opus's, agreed by the owner.
 - Spent: $2.98 of the $30 stop line (ledger §10).
 
 ## Next
-1. Owner: which graph setting goes into the final test (PROCESS §0 left this until the pilot was done). The only built graph is card 005's rule graph, rejected at the gate on dev; `report/PLAN.md` §3 plans the baseline, the best non-graph setting and the best graph setting.
-2. Claim the step 6 criteria (`labkit tick`, on `main`, with evidence), then the owner approves step 6. Card 006 already covers the step 7 comparison (H6).
-3. Step 8: commit the final configs before the first test run; the owner starts it. Never add `--final` on your own.
+1. Owner: how the rule graph gets an answer run on test. The four test systems are decided (baseline, k 10, card 005's rule graph, card 006's decomposition; PROCESS §0), but `labkit run` refuses card 005's config: its card says `Gates passed? no`, which is a result and stays. Either a new comparison card whose exception the owner approves beforehand, or a retrieval-only comparison on test. Never edit that line in card 005.
+2. Owner: approve step 6 (criteria claimed for cards 001-006 on 2026-12-16), then step 7 (card 006, PROCESS §7).
+3. Step 8: fill PROCESS §8.1 and commit the final configs before the first test run; the owner starts it. Never add `--final` on your own.
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.
@@ -38,7 +38,7 @@ Keep guide comment in place after editing.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
 
 ## Open
-- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `d51746b` plus `subparts` (`ontology.py`, `graph_extract.py`, tests), not committed there yet. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
+- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `2dbce5e`. `docs/DESIGN.md` there holds the owner's uncommitted edit, and its section 8 key list does not name `seed_rest` yet.
 - An extracted graph's article node holds the chunks that cite it, and its own chunks only if a relation was extracted there: settle before a full build.
 
 ## Blocked
