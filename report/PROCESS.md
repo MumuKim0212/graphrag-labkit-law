@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 6. experiments (2026-12-15). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. LLM 추출 파일럿(§6.0)은 기준 미달로 끝났고 본 구축은 하지 않는다. 최종 test의 시스템 네 개를 정했다(§0). test의 계획(§8.1, 카드 007)은 실행 전에 커밋했다. Next: 소유자가 6단계와 7단계를 승인한다.
+Current step: 7. structure (2026-12-16). Best known setup on `main`: `configs/001-k10.yaml`, `dev_001_k10` (dev 119, correctness_mean 0.811). §0에서 정한 카드 순서(004, 005, 006)는 끝났다. LLM 추출 파일럿(§6.0)은 기준 미달로 끝났고 본 구축은 하지 않는다. 최종 test의 시스템 네 개를 정했다(§0). test의 계획(§8.1, 카드 007)은 실행 전에 커밋했다. 6단계는 2026-12-16에 승인됐다. Next: 소유자가 7단계를 승인하고 test 실행을 시작한다.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -230,6 +230,7 @@ The last row is what new cards build on (`base:` this config, `compare_to:` this
 ## 7. Added structure
 
 소유자가 §0에서 정한 순서에 따라 6단계 승인 전에 비교 카드(006)로 실행했다. 채택한 구조는 없다.
+단계별 구조와 흐름은 `report/SYSTEM_DESIGN.md`에 있다.
 
 - **Triage**: 채택 체인이 `dev_001_k10` 그대로이므로 §5의 triage가 조정된 체인의 triage다. 근거는 다른 법령의 조문이 필요한 복합 질문 4문항(qa_244_2hop_400, qa_653_2hop_987, qa_550_3hop_837, qa_608_3hop_919)과 H6이다.
 - **구조**: 모델이 질문을 하위 질문 최대 3개로 나누고, 각 하위 질문을 검색해 원래 질문의 상위 7개 뒤에 최대 3개를 더한다. 하위 질문은 검색만 읽고, 답변 단계는 원래 질문과 청크만 본다.

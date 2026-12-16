@@ -7,7 +7,7 @@ Keep guide comment in place after editing.
 # RESUME (2026-12-16)
 
 ## State
-- Steps 1-5 approved. Step 6 (experiments) is current; its exit criteria are not ticked yet. Commit only when the owner asks; no `Co-Authored-By` line. No remote yet. All card branches are merged into `main`.
+- Steps 1-6 approved. Step 7 (card 006) is current, criteria claimed. Commit only when the owner asks; no `Co-Authored-By` line. No remote yet. All card branches are merged into `main`.
 - Adopted chain: baseline (0.685), then card 001 `retrieval.k` 10 (`dev_001_k10`, 0.811). New cards: `base: 001-k10.yaml`, `compare_to: dev_001_k10`.
 - Cost cap since card 004: answer USD/question ≤ 0.001252 (2x baseline), p90 ≤ 4.04 s. The answer step always gets 10 chunks (PROCESS §0).
 - Cards since: 002 closed-book (control, 0.496), 003 answer_v2 (rejected, +13/-8), 004 neighbors, 005 rule graph, 006 decomposition. The order the owner set (004, 005, 006) is finished.
@@ -18,7 +18,7 @@ Keep guide comment in place after editing.
 - Spent: $2.98 of the $30 stop line (ledger §10).
 
 ## Next
-1. Owner: approve step 6 (criteria claimed 2026-12-16 for cards 001-006; card 007 is the test comparison, its sections 6-7 follow the test). Then claim step 7 (card 006, PROCESS §7) for the owner's approval.
+1. Owner: approve step 7 (criteria claimed 2026-12-16: card 006, PROCESS §7). Step 6 is approved; card 007's sections 6-7 follow the test.
 2. Step 8, when the owner starts it: five systems once each from `main` (PROCESS §8.1). Primary comparison: rule graph (card 007) against k 10 by answer score; verdict rule in card 007 §3, fixed before the run. Never add `--final` on your own.
 3. Report every comparison also without the questions closed-book got fully right: `python -m graphrag_ko.eval_by_type --a .. --b .. --without-correct test_002_closed_book --final`. Not for comparisons with closed-book itself.
 
