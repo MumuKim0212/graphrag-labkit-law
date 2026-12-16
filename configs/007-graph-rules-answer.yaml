@@ -1,0 +1,5 @@
+base: 005-graph-rules.yaml              # the same setting as card 005: nothing below changes the system
+name: 007_graph_rules_answer
+card: experiments/007-graph-rules-answer.md
+description: 규칙 기반 그래프의 답변 비교 (보고용, test의 주 비교)
+compare_to: dev_001_k10
