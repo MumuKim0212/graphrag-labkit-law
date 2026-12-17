@@ -179,6 +179,10 @@ steps:
           USD and p90 beside the scores in §1'
         by: henry
         at: '2026-12-17T14:24:24'
+    approved:
+      by: henry
+      at: '2026-12-17T14:53:30'
+      note: ''
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -347,3 +351,8 @@ log:
     results/test_*; causal claims cite question IDs or the card/pilot section that
     holds them, guesses marked; paired counts and 95% CI in §2 and §4; USD and p90
     beside the scores in §1'
+- at: '2026-12-17T14:53:30'
+  by: henry
+  action: approve
+  step: 8
+  detail: ''
