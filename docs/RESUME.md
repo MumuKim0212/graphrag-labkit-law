@@ -17,8 +17,9 @@ Keep guide comment in place after editing.
 - Spent: $5.31 of the $30 stop line, 33,180 calls (ledger §10). Commit only when the owner asks; no `Co-Authored-By` line. No remote yet.
 
 ## Next
-1. No experiment is planned. Deadline 2026-12-30: the owner reads `report/EVALUATION.md` (§8 is new) and `report/RETROSPECTIVE.md`.
-2. If the owner wants more: choosing links by the question instead of a fixed order is the idea with the most evidence (6 of 6 penalty questions had the article one link away, none fetched). It needs a template change, a card, and new questions for any test.
+1. **No more experiments** (owner, 2026-12-17). The reports are tidied: `README.md` rewritten with the results, the top of `report/EVALUATION.md` shortened, `report/SYSTEM_DESIGN.md` §5 added for card 008.
+2. The owner reads `README.md` and `report/EVALUATION.md`, then decides on publishing. Checked on 2026-12-17 over the whole git history: no key, no KoBLEX file, golden file, statute text or run log; quotes from KoBLEX or the statutes are at most one short sentence. Open before publishing: the commits carry the owner's email address, and there is no LICENSE file.
+3. Left as future work: choosing links by the question (`report/EVALUATION.md` §6, §8).
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.
