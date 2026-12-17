@@ -163,6 +163,14 @@ steps:
           and the cards
         by: henry
         at: '2026-12-16T13:54:33'
+      3:
+        digest: 05ac1682
+        evidence: 'EVALUATION §7: noise, sample size, judge reliability; 10 graded
+          answers (scripts/judge_check.py) graded blind by a Claude subagent, 9 of
+          10 as the judge, all 10 read and confirmed by the owner 2026-12-17 (PROCESS
+          §8.3)'
+        by: henry
+        at: '2026-12-17T10:45:49'
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -316,3 +324,10 @@ log:
   step: 8
   detail: '4: report/RETROSPECTIVE.md, all sections, numbers from EVALUATION.md and
     the cards'
+- at: '2026-12-17T10:45:49'
+  by: henry
+  action: tick
+  step: 8
+  detail: '3: EVALUATION §7: noise, sample size, judge reliability; 10 graded answers
+    (scripts/judge_check.py) graded blind by a Claude subagent, 9 of 10 as the judge,
+    all 10 read and confirmed by the owner 2026-12-17 (PROCESS §8.3)'

@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 8. final test (2026-12-16). 최종 시스템: `configs/001-k10.yaml`, test 0.800 (dev 0.811). 시스템 다섯 개를 한 번씩 실행했고, 미리 정한 규칙으로 규칙 기반 그래프는 답변 점수를 낮춘다(−0.057, 95% CI [−0.109, −0.004], 경계선). 결과는 `report/EVALUATION.md`. Next: 소유자가 judge 손 채점표(`scratch/judge_check/sheet.md`)를 채우고, 일치 수를 적은 뒤 8단계를 승인한다.
+Current step: 8. final test (2026-12-16). 최종 시스템: `configs/001-k10.yaml`, test 0.800 (dev 0.811). 시스템 다섯 개를 한 번씩 실행했고, 미리 정한 규칙으로 규칙 기반 그래프는 답변 점수를 낮춘다(−0.057, 95% CI [−0.109, −0.004], 경계선). 결과는 `report/EVALUATION.md`. judge 채점 확인은 §8.3에 적었다. Next: 소유자가 8단계를 승인한다.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -32,7 +32,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
 | LLM 추출 파일럿 (H3·H4): 기준 미달, 본 구축 없음 | 6 (§6.0) | MumuKim0212 | done | `main` | 2026-12-16 |
 | 카드 007 규칙 기반 그래프의 답변 비교 (보고용, test의 주 비교) | 6, 8 | MumuKim0212 | done | `MumuKim0212/007-graph-rules-answer` | 2026-12-16 |
-| 8단계 최종 test: 실행·보고서 끝, judge 손 채점 대기 | 8 | MumuKim0212 | in review | `main` | 2026-12-16 |
+| 8단계 최종 test: 실행·보고서 끝, judge 채점 확인 끝(소유자 확인), 승인 대기 | 8 | MumuKim0212 | in review | `main` | 2026-12-17 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -266,15 +266,16 @@ The last row is what new cards build on (`base:` this config, `compare_to:` this
 | T4 질문 분해 | 0.830 | 75.6% | 0.00111 | 3.75 |
 | T5 closed-book | 0.513 | 35.6% | 0.00038 | 1.03 |
 
-- **주 비교**(카드 007 §3의 규칙): 순증 −10, −0.057, 95% CI [−0.109, −0.004] → "그래프가 답변 점수를 낮춘다". closed-book이 맞힌 41문항을 빼도 같은 방향이다(−0.081 [−0.149, −0.014]). 답이 같은 U032의 점수 차이 하나에 판정이 달려 있다.
+- **주 비교**(카드 007 §3의 규칙): 순증 −10, −0.057, 95% CI [−0.109, −0.004] → "그래프가 답변 점수를 낮춘다". closed-book이 맞힌 41문항을 빼도 같은 방향이다(−0.081 [−0.149, −0.014]). 상한이 0에 가까운 경계선 판정이다. 답이 같은데 점수가 다른 U032를 동점으로 놓아도 판정은 같다(−0.052 [−0.104, −0.004], 재표집 100,000회. 앞서 "이 문항에 판정이 달려 있다"고 적은 것을 2026-12-17에 고침).
 - 결과를 본 뒤에 만든 것은 원인 분석(`scripts/test_changes.py`)과 실패 분류뿐이고 판정에 쓰지 않는다.
 - 실제 비용 $1.1346(추정 $1.15).
 
-### 8.3 Judge 손 채점
+### 8.3 Judge 채점 확인
 
 - 방법(채점 전에 커밋): `scripts/judge_check.py`, 시드 20261216. 주 비교의 두 시스템에서 답할 수 있는 문항의 답 10개를 뽑는다. 거절은 뺀다(점수표상 자동으로 0점). 표본의 구성은 스크립트 머리말에 있다. 점수별로 나눠 뽑으므로 일치율은 이 표본의 값이지 전체의 값이 아니다.
 - 시트에는 judge의 점수, 문항 ID, 시스템 이름이 없다.
-- 결과: _소유자의 채점 대기._
+- 결과(2026-12-17): 소유자의 지시로 서브에이전트(Claude, judge는 Gemini)가 judge의 점수를 가린 채 채점해 10개 중 9개가 일치했다(1점 차이 1개, 2점 차이 없음). 어긋난 문항은 `qa_324_2hop_515`(그래프의 답): judge 0, 서브에이전트 1. 소유자는 두 점수를 본 뒤 0으로 판정했다(물은 절차인 독립당사자참가가 답에 없음). 소유자가 10개의 점수와 메모를 모두 확인하고 동의했다(2026-12-17).
+- 참조 답과 근거가 어긋나는 문항: `qa_429_2hop_665`(참조 답은 불법행위, 근거인 민법 제261조는 부당이득). 점수와 골든셋은 바꾸지 않았다.
 
 ## 9. Incidents
 

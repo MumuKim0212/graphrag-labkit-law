@@ -9,14 +9,14 @@ Keep guide comment in place after editing.
 ## State
 - Steps 1-7 approved. Step 8: all five test runs are finished, graded and written up. **The test split is spent: never run it again, and change no config, criterion or prompt because of it.**
 - Final system: `configs/001-k10.yaml` (k 10), test 0.800, dev 0.811. Baseline 0.683, rule graph 0.743, decomposition 0.830 (within noise of k 10), closed-book 0.513.
-- Primary comparison, by the rule fixed in card 007 §3: the rule graph lowers the answer score, -0.057, 95% CI [-0.109, -0.004], 6 better / 16 worse. Borderline: one judge inconsistency on identical answers (U032) decides it (`report/EVALUATION.md` §4.1). Report it with that sentence, never as "the graph clearly hurts".
+- Primary comparison, by the rule fixed in card 007 §3: the rule graph lowers the answer score, -0.057, 95% CI [-0.109, -0.004], 6 better / 16 worse. Borderline: the upper end is close to 0 and most of the gap comes from 6 questions. Tying U032 (identical answers, different grades) does not change the verdict; the earlier claim that it does was resampling noise and is corrected (`report/EVALUATION.md` §4.1). Report it with that sentence, never as "the graph clearly hurts".
 - Cause found: in 6 questions the graph's chunks displaced the search ranks 8-10 that k 10 cited; no answer cited a chunk only the graph brought (`scripts/test_changes.py`).
 - LLM-extracted graph: not built (precision below the criteria, `report/PILOT_EXTRACT.md` §7.7).
 - Spent: $4.11 of the $30 stop line (ledger §10). Commit only when the owner asks; no `Co-Authored-By` line. No remote yet.
 
 ## Next
-1. The owner fills `scratch/judge_check/sheet.md` (10 answers, judge grades hidden; git ignored). Do not tell the owner any grade of those questions before that. If the sheet is lost, `python scripts/judge_check.py make` writes the same sample again.
-2. Then `python scripts/judge_check.py score`; write the agreement and every disagreement into `report/EVALUATION.md` §7 "Judge reliability" and `report/PROCESS.md` §8.3, tick criterion 3 of step 8, and commit.
+1. Judge check done 2026-12-17 (owner's instruction): a Claude subagent graded `scratch/judge_check/sheet.md` blind, 9 of 10 the same as the judge; the owner settled the one that differed (qa_324_2hop_515: 0, as the judge). The owner then read all 10 grades and notes and agreed. Describe it that way: graded blind by Claude, confirmed by the owner.
+2. Written into `report/EVALUATION.md` §7 and `report/PROCESS.md` §8.3. Criterion 3 of step 8 is claimed. Committed.
 3. The owner approves step 8. Never approve a step yourself.
 
 ## Rules that bite
