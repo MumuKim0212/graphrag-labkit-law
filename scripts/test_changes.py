@@ -10,9 +10,10 @@ import json
 import re
 from pathlib import Path
 
-from labkit.eval.paired import bootstrap_ci  # the interval `labkit compare` prints
+from labkit.eval.paired import bootstrap_ci  # as `labkit compare`, with more resamples
 
 A, B = "test_001_k10", "test_007_graph_rules_answer"
+RESAMPLES = 100_000  # at labkit's 5,000 the end near 0 moves with the seed
 # Judged by reading both answers: the same substance (U032: the same text), another grade.
 SAME_SUBSTANCE = ["U032", "qa_281_2hop_441", "qa_324_2hop_515", "qa_441_3hop_696", "qa_32_3hop_125_rand",
                   "qa_621_2hop_937"]
@@ -37,7 +38,7 @@ def show(q):
 
 def difference(label, questions, ties=()):
     diffs = [0 if q in ties else (grade[B][q] - grade[A][q]) / 2 for q in questions]
-    low, high = bootstrap_ci(diffs)
+    low, high = bootstrap_ci(diffs, n_boot=RESAMPLES)
     print(f"{label:44} n={len(questions):3} {sum(diffs) / len(diffs):+.3f} [{low:+.3f}, {high:+.3f}]  "
           f"{sum(d > 0 for d in diffs)} / {sum(d < 0 for d in diffs)}")
 
