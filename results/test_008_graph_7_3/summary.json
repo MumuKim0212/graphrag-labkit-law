@@ -1,0 +1,559 @@
+{
+  "experiment": "test_008_graph_7_3",
+  "card": "experiments/008-linked-questions.md",
+  "split": "test",
+  "sets": [
+    "linked_apply",
+    "linked_exception",
+    "linked_penalty",
+    "linked_reverse"
+  ],
+  "system": "graph",
+  "retrieval_only": false,
+  "complete": true,
+  "incomplete": [],
+  "n_expected": 50,
+  "n_questions": 50,
+  "n_errors": 0,
+  "n_graded": 50,
+  "max_score": 2,
+  "project_settings": {
+    "golden_files": [
+      "golden.jsonl",
+      "unanswerable.jsonl",
+      "linked.jsonl"
+    ],
+    "max_score": 2,
+    "answerable_default": "answer_with_citation",
+    "behaviors": {
+      "answer_with_citation": {
+        "group": "answer",
+        "statuses": [
+          "answered"
+        ]
+      },
+      "abstain": {
+        "group": "abstain",
+        "statuses": [
+          "abstained"
+        ]
+      }
+    }
+  },
+  "pricing_hash": "6312c599f2",
+  "prices_used": {
+    "gemini-3.5-flash-lite": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "gemini-3.6-flash": {
+      "input": 0.75,
+      "output": 3.75
+    },
+    "gemini-embedding-2": {
+      "input": 0.2,
+      "output": 0
+    }
+  },
+  "index_key": "9c324ec746",
+  "file_hashes": {
+    "configs/001-k10.yaml": "24f31c4926",
+    "configs/005-graph-rules.yaml": "69b9fb19d7",
+    "configs/008-graph-7-3.yaml": "c5d9a74a4a",
+    "configs/baseline.yaml": "a710ae5737",
+    "corpus/page_map.tsv": "346f995c0c",
+    "corpus/pages.jsonl": "7b9206d94d",
+    "golden/golden.jsonl": "e5bf7c6a05",
+    "golden/linked.jsonl": "f9ab780acb",
+    "golden/unanswerable.jsonl": "5c2c5ef70e",
+    "ontology/v4.yaml": "e5a748a476",
+    "prompts/answer_v1.md": "d8d50c514b",
+    "prompts/judge_v1.md": "edbeeaa6c1"
+  },
+  "file_check": {
+    "changed_since_run": []
+  },
+  "card_check": {
+    "file": "experiments/008-linked-questions.md",
+    "hash_at_first_run": "bd2ac0816d",
+    "hash_now": "bd2ac0816d",
+    "first_run_experiment": "test_008_k13",
+    "first_run_at": "2026-12-17T05:56:19+00:00",
+    "edited_after_run": false
+  },
+  "compare_to": "dev_001_k10",
+  "changed": {
+    "answer.source_labels.file": {
+      "from": null,
+      "to": "corpus/page_map.tsv"
+    },
+    "answer.source_labels.format": {
+      "from": null,
+      "to": "제{label}"
+    },
+    "expansion.direction": {
+      "from": null,
+      "to": "both"
+    },
+    "expansion.fan_out": {
+      "from": null,
+      "to": 1
+    },
+    "expansion.hops": {
+      "from": null,
+      "to": 1
+    },
+    "expansion.max_units": {
+      "from": null,
+      "to": 3
+    },
+    "expansion.relations": {
+      "from": null,
+      "to": [
+        "overrides",
+        "applies",
+        "refers_to"
+      ]
+    },
+    "expansion.seed_rest": {
+      "from": null,
+      "to": false
+    },
+    "graph.builder": {
+      "from": null,
+      "to": "rules"
+    },
+    "graph.ontology": {
+      "from": null,
+      "to": "ontology/v4.yaml"
+    },
+    "retrieval.k": {
+      "from": 5,
+      "to": 7
+    },
+    "system": {
+      "from": "hybrid",
+      "to": "graph"
+    }
+  },
+  "changed_from_base": {
+    "answer.source_labels.file": {
+      "from": null,
+      "to": "corpus/page_map.tsv"
+    },
+    "answer.source_labels.format": {
+      "from": null,
+      "to": "제{label}"
+    },
+    "graph.ontology": {
+      "from": "ontology/v1.yaml",
+      "to": "ontology/v4.yaml"
+    }
+  },
+  "description": "규칙 기반 그래프 (온톨로지 v4), 검색 7 + 그래프 3, 조문 번호 표시 (첫 test의 그래프와 같은 모양)",
+  "config_file": "configs/008-graph-7-3.yaml",
+  "config_hash": "71b4dc5699",
+  "config": {
+    "system": "graph",
+    "corpus": {
+      "pages": "corpus/pages.jsonl"
+    },
+    "chunking": {
+      "max_chars": 400
+    },
+    "retrieval": {
+      "method": "hybrid",
+      "tokenizer": "ko_kiwi_content",
+      "k": 7,
+      "pool": 20
+    },
+    "embedding": {
+      "provider": "gemini",
+      "model": "gemini-embedding-2",
+      "dims": 768
+    },
+    "answer": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "prompt": "prompts/answer_v1.md",
+      "temperature": 0,
+      "source_labels": {
+        "file": "corpus/page_map.tsv",
+        "format": "제{label}"
+      }
+    },
+    "judge": {
+      "name": "rubric-v1",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "prompt": "prompts/judge_v1.md"
+    },
+    "run": {
+      "timeout_s": 120,
+      "max_retries": 2
+    },
+    "graph": {
+      "ontology": "ontology/v4.yaml",
+      "builder": "rules"
+    },
+    "expansion": {
+      "max_units": 3,
+      "seed_rest": false,
+      "hops": 1,
+      "fan_out": 1,
+      "direction": "both",
+      "relations": [
+        "overrides",
+        "applies",
+        "refers_to"
+      ]
+    },
+    "environment": {
+      "python": "3.13.13",
+      "git": {
+        "commit": "bf0dbcd",
+        "branch": "main",
+        "dirty": false,
+        "changes": null
+      },
+      "packages": {
+        "rag-labkit": "0.1.10",
+        "kiwipiepy": "0.25.1",
+        "kiwipiepy-model": "0.25.0",
+        "pymupdf": "2.2",
+        "rank-bm25": "0.2.2",
+        "google-genai": "3.6.1",
+        "numpy": "2.5.5",
+        "networkx": "3.7",
+        "pytest": "9.2.0"
+      }
+    },
+    "retrieval_only": false,
+    "file_hashes": {
+      "configs/001-k10.yaml": "24f31c4926",
+      "configs/005-graph-rules.yaml": "69b9fb19d7",
+      "configs/008-graph-7-3.yaml": "c5d9a74a4a",
+      "configs/baseline.yaml": "a710ae5737",
+      "corpus/page_map.tsv": "346f995c0c",
+      "corpus/pages.jsonl": "7b9206d94d",
+      "golden/golden.jsonl": "e5bf7c6a05",
+      "golden/linked.jsonl": "f9ab780acb",
+      "golden/unanswerable.jsonl": "5c2c5ef70e",
+      "ontology/v4.yaml": "e5a748a476",
+      "prompts/answer_v1.md": "d8d50c514b",
+      "prompts/judge_v1.md": "edbeeaa6c1"
+    },
+    "project_settings": {
+      "golden_files": [
+        "golden.jsonl",
+        "unanswerable.jsonl",
+        "linked.jsonl"
+      ],
+      "max_score": 2
+    },
+    "selection": {
+      "split": "test",
+      "sets": [
+        "linked_apply",
+        "linked_exception",
+        "linked_penalty",
+        "linked_reverse"
+      ]
+    },
+    "card_check": {
+      "file": "experiments/008-linked-questions.md",
+      "sections_hash": "bd2ac0816d",
+      "at": "2026-12-17T05:57:42+00:00",
+      "config_named": true
+    },
+    "index_key": "9c324ec746"
+  },
+  "run": {
+    "concurrency": 4,
+    "timeout_s": 120,
+    "max_retries": 2
+  },
+  "environment": {
+    "python": "3.13.13",
+    "git": {
+      "commit": "bf0dbcd",
+      "branch": "main",
+      "dirty": false,
+      "changes": null
+    },
+    "packages": {
+      "rag-labkit": "0.1.10",
+      "kiwipiepy": "0.25.1",
+      "kiwipiepy-model": "0.25.0",
+      "pymupdf": "2.2",
+      "rank-bm25": "0.2.2",
+      "google-genai": "3.6.1",
+      "numpy": "2.5.5",
+      "networkx": "3.7",
+      "pytest": "9.2.0"
+    }
+  },
+  "environment_check": {
+    "git_commits": [
+      "bf0dbcd"
+    ],
+    "code_versions": [
+      "bf0dbcd"
+    ],
+    "mixed_commits": false
+  },
+  "scores": {
+    "correctness_mean": 0.66,
+    "fully_correct": 0.56
+  },
+  "metrics": {
+    "all_targets_hit": 0.8,
+    "chars": 2540.32,
+    "citation_in_context": 1.0,
+    "citation_n_citations": 1.68,
+    "citation_on_target": 0.8,
+    "evid": 0.7373,
+    "evid@1": 0.2433,
+    "evid@10": 0.7373,
+    "evid@3": 0.5387,
+    "evid@5": 0.6433,
+    "evid_full": 0.6,
+    "expansion_chars": 734.68,
+    "expansion_fallback": 0.0,
+    "expansion_noise": 0.9233,
+    "expansion_units": 2.88,
+    "first_rank": 1.4694,
+    "gold": 2.56,
+    "gold@1": 0.7,
+    "gold@10": 2.56,
+    "gold@3": 1.58,
+    "gold@5": 2.08,
+    "mrr": 0.82,
+    "n_targets": 2.16,
+    "page_hit": 0.98,
+    "page_hit@1": 0.7,
+    "page_hit@10": 0.98,
+    "page_hit@3": 0.92,
+    "page_hit@5": 0.96,
+    "pool_chars": 5054.54,
+    "pool_evid": 0.8197,
+    "pool_evid_full": 0.64,
+    "pool_gold": 3.2,
+    "pool_page_hit": 1.0,
+    "pool_units": 20.0,
+    "status_ok": 0.82,
+    "target_recall": 0.8953,
+    "targets_via_expansion": 0.22,
+    "units": 9.88
+  },
+  "by_set": {
+    "linked_apply": {
+      "n": 25,
+      "correctness_mean": 0.76,
+      "fully_correct": 0.68,
+      "metrics": {
+        "all_targets_hit": 1.0,
+        "chars": 2550.0,
+        "citation_in_context": 1.0,
+        "citation_n_citations": 1.76,
+        "citation_on_target": 0.88,
+        "evid": 0.82,
+        "evid@1": 0.29,
+        "evid@10": 0.82,
+        "evid@3": 0.564,
+        "evid@5": 0.72,
+        "evid_full": 0.68,
+        "expansion_chars": 692.8,
+        "expansion_fallback": 0.0,
+        "expansion_noise": 0.9267,
+        "expansion_units": 2.84,
+        "first_rank": 1.36,
+        "gold": 2.72,
+        "gold@1": 0.76,
+        "gold@10": 2.72,
+        "gold@3": 1.68,
+        "gold@5": 2.24,
+        "mrr": 0.8633,
+        "n_targets": 2.0,
+        "page_hit": 1.0,
+        "page_hit@1": 0.76,
+        "page_hit@10": 1.0,
+        "page_hit@3": 0.96,
+        "page_hit@5": 1.0,
+        "pool_chars": 5191.4,
+        "pool_evid": 0.84,
+        "pool_evid_full": 0.68,
+        "pool_gold": 3.08,
+        "pool_page_hit": 1.0,
+        "pool_units": 20.0,
+        "status_ok": 0.88,
+        "target_recall": 1.0,
+        "targets_via_expansion": 0.2,
+        "units": 9.84
+      }
+    },
+    "linked_exception": {
+      "n": 5,
+      "correctness_mean": 1.0,
+      "fully_correct": 1.0,
+      "metrics": {
+        "all_targets_hit": 1.0,
+        "chars": 2897.8,
+        "citation_in_context": 1.0,
+        "citation_n_citations": 2.0,
+        "citation_on_target": 1.0,
+        "evid": 1.0,
+        "evid@1": 0.4667,
+        "evid@10": 1.0,
+        "evid@3": 1.0,
+        "evid@5": 1.0,
+        "evid_full": 1.0,
+        "expansion_chars": 792.4,
+        "expansion_fallback": 0.0,
+        "expansion_noise": 1.0,
+        "expansion_units": 2.8,
+        "first_rank": 1.0,
+        "gold": 3.2,
+        "gold@1": 1.0,
+        "gold@10": 3.2,
+        "gold@3": 2.2,
+        "gold@5": 2.6,
+        "mrr": 1.0,
+        "n_targets": 2.0,
+        "page_hit": 1.0,
+        "page_hit@1": 1.0,
+        "page_hit@10": 1.0,
+        "page_hit@3": 1.0,
+        "page_hit@5": 1.0,
+        "pool_chars": 5765.0,
+        "pool_evid": 1.0,
+        "pool_evid_full": 1.0,
+        "pool_gold": 4.4,
+        "pool_page_hit": 1.0,
+        "pool_units": 20.0,
+        "status_ok": 1.0,
+        "target_recall": 1.0,
+        "targets_via_expansion": 0.0,
+        "units": 9.8
+      }
+    },
+    "linked_penalty": {
+      "n": 10,
+      "correctness_mean": 0.3,
+      "fully_correct": 0.2,
+      "metrics": {
+        "all_targets_hit": 0.3,
+        "chars": 2780.6,
+        "citation_in_context": 1.0,
+        "citation_n_citations": 0.8,
+        "citation_on_target": 0.4,
+        "evid": 0.3833,
+        "evid@1": 0.1583,
+        "evid@10": 0.3833,
+        "evid@3": 0.35,
+        "evid@5": 0.35,
+        "evid_full": 0.2,
+        "expansion_chars": 806.8,
+        "expansion_fallback": 0.0,
+        "expansion_noise": 1.0,
+        "expansion_units": 2.9,
+        "first_rank": 1.6,
+        "gold": 2.0,
+        "gold@1": 0.8,
+        "gold@10": 2.0,
+        "gold@3": 1.5,
+        "gold@5": 1.7,
+        "mrr": 0.8667,
+        "n_targets": 2.0,
+        "page_hit": 1.0,
+        "page_hit@1": 0.8,
+        "page_hit@10": 1.0,
+        "page_hit@3": 0.9,
+        "page_hit@5": 0.9,
+        "pool_chars": 5754.1,
+        "pool_evid": 0.7217,
+        "pool_evid_full": 0.4,
+        "pool_gold": 3.5,
+        "pool_page_hit": 1.0,
+        "pool_units": 20.0,
+        "status_ok": 0.4,
+        "target_recall": 0.65,
+        "targets_via_expansion": 0.0,
+        "units": 9.9
+      }
+    },
+    "linked_reverse": {
+      "n": 10,
+      "correctness_mean": 0.6,
+      "fully_correct": 0.4,
+      "metrics": {
+        "all_targets_hit": 0.7,
+        "chars": 2097.1,
+        "citation_in_context": 1.0,
+        "citation_n_citations": 2.2,
+        "citation_on_target": 0.9,
+        "evid": 0.7533,
+        "evid@1": 0.1,
+        "evid@10": 0.7533,
+        "evid@3": 0.4333,
+        "evid@5": 0.5667,
+        "evid_full": 0.6,
+        "expansion_chars": 738.4,
+        "expansion_fallback": 0.0,
+        "expansion_noise": 0.8,
+        "expansion_units": 3.0,
+        "first_rank": 1.8889,
+        "gold": 2.4,
+        "gold@1": 0.3,
+        "gold@10": 2.4,
+        "gold@3": 1.1,
+        "gold@5": 1.8,
+        "mrr": 0.575,
+        "n_targets": 2.8,
+        "page_hit": 0.9,
+        "page_hit@1": 0.3,
+        "page_hit@10": 0.9,
+        "page_hit@3": 0.8,
+        "page_hit@5": 0.9,
+        "pool_chars": 3657.6,
+        "pool_evid": 0.7767,
+        "pool_evid_full": 0.6,
+        "pool_gold": 2.6,
+        "pool_page_hit": 1.0,
+        "pool_units": 20.0,
+        "status_ok": 1.0,
+        "target_recall": 0.8267,
+        "targets_via_expansion": 0.6,
+        "units": 10.0
+      }
+    }
+  },
+  "cost": {
+    "usd": 0.047327,
+    "wasted_usd": 0.0,
+    "total_usd": 0.047327,
+    "usd_per_question": 0.000947,
+    "usd_by_model": {
+      "gemini-embedding-2": 0.000784,
+      "gemini-3.5-flash-lite": 0.046543
+    },
+    "judge_usd": 0.060483,
+    "judge_regrade_usd": 0.0,
+    "index_build_usd": 0.0,
+    "input_tokens": 110387,
+    "output_tokens": 5841,
+    "thinking_tokens": 0,
+    "tokens_per_question": 2324.6
+  },
+  "calls": {
+    "llm": 50,
+    "llm_per_question": 1.0,
+    "searches_per_question": 1.0,
+    "judge": 50
+  },
+  "latency_s": {
+    "p50": 1.581,
+    "p90": 1.956
+  },
+  "created_at": "2026-12-17T15:08:44"
+}
