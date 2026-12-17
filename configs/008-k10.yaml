@@ -1,0 +1,11 @@
+base: 001-k10.yaml
+name: 008_k10
+card: experiments/008-linked-questions.md
+description: 기본 RAG, 청크 10개, 조문 번호 표시 (첫 test의 k 10과 같은 검색)
+
+# Only the keys this card changes go below (the card's table lists the six runs).
+compare_to: dev_001_k10
+answer:
+  source_labels:                # the passage header and 출처 show 제56조, not the position p.56
+    file: corpus/page_map.tsv
+    format: "제{label}"

@@ -1,0 +1,15 @@
+base: 005-graph-rules.yaml
+name: 008_graph_10_3
+card: experiments/008-linked-questions.md
+description: 규칙 기반 그래프 (온톨로지 v4), 검색 10 + 그래프 3, 조문 번호 표시 (카드 008 주 비교의 대상)
+
+# Only the keys this card changes go below (the card's table lists the six runs).
+compare_to: dev_008_k13
+graph:
+  ontology: ontology/v4.yaml
+retrieval:
+  k: 10
+answer:
+  source_labels:                # the passage header and 출처 show 제56조, not the position p.56
+    file: corpus/page_map.tsv
+    format: "제{label}"

@@ -71,3 +71,4 @@ Built 2026-12-15 by scripts from local data (the files are git-ignored: KoBLEX i
 |---|---|---|
 | `golden.jsonl` | KoBLEX questions whose gold provisions lie in the 63 laws: 194, sets `art1` 79 / `art2` 84 / `art3` 31, by the number of distinct gold articles (`scripts/make_golden.py`) | dev 98 / test 96, stratified by set |
 | `unanswerable.jsonl` | self-written unanswerable questions: 40, set `unanswerable`, kinds out_of_scope_law 16 / deleted_article 7 / missing_fact 17 (`scripts/make_unanswerable.py`) | dev 21 / test 19, stratified by kind |
+| `linked.jsonl` | self-written questions whose answer needs articles that refer to each other (card 008): 50, sets `linked_apply` 25 / `linked_penalty` 10 / `linked_reverse` 10 / `linked_exception` 5 (`scripts/make_linked.py`). Run only with `--sets` | test 50 |
