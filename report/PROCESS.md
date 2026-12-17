@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 여덟 단계를 모두 마쳤고 8단계는 2026-12-17에 승인됐다. 최종 시스템: `configs/001-k10.yaml`, test 0.800 (dev 0.811). 첫 test의 결론: 미리 정한 규칙으로 규칙 기반 그래프는 답변 점수를 낮춘다(−0.057, 95% CI [−0.109, −0.004], 경계선, `report/EVALUATION.md`). Now: 보고용 카드 008, 조문을 이어야 하는 새 질문 50개에서 그래프와 기본 RAG를 비교한다(H7). 최종 시스템과 첫 test의 결론은 바꾸지 않는다.
+Current step: 여덟 단계를 모두 마쳤고 8단계는 2026-12-17에 승인됐다. 최종 시스템: `configs/001-k10.yaml`, test 0.800 (dev 0.811). 첫 test의 결론: 미리 정한 규칙으로 규칙 기반 그래프는 답변 점수를 낮춘다(−0.057, 95% CI [−0.109, −0.004], 경계선, `report/EVALUATION.md`). 보고용 카드 008(조문을 이어야 하는 새 질문 50개, H7)도 끝났다: 그래프와 기본 RAG의 차이를 확인하지 못했다(+0.080, 95% CI [−0.020, +0.180], §8.4). 최종 시스템과 첫 test의 결론은 그대로다. 남은 실험은 없다.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -33,7 +33,7 @@ Add or update your row before you start, and commit and push it so teammates see
 | LLM 추출 파일럿 (H3·H4): 기준 미달, 본 구축 없음 | 6 (§6.0) | MumuKim0212 | done | `main` | 2026-12-16 |
 | 카드 007 규칙 기반 그래프의 답변 비교 (보고용, test의 주 비교) | 6, 8 | MumuKim0212 | done | `MumuKim0212/007-graph-rules-answer` | 2026-12-16 |
 | 8단계 최종 test: 실행, 보고서, judge 채점 확인 끝, 승인됨 | 8 | MumuKim0212 | done | `main` | 2026-12-17 |
-| 카드 008 조문을 이어야 하는 질문 50개에서 그래프 대 기본 RAG (보고용, H7) | 8단계 뒤 | MumuKim0212 | in progress | `main` | 2026-12-17 |
+| 카드 008 조문을 이어야 하는 질문 50개에서 그래프 대 기본 RAG (보고용, H7) | 8단계 뒤 | MumuKim0212 | done | `main` | 2026-12-17 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -221,7 +221,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 | 005 | `dev_005_graph_rules_retrieval` (참고 `dev_005_graph_rules_ppr_retrieval`) | 청크 10개 중 3개를 명시적 참조로 이어진 조문으로 (k 7 + 3, 규칙 기반 그래프, 온톨로지 v1) | target_recall 0.905 → 0.896 (+3/−5); 이웃 대조군 004와 차이 0.000 (+1/−1); PPR 0.898 | 미통과 (순증 −2, headroom −1, 노이즈 7) | 게이트에서 중단, reject. H2의 예측과 같은 방향; 링크 하나로 닿는 문항이 7개뿐 | 2026-12-15 |
 | 006 | `dev_006_decompose` | 청크 10개 중 3개를 하위 질문의 검색 결과로 (k 7 + 3, 질문마다 모델 호출 1회 추가), 7단계 비교 대상 | target_recall 0.905 → 0.934 (+9/−2); 그래프 005보다 +8/−0 (95% CI [0.014, 0.065]); 점수 0.811 → 0.824 (+10/−8, 95% CI [−0.038, 0.063]); 비용 1.73배, p90 4.68초 (상한 4.04초 초과) | n/a (검색 중 모델 호출) | 기준 미달, reject. 비교 대상으로 설정 유지 | 2026-12-15 |
 | 007 | `test_007_graph_rules_answer` | 카드 005의 설정 그대로, 답변까지 실행 (보고용, test) | test 점수 0.800 → 0.743 (+6/−16, 95% CI [−0.109, −0.004]); target_recall 0.915 → 0.872 (+0/−9) | n/a (소유자가 승인한 예외, 005는 미통과) | 채택 후보 아님. 주 비교 판정: 그래프가 점수를 낮춘다(경계선) | 2026-12-16 |
-| 008 | `test_008_*` 6개, `dev_008_k13`, `dev_008_graph_10_3` (예정) | 검색 10 + 그래프 3(온톨로지 v4) 대 k 13, 조문을 이어야 하는 새 질문 50개, 조문 번호 표시 (보고용) | 실행 전 | n/a (소유자가 승인한 보고용 비교) | 채택 후보 아님 | 2026-12-17 |
+| 008 | `test_008_*` 6개, `dev_008_k13`, `dev_008_graph_10_3` | 검색 10 + 그래프 3(온톨로지 v4) 대 k 13, 조문을 이어야 하는 새 질문 50개, 조문 번호 표시 (보고용) | 점수 0.630 → 0.710 (+9/−2, 95% CI [−0.020, +0.180]); target_recall 0.872 → 0.919 (+7/−1); dev 0.815 → 0.811 (+6/−6) | n/a (소유자가 승인한 보고용 비교) | 채택 후보 아님. 판정: 차이를 확인하지 못했다 | 2026-12-17 |
 
 ### 6.2 Adopted chain
 
@@ -281,6 +281,14 @@ The last row is what new cards build on (`base:` this config, `compare_to:` this
 - 결과(2026-12-17): 소유자의 지시로 서브에이전트(Claude, judge는 Gemini)가 judge의 점수를 가린 채 채점해 10개 중 9개가 일치했다(1점 차이 1개, 2점 차이 없음). 어긋난 문항은 `qa_324_2hop_515`(그래프의 답): judge 0, 서브에이전트 1. 소유자는 두 점수를 본 뒤 0으로 판정했다(물은 절차인 독립당사자참가가 답에 없음). 소유자가 10개의 점수와 메모를 모두 확인하고 동의했다(2026-12-17).
 - 참조 답과 근거가 어긋나는 문항: `qa_429_2hop_665`(참조 답은 불법행위, 근거인 민법 제261조는 부당이득). 점수와 골든셋은 바꾸지 않았다.
 
+### 8.4 조문을 이어야 하는 질문 (카드 008, 보고용)
+
+- 2026-12-17에 `main`에서 여섯 시스템을 새 질문 50개에, 두 설정을 dev에 한 번씩 실행하고 채점했다(오류 0). 원본 결과 커밋은 `0b543fe`다. 첫 test의 115문항은 실행하지 않았고, 결과를 본 뒤에 바꾼 질문·정답·설정·기준은 없다.
+- **주 비교**(카드 008 §3의 규칙): k 13 0.630 → 그래프 10 + 3 0.710, +0.080, 95% CI [−0.020, +0.180], 9 / 2, 순증 +7 → "차이를 확인하지 못했다". H7은 확인되지 않았다.
+- 질문 분해(0.720)가 그래프보다 낮지 않으므로 그래프 덕분이라고 말하지 않는다. dev에서는 차이가 보이지 않는다(−0.004, 6 / 6).
+- 오른 9문항 중 그래프가 가져온 조문 덕분인 것은 2문항이다(linked_F4, linked_R7). 원인과 문항 ID는 카드 008 §7, 해석은 [EVALUATION.md](EVALUATION.md) §8에 있다.
+- 실제 비용 $1.19(추정 $1.2).
+
 ## 9. Incidents
 
 One entry per thing that broke: what happened, how it was found, how it was fixed, what would have caught it earlier.
@@ -312,3 +320,4 @@ Every batch of model calls, so total cost and call counts can be audited.
 | 2026-12-16 | 추출 파일럿 2차 `pilot_open_v2`, `pilot_onto_v2` (smoke 2 포함) | 302 | 0 | 0 | 0.2462 | 29,498 |
 | 2026-12-16 | 카드 007 dev smoke 1 | 1 | 0 | 1 | 0.0015 | 29,500 |
 | 2026-12-16 | 최종 test: 다섯 시스템 × 115문항 실행($0.4637)·채점($0.6709). 답변 호출에 분해 115회 포함 | 690 | 575 | 689 | 1.1346 | 31,454 |
+| 2026-12-17 | 카드 008: 여섯 시스템 × 새 질문 50개, 두 설정 × dev 119, smoke 5. 실행 $0.5560, 채점 $0.6385. 답변 호출에 분해 51회 포함 | 594 | 538 | 594 | 1.1945 | 33,180 |

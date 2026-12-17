@@ -12,12 +12,13 @@ Keep guide comment in place after editing.
 - First test's primary comparison (card 007 §3): the rule graph lowers the answer score, -0.057, 95% CI [-0.109, -0.004], 6 better / 16 worse. Borderline: the upper end is close to 0 and most of the gap comes from 6 questions where the graph's chunks displaced search ranks 8-10. Never report it as "the graph clearly hurts" (`report/EVALUATION.md` §4.1).
 - Judge check: 10 answers graded blind by a Claude subagent, 9 the same as the judge, all confirmed by the owner (`report/EVALUATION.md` §7).
 - LLM-extracted graph: not built (precision below the criteria, `report/PILOT_EXTRACT.md` §7.7).
-- **Now: card 008** (`experiments/008-linked-questions.md`), a reporting comparison on 50 new questions that need linked articles (H7). The owner approved the answer runs on 2026-12-17 (PROCESS §0). Primary: `test_008_graph_10_3` against `test_008_k13`; the rule is in card §3. It cannot change the final system or the first test's conclusions.
-- Spent before card 008: $4.11 of the $30 stop line (ledger §10). Commit only when the owner asks; no `Co-Authored-By` line. No remote yet.
+- **Card 008 is done** (`experiments/008-linked-questions.md`, 50 new questions that need linked articles, H7). Verdict by its own rule: no difference confirmed. k 13 0.630, graph 10 + 3 0.710, +0.080, 95% CI [-0.020, +0.180], 9 better / 2 worse. Never report it as "the graph helps" or as "the graph has no effect". Decomposition scored 0.720, so nothing is credited to the graph. Only 2 of the 9 gains come from an article the graph brought (`report/EVALUATION.md` §8).
+- **The 50 linked questions are spent too: no rerun, whatever the reason** (card 008 §3).
+- Spent: $5.31 of the $30 stop line, 33,180 calls (ledger §10). Commit only when the owner asks; no `Co-Authored-By` line. No remote yet.
 
 ## Next
-1. Card 008 §2: a dev smoke question per config, then six systems once each on the new questions from `main`, always with `--final --sets linked_apply,linked_penalty,linked_reverse,linked_exception`, and `dev_008_k13`, `dev_008_graph_10_3` on dev. If a run stopped midway, the same command skips finished questions.
-2. Judge by card §3, fill card §6-7, the ledger, PROCESS §6.1 and the reports. No question, reference answer, config or criterion changes after a result is seen.
+1. No experiment is planned. Deadline 2026-12-30: the owner reads `report/EVALUATION.md` (§8 is new) and `report/RETROSPECTIVE.md`.
+2. If the owner wants more: choosing links by the question instead of a fixed order is the idea with the most evidence (6 of 6 penalty questions had the article one link away, none fetched). It needs a template change, a card, and new questions for any test.
 
 ## Rules that bite
 - `scratch/koblex_raw/` holds KoBLEX (CC BY-NC 4.0). Never commit it or the golden files, and never index the QA files.
@@ -32,7 +33,7 @@ Keep guide comment in place after editing.
 - The golden set is not corrected (owner): report dev scores also without qa_74_3hop_116 and qa_145_2hop_559_rand (`report/EVALUATION.md` §7).
 - Cards 007 and 008 are the only exceptions to the gate rule (owner, PROCESS §0). Card 005 keeps `Gates passed? no`.
 - `labkit.yaml` now loads `linked.jsonl` (`split: test`): a test command without `--sets` would also run the first test's questions. Do not do it.
-- `ontology/v4.yaml` and index `9c324ec746` (made from card 005's vectors, $0) belong to card 008: frozen once its runs are evaluated.
+- `ontology/v4.yaml` and index `9c324ec746` (made from card 005's vectors, $0) were used by card 008: frozen, like the `configs/008-*.yaml` files and `golden/linked.jsonl`.
 - Card 005 ran before out-of-corpus nodes were excluded from graph expansion; a replay gives the same recall.
 - Extraction prompts v2 and v3, `ontology/v2.yaml`, `v3.yaml` and the four pilot configs were used by the pilots: frozen. The first pilot (`pilot_*_v1`) had a prompt flaw and is not labeled.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
