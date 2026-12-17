@@ -2,6 +2,20 @@
 
 One entry per version: what changed, why, and what it was designed from. A version a run used is never edited.
 
+## v4 (2026-12-17, for the rules builder; no evaluated run yet)
+
+v1 with most of the links v1's "Known limits" list as missing. Written from the corpus text; no question or result was
+used to choose a pattern. (The missing lists were noticed again while writing new questions from the statutes.)
+
+- **Added:** `more` (every article of a list after a named law: 「민사집행법」 제83조, 제94조 및 제95조), `through` (the
+  articles inside a range, in this law or another), `targets: all` (준용 and 에도 불구하고 reach the whole list), a fixed
+  short name (법 in 대기환경보전법 시행령), and v3's header pattern. These keys are new in `graphrag_ko.ontology`.
+- **Effect:** article links inside the corpus 7,038 -> 8,712; to another law 416 -> 919. Seven v1 links are gone: decree
+  articles read as the decree's own that belong to the parent law. 32 new links read with their evidence: none wrong.
+- **Dev, retrieval only (98 answerable questions):** unchanged. 7 + 3: recall 0.896, all articles found in 78; 10 + 3: 0.923, 84
+  (k 10: 0.905, 79; k 13: 0.937, 84). Offline check outside labkit, not a card.
+- **Known limits:** 같은 법 제N조, 전조 and 같은 조 are still dropped. A wide range links every article in it (at most 82).
+
 ## v3 (2026-12-16, used by the second extraction pilot)
 
 For the second extraction pilot (`report/PILOT_EXTRACT.md` §7.3). Classes, relations and descriptions are v2's; the text
