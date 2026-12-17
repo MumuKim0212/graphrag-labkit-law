@@ -14,7 +14,7 @@ Keep guide comment in place after filling in.
 
 ## Current state
 
-Current step: 8. final test (2026-12-16). 최종 시스템: `configs/001-k10.yaml`, test 0.800 (dev 0.811). 시스템 다섯 개를 한 번씩 실행했고, 미리 정한 규칙으로 규칙 기반 그래프는 답변 점수를 낮춘다(−0.057, 95% CI [−0.109, −0.004], 경계선). 결과는 `report/EVALUATION.md`. judge 채점 확인은 §8.3에 적었다. Next: 소유자가 8단계를 승인한다.
+Current step: 여덟 단계를 모두 마쳤고 8단계는 2026-12-17에 승인됐다. 최종 시스템: `configs/001-k10.yaml`, test 0.800 (dev 0.811). 첫 test의 결론: 미리 정한 규칙으로 규칙 기반 그래프는 답변 점수를 낮춘다(−0.057, 95% CI [−0.109, −0.004], 경계선, `report/EVALUATION.md`). Now: 보고용 카드 008, 조문을 이어야 하는 새 질문 50개에서 그래프와 기본 RAG를 비교한다(H7). 최종 시스템과 첫 test의 결론은 바꾸지 않는다.
 
 Add or update your row before you start, and commit and push it so teammates see it. Do not take work someone else holds. Mark finished work `done` and record the result in the section below.
 
@@ -32,7 +32,8 @@ Add or update your row before you start, and commit and push it so teammates see
 | 카드 006 질문 분해 (7단계 비교 대상) | 6–7 | MumuKim0212 | done | `MumuKim0212/006-decompose` | 2026-12-15 |
 | LLM 추출 파일럿 (H3·H4): 기준 미달, 본 구축 없음 | 6 (§6.0) | MumuKim0212 | done | `main` | 2026-12-16 |
 | 카드 007 규칙 기반 그래프의 답변 비교 (보고용, test의 주 비교) | 6, 8 | MumuKim0212 | done | `MumuKim0212/007-graph-rules-answer` | 2026-12-16 |
-| 8단계 최종 test: 실행·보고서 끝, judge 채점 확인 끝(소유자 확인), 승인 대기 | 8 | MumuKim0212 | in review | `main` | 2026-12-17 |
+| 8단계 최종 test: 실행, 보고서, judge 채점 확인 끝, 승인됨 | 8 | MumuKim0212 | done | `main` | 2026-12-17 |
+| 카드 008 조문을 이어야 하는 질문 50개에서 그래프 대 기본 RAG (보고용, H7) | 8단계 뒤 | MumuKim0212 | in progress | `main` | 2026-12-17 |
 | 카드 001 k 5 → 10 (소유자 요청, §0) | 6 | MumuKim0212 | done | `MumuKim0212/001-k10` | 2026-12-15 |
 
 Status values: `waiting` / `in progress` / `in review` / `done` / `on hold`
@@ -74,6 +75,8 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-16: 소유자 결정. 규칙 기반 그래프를 test에서 답변까지 실행하기 위해 보고용 비교 카드 007을 만든다. **예외다:** 같은 설정이 카드 005의 dev 게이트를 통과하지 못했으므로(순증 −2, headroom −1), 보통은 답변을 실행하지 않는다. `labkit run`도 005의 `Gates passed? no` 때문에 거부한다. 그 기록은 고치지 않는다. 이유: 프로젝트의 질문이 "그래프가 답변에 도움이 되는가"인데 검색 비교만으로는 답할 수 없고, 8단계 문서도 보고에 필요한 비교는 dev에서 진 구조라도 실행하라고 한다. 007은 채택 후보가 아니다: 최종 시스템은 test 결과와 상관없이 k 10이다.
 - 2026-12-16: 소유자 결정. 최종 test의 **주 비교는 규칙 기반 그래프 대 k 10의 답변 점수**다. 판정 규칙은 test 전에 카드 007 §3에 적는다.
 - 2026-12-16: 소유자 결정. closed-book(카드 002)도 test에 넣어 시스템은 다섯 개가 된다. closed-book이 완전히 맞힌 문항을 뺀 점수를 모든 비교에 함께 보고한다(`eval_by_type --without-correct`).
+- 2026-12-17: 소유자 결정. **첫 test 뒤에 새 질문으로 보고용 비교를 한 번 더 한다(카드 008). "test는 한 번만"의 예외다.** 질문은 첫 test와 겹치지 않는 50개(`golden/linked.jsonl`, 직접 작성, sha256 `c9d41a3d…`)이고 조문 사이의 참조를 따라가야 답이 완성된다. 이유: 첫 test의 질문은 단서가 질문 안에 있는 것이 대부분이라(조문이 둘 이상 필요한 57문항 중 정답 조문끼리 링크로 이어진 문항 10개) 그래프가 맞을 만한 질문에서는 재지 못했다. 조건: 주 비교와 판정 규칙은 실행 전에 카드 §2–3에 커밋했다(`86383ae`). 시스템마다 한 번씩, `--sets linked_apply,linked_penalty,linked_reverse,linked_exception`으로만 실행한다. 첫 test의 115문항은 다시 실행하지 않는다. 최종 시스템(k 10)과 첫 test의 결론은 바꾸지 않는다.
+- 2026-12-17: 소유자 결정. 카드 008의 답변 실행을 게이트 없이 승인한다(카드 007에 이은 두 번째 예외). `Gates passed?`에는 "n/a: 소유자가 승인한 보고용 비교"로 적는다. `labkit.yaml`의 `golden.files`에 `linked.jsonl`을 넣는다. 이후 `--sets` 없는 test 실행은 새 질문과 첫 test의 질문을 함께 돌리므로 하지 않는다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
@@ -218,6 +221,7 @@ Bottleneck chosen for step 6: **검색 누락(두 버킷 합계 16 = 후보 안 
 | 005 | `dev_005_graph_rules_retrieval` (참고 `dev_005_graph_rules_ppr_retrieval`) | 청크 10개 중 3개를 명시적 참조로 이어진 조문으로 (k 7 + 3, 규칙 기반 그래프, 온톨로지 v1) | target_recall 0.905 → 0.896 (+3/−5); 이웃 대조군 004와 차이 0.000 (+1/−1); PPR 0.898 | 미통과 (순증 −2, headroom −1, 노이즈 7) | 게이트에서 중단, reject. H2의 예측과 같은 방향; 링크 하나로 닿는 문항이 7개뿐 | 2026-12-15 |
 | 006 | `dev_006_decompose` | 청크 10개 중 3개를 하위 질문의 검색 결과로 (k 7 + 3, 질문마다 모델 호출 1회 추가), 7단계 비교 대상 | target_recall 0.905 → 0.934 (+9/−2); 그래프 005보다 +8/−0 (95% CI [0.014, 0.065]); 점수 0.811 → 0.824 (+10/−8, 95% CI [−0.038, 0.063]); 비용 1.73배, p90 4.68초 (상한 4.04초 초과) | n/a (검색 중 모델 호출) | 기준 미달, reject. 비교 대상으로 설정 유지 | 2026-12-15 |
 | 007 | `test_007_graph_rules_answer` | 카드 005의 설정 그대로, 답변까지 실행 (보고용, test) | test 점수 0.800 → 0.743 (+6/−16, 95% CI [−0.109, −0.004]); target_recall 0.915 → 0.872 (+0/−9) | n/a (소유자가 승인한 예외, 005는 미통과) | 채택 후보 아님. 주 비교 판정: 그래프가 점수를 낮춘다(경계선) | 2026-12-16 |
+| 008 | `test_008_*` 6개, `dev_008_k13`, `dev_008_graph_10_3` (예정) | 검색 10 + 그래프 3(온톨로지 v4) 대 k 13, 조문을 이어야 하는 새 질문 50개, 조문 번호 표시 (보고용) | 실행 전 | n/a (소유자가 승인한 보고용 비교) | 채택 후보 아님 | 2026-12-17 |
 
 ### 6.2 Adopted chain
 

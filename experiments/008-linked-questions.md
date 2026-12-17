@@ -16,7 +16,7 @@ Keep guide comment in place after filling in.
 
 Status: planned
 Date: 2026-12-17
-Branch: 소유자가 정함(§1 절차) · Config: `configs/008-k13.yaml`, `configs/008-graph-10-3.yaml`, `configs/008-k10.yaml`, `configs/008-graph-7-3.yaml`, `configs/008-decompose.yaml`
+Branch: `main`(소유자 결정, 2026-12-17) · Config: `configs/008-k13.yaml`, `configs/008-graph-10-3.yaml`, `configs/008-k10.yaml`, `configs/008-graph-7-3.yaml`, `configs/008-decompose.yaml`
 
 ## 1. Hypothesis
 
@@ -80,7 +80,7 @@ Branch: 소유자가 정함(§1 절차) · Config: `configs/008-k13.yaml`, `conf
 
 2026-12-17에 labkit 밖에서 잰 참고값이다(조문 번호 표시는 검색에 영향을 주지 않는다). 채택 판단에 쓰지 않는다.
 
-- Gates passed? _소유자가 답변 실행을 승인하면 `n/a: 소유자가 승인한 보고용 비교`로 바꾼다_
+- Gates passed? n/a: 소유자가 승인한 보고용 비교 (henry, 2026-12-17, `report/PROCESS.md` §0)
 
 ## 6. Answer run (only if the gates passed)
 
