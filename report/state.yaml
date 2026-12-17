@@ -171,6 +171,14 @@ steps:
           §8.3)'
         by: henry
         at: '2026-12-17T10:45:49'
+      2:
+        digest: 1b503ce3
+        evidence: 'report/EVALUATION.md: numbers of §1, §2, §4.1 and §5 recomputed
+          from results/test_*; causal claims cite question IDs or the card/pilot section
+          that holds them, guesses marked; paired counts and 95% CI in §2 and §4;
+          USD and p90 beside the scores in §1'
+        by: henry
+        at: '2026-12-17T14:24:24'
 log:
 - at: '2026-12-15T09:37:06'
   by: henry
@@ -331,3 +339,11 @@ log:
   detail: '3: EVALUATION §7: noise, sample size, judge reliability; 10 graded answers
     (scripts/judge_check.py) graded blind by a Claude subagent, 9 of 10 as the judge,
     all 10 read and confirmed by the owner 2026-12-17 (PROCESS §8.3)'
+- at: '2026-12-17T14:24:24'
+  by: henry
+  action: tick
+  step: 8
+  detail: '2: report/EVALUATION.md: numbers of §1, §2, §4.1 and §5 recomputed from
+    results/test_*; causal claims cite question IDs or the card/pilot section that
+    holds them, guesses marked; paired counts and 95% CI in §2 and §4; USD and p90
+    beside the scores in §1'
