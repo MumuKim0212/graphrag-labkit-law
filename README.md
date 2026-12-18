@@ -1,65 +1,98 @@
-# 한국 법령 RAG에서 그래프는 도움이 되는가
+# graphrag-ontology-test
 
-법령 조문을 근거로 질문에 답하는 RAG를 만들고, 조문 사이의 참조로 만든 그래프를 더했을 때 답변이 좋아지는지 잰 프로젝트다. 63개 법령의 조문 8,250개를 검색하고, 근거가 없으면 답을 거절한다.
+English | [한국어](docs/README.ko.md)
 
-## 결론
+**Does a graph help a RAG system answer questions about Korean statutes?** This project builds a system that answers
+from 8,250 articles of 63 Korean laws and decrees and refuses when they hold no answer, adds a graph of the references
+between articles, and measures what the graph changes. It is run through the eight-step experiment workflow of
+[rag-labkit](https://github.com/MumuKim0212/rag-labkit): a baseline, measured noise, one change per experiment card,
+and a test split opened once.
 
-- **효과가 확인된 변경은 검색 청크를 5개에서 10개로 늘린 것뿐이다.** 점수가 0.683에서 0.800으로 올랐다.
-- **일반 질문에서는 그래프가 점수를 낮췄다.** 같은 청크 10개로 비교해 0.800에서 0.743이 됐다. 신뢰구간의 끝이 0에 가까운 경계선 판정이다.
-- **조문을 이어야 답할 수 있는 질문에서는 차이를 확인하지 못했다.** 그래프 쪽이 0.080 높았지만 신뢰구간이 0을 포함한다.
+## Findings
 
-| 비교 | 질문 | 점수 | 차이 (95% CI) | 나아짐 / 나빠짐 |
+- **The only change with a confirmed gain is retrieving 10 chunks instead of 5**: the score rose from 0.683 to 0.800.
+- **On general questions the graph lowered the score**, from 0.800 to 0.743 with the same 10 chunks. The verdict is
+  borderline: the interval ends close to 0.
+- **On questions that need linked articles, no difference was confirmed.** The graph scored 0.080 higher, but the interval
+  includes 0.
+
+| Comparison | Questions | Score | Difference (95% CI) | Better / worse |
 |---|---|---|---|---|
-| 청크 5개 → 10개 | 첫 test 115개 | 0.683 → **0.800** | +0.117 [+0.061, +0.178] | 21 / 4 |
-| 기본 검색 → 그래프 (청크 10개로 같음) | 첫 test 115개 | 0.800 → 0.743 | −0.057 [−0.109, −0.004] | 6 / 16 |
-| 기본 검색 → 그래프 (청크 13개로 같음) | 조문을 잇는 새 질문 50개 | 0.630 → 0.710 | +0.080 [−0.020, +0.180] | 9 / 2 |
+| 5 → 10 chunks | first test, 115 | 0.683 → **0.800** | +0.117 [+0.061, +0.178] | 21 / 4 |
+| Plain retrieval → graph, both 10 chunks | first test, 115 | 0.800 → 0.743 | −0.057 [−0.109, −0.004] | 6 / 16 |
+| Plain retrieval → graph, both 13 chunks | new linked questions, 50 | 0.630 → 0.710 | +0.080 [−0.020, +0.180] | 9 / 2 |
 
-점수는 LLM judge가 매긴 0~2점을 2로 나눈 평균이다. 두 질문 묶음은 난이도와 설정이 달라 점수를 서로 비교하지 않는다.
+The score is the mean of an LLM judge's grades (0-2) divided by 2. The two question sets differ in difficulty and
+settings, so their scores are not compared with each other.
 
-## 왜 이런 결과가 나왔나
+## Why
 
-- **그래프가 도울 질문이 적었다.** 첫 test에서 검색이 조문을 놓친 16문항 중, 찾은 조문에서 링크 하나로 닿는 문항은 2개뿐이었다.
-- **그래프 청크가 쓸모 있는 검색 결과를 밀어냈다.** 첫 test에서 나빠진 16문항 중 6문항은, 기본 검색이 인용한 8~10위 청크를 그래프가 버린 것이다.
-- **링크를 질문에 맞게 고르지 못했다.** 새 질문 중 벌칙 문항 6개에서는 필요한 조문이 링크 하나 거리에 있었지만 하나도 가져오지 못했다.
+This analysis was made after the results were seen and was not used for any verdict.
 
-원인 분석은 결과를 본 뒤에 한 것이고 판정에는 쓰지 않았다.
+- **Few questions had room for the graph.** In the first test retrieval missed an article in 16 questions, and in only 2 of
+  them was a missing article one link away from a retrieved one.
+- **The graph's chunks displaced useful ones.** In 6 of the 16 questions that got worse, the graph had dropped a chunk at
+  ranks 8-10 that plain retrieval cited.
+- **Links were not chosen by the question.** In 6 of the new questions about penalties the needed article was one link
+  away, and the graph fetched none of them.
 
-## 어떻게 비교했나
+## How the comparison was kept fair
 
-- **판정 규칙을 먼저 커밋했다.** 주 비교와 "올린다 / 낮춘다 / 확인하지 못했다"의 기준은 test를 실행하기 전에 정했다.
-- **test는 시스템마다 한 번만 실행했다.** 설정은 dev 119문항에서만 골랐고, test를 본 뒤에 최종 시스템을 바꾸지 않았다. 조문을 잇는 질문 50개는 첫 test 뒤에 새로 만든 별도의 비교다.
-- **청크 수를 맞췄다.** 그래프를 청크 5개짜리 베이스라인과만 비교했다면 +0.061로 도움이 되는 것처럼 보였을 것이다. 실제로는 청크 수가 늘어난 효과였다.
-- **그래프가 아닌 방법과도 비교했다.** 이웃 조문, 질문 분해, 검색 없이 답하기를 함께 쟀다. 질문 분해는 두 질문 묶음 모두에서 그래프보다 평균이 낮지 않았다.
+- **The rules came first.** The primary comparison and the rule for "raises / lowers / no difference confirmed" were
+  committed before each test.
+- **One run per system on test.** Settings were chosen on 119 dev questions only, and the final system did not change after
+  the test. The 50 linked questions are a separate comparison, written after the first test.
+- **Equal context size.** Compared only with the 5-chunk baseline, the graph would have looked helpful (+0.061). That gain
+  came from having more chunks.
+- **Non-graph alternatives.** Adjacent articles, question decomposition and answering without retrieval were measured too.
+  Decomposition's mean score was not lower than the graph's on either question set.
 
-| 구성 | 내용 |
+| Part | What it is |
 |---|---|
-| 최종 시스템 | 형태소 BM25와 임베딩 검색을 합친 하이브리드 검색, 상위 10개 청크로 답변 ([`configs/001-k10.yaml`](configs/001-k10.yaml)) |
-| 그래프 | 조문의 명시적 참조(준용, 에도 불구하고, 제N조)를 규칙으로 뽑음. LLM 호출 없음 ([`ontology/`](ontology/)) |
-| 모델 | 답변 `gemini-3.5-flash-lite`, judge `gemini-3.6-flash`, 임베딩 `gemini-embedding-2` |
-| 비용 | 프로젝트 전체 $5.31, 최종 시스템은 질문당 $0.00096 |
+| Final system | Hybrid retrieval (morpheme BM25 and embeddings), answer from the top 10 chunks ([`configs/001-k10.yaml`](configs/001-k10.yaml)) |
+| Graph | Explicit references between articles, extracted by rules without a model ([`ontology/`](ontology/)) |
+| Models | Answers `gemini-3.5-flash-lite`, judge `gemini-3.6-flash`, embeddings `gemini-embedding-2` |
+| Cost | USD 5.31 for the whole project; USD 0.00096 per question for the final system |
 
-## 한계
+## Limits
 
-- 한국 법령, 답변 모델 하나, 조문마다 링크 하나를 따라가는 그래프의 결과다. GraphRAG 전체에 대한 결론이 아니다.
-- LLM으로 추출한 그래프는 시범 추출의 정밀도가 기준에 못 미쳐 만들지 않았다. 답변 효과는 모른다.
-- 질문이 115개와 50개라 작은 차이는 보이지 않고, 시스템마다 한 번만 실행했다.
-- 조문을 잇는 질문 50개는 Claude가 쓰고 저장소 소유자가 확인했다. 실제 사용자 질문의 비율을 나타내지 않는다.
-- 법률 자문이 아니다. 법률 전문가의 검토를 받지 않았다.
+- One domain (Korean statutes), one answer model, and a graph that follows one link per article. This is not a verdict on
+  GraphRAG in general.
+- A graph extracted by a model was not built, because the pilot's precision missed the criteria. Its effect on answers is
+  unknown.
+- With 115 and 50 questions, small differences cannot be seen, and each system was run once.
+- Nothing here is legal advice, and no legal expert reviewed it.
 
-## 문서
+## Documents
 
-| 문서 | 내용 |
+The reports are in Korean; the working documents in `docs/` are in English.
+
+| Document | Contents |
 |---|---|
-| [`report/EVALUATION.md`](report/EVALUATION.md) | 결과, 원인, 남은 실패, 한계 |
-| [`report/RETROSPECTIVE.md`](report/RETROSPECTIVE.md) | 잘한 것, 안 된 것, 다시 한다면 |
-| [`report/SYSTEM_DESIGN.md`](report/SYSTEM_DESIGN.md) | 비교한 시스템의 구조 |
-| [`report/PILOT_EXTRACT.md`](report/PILOT_EXTRACT.md) | LLM 그래프 추출 파일럿 |
-| [`report/PROCESS.md`](report/PROCESS.md) | 날짜별 결정, 문제와 해결, 모델 호출 기록 |
-| [`experiments/`](experiments/) | 실험 카드 8개. 가설과 기준을 결과보다 먼저 적었다 |
+| [`report/EVALUATION.md`](report/EVALUATION.md) | Results, causes, remaining failures, limits |
+| [`report/RETROSPECTIVE.md`](report/RETROSPECTIVE.md) | What worked, what did not, what to do differently |
+| [`report/SYSTEM_DESIGN.md`](report/SYSTEM_DESIGN.md) | The systems compared |
+| [`report/PILOT_EXTRACT.md`](report/PILOT_EXTRACT.md) | The pilot of graph extraction by a model |
+| [`report/PROCESS.md`](report/PROCESS.md) | Dated decisions, incidents, ledger of model calls |
+| [`experiments/`](experiments/) | Eight experiment cards, hypotheses and criteria written before the results |
 
-## 데이터와 재현
+## Data and reproduction
 
-- 질문 194개와 법령 본문은 [KoBLEX](https://github.com/daehuikim/KoBLEX)(Lee et al., [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.200/), CC BY-NC 4.0)에서 가져왔다. 답변 불가 질문 40개와 조문을 잇는 질문 50개는 따로 썼다.
-- KoBLEX 원본, 골든셋, 법령 본문, 답변 기록은 이 저장소에 없다. `scripts/`의 `make_pages.py`, `make_golden.py`, `make_unanswerable.py`, `make_linked.py`로 원본에서 다시 만든다. 사용법은 각 파일의 머리말에 있다. KoBLEX 파일을 읽으려면 `pyarrow`도 필요하다.
-- 실험의 실행, 채점, 비교는 [rag-labkit](https://github.com/MumuKim0212/rag-labkit)으로 했고, 순서는 [`docs/WORKFLOW.md`](docs/WORKFLOW.md)에 있다. 점수와 검색 지표는 [`results/`](results/)에 있다.
-- 시스템 코드(`src/graphrag_ko/`)는 GraphRAG + 온톨로지 템플릿 `graphrag-ontology-ko`의 커밋 `c5544c1`에서 가져왔다. 버그는 템플릿에서 고친 뒤 여기로 복사한다.
+- 194 questions and the statute text come from [KoBLEX](https://github.com/daehuikim/KoBLEX) (Lee et al.,
+  [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.200/), CC BY-NC 4.0). 40 unanswerable and 50 linked questions were
+  written for this project.
+- The KoBLEX files, golden set, statute text and answer logs are not in this repository. `make_pages.py`, `make_golden.py`,
+  `make_unanswerable.py` and `make_linked.py` in `scripts/` rebuild the inputs from the KoBLEX files; each file's header shows
+  its usage. Reading the KoBLEX files also needs `pyarrow`.
+- The order of work is in [`docs/WORKFLOW.md`](docs/WORKFLOW.md); scores and retrieval measures are in [`results/`](results/).
+- The system code (`src/graphrag_ko/`) is copied from the GraphRAG and ontology template `graphrag-ontology-ko`, commit
+  `c5544c1`. Bugs are fixed there first.
+
+## License
+
+[MIT License](LICENSE) for the code and documents, with two exceptions:
+
+- Code and prompts taken from AutoRAG stay under the Apache License 2.0
+  ([third_party/autorag/LICENSE](third_party/autorag/LICENSE)).
+- KoBLEX data is not included and stays under CC BY-NC 4.0 (non-commercial), as do the short KoBLEX phrases quoted in the
+  grading records (`results/`) and documents.

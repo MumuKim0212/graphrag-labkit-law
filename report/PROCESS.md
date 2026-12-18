@@ -77,6 +77,7 @@ One bullet per decision, with its date and reason. A decision that changes later
 - 2026-12-16: 소유자 결정. closed-book(카드 002)도 test에 넣어 시스템은 다섯 개가 된다. closed-book이 완전히 맞힌 문항을 뺀 점수를 모든 비교에 함께 보고한다(`eval_by_type --without-correct`).
 - 2026-12-17: 소유자 결정. **첫 test 뒤에 새 질문으로 보고용 비교를 한 번 더 한다(카드 008). "test는 한 번만"의 예외다.** 질문은 첫 test와 겹치지 않는 50개(`golden/linked.jsonl`, 직접 작성, sha256 `c9d41a3d…`)이고 조문 사이의 참조를 따라가야 답이 완성된다. 이유: 첫 test의 질문은 단서가 질문 안에 있는 것이 대부분이라(조문이 둘 이상 필요한 57문항 중 정답 조문끼리 링크로 이어진 문항 10개) 그래프가 맞을 만한 질문에서는 재지 못했다. 조건: 주 비교와 판정 규칙은 실행 전에 카드 §2–3에 커밋했다(`86383ae`). 시스템마다 한 번씩, `--sets linked_apply,linked_penalty,linked_reverse,linked_exception`으로만 실행한다. 첫 test의 115문항은 다시 실행하지 않는다. 최종 시스템(k 10)과 첫 test의 결론은 바꾸지 않는다.
 - 2026-12-17: 소유자 결정. 카드 008의 답변 실행을 게이트 없이 승인한다(카드 007에 이은 두 번째 예외). `Gates passed?`에는 "n/a: 소유자가 승인한 보고용 비교"로 적는다. `labkit.yaml`의 `golden.files`에 `linked.jsonl`을 넣는다. 이후 `--sets` 없는 test 실행은 새 질문과 첫 test의 질문을 함께 돌리므로 하지 않는다.
+- 2026-12-17: 소유자 결정. 실험을 더 하지 않고 마친다. 저장소는 MIT 라이선스로 공개를 준비한다(`rag-labkit-ko`와 같은 모양: 영어 `README.md`, 한국어 `docs/README.ko.md`). GitHub 저장소 `MumuKim0212/graphrag-ontology-test`는 비공개로 만들었고 아직 푸시하지 않았다.
 - _YYYY-MM-DD: decision, and why_
 
 ## 1. Corpus and golden set
