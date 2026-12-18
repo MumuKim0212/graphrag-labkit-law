@@ -5,11 +5,11 @@ Procedure, values, and formats live in the documents listed below: add them ther
 Keep guide comment in place after editing.
 -->
 
-# graphrag-ontology-test: trial run of the graphrag-ontology-ko template on Korean statutes
+# graphrag-labkit-law: trial run of the graphrag-labkit-ko template on Korean statutes
 
 Does an ontology-guided knowledge graph improve retrieval and answers over a plain hybrid RAG baseline on Korean statutes (63 laws, KoBLEX multi-hop questions), for which question types, and at what cost? Deadline: 2026-12-30.
 
-The system code comes from the template in `C:/work/graphrag-ontology-ko`: fix bugs there, then copy them here.
+The system code comes from the template repository [graphrag-labkit-ko](https://github.com/MumuKim0212/graphrag-labkit-ko): fix bugs there, then copy them here.
 
 ## Start of every task
 

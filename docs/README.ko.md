@@ -63,7 +63,7 @@
 - 질문 194개와 법령 본문은 [KoBLEX](https://github.com/daehuikim/KoBLEX)(Lee et al., [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.200/), CC BY-NC 4.0)에서 가져왔다. 답변 불가 질문 40개와 조문을 잇는 질문 50개는 따로 썼다.
 - KoBLEX 원본, 골든셋, 법령 본문, 답변 기록은 이 저장소에 없다. `scripts/`의 `make_pages.py`, `make_golden.py`, `make_unanswerable.py`, `make_linked.py`로 원본에서 다시 만든다. 사용법은 각 파일의 머리말에 있다. KoBLEX 파일을 읽으려면 `pyarrow`도 필요하다.
 - 실험의 실행, 채점, 비교는 [rag-labkit](https://github.com/MumuKim0212/rag-labkit)으로 했고, 순서는 [`docs/WORKFLOW.md`](WORKFLOW.md)에 있다. 점수와 검색 지표는 [`results/`](../results/)에 있다.
-- 시스템 코드(`src/graphrag_ko/`)는 GraphRAG + 온톨로지 템플릿 `graphrag-ontology-ko`의 커밋 `c5544c1`에서 가져왔다. 버그는 템플릿에서 고친 뒤 여기로 복사한다.
+- 시스템 코드(`src/graphrag_ko/`)는 GraphRAG + 온톨로지 템플릿 [graphrag-labkit-ko](https://github.com/MumuKim0212/graphrag-labkit-ko)의 커밋 `201811a`에서 가져왔다. 버그는 템플릿에서 고친 뒤 여기로 복사한다.
 
 ## 라이선스
 

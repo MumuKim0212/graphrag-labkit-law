@@ -7,7 +7,7 @@
 ## 0. 시작 전 상태와 환경 (확인된 것)
 
 - 저장소는 `labkit init`으로 만들었고 **커밋이 아직 없다**. `labkit status`는 첫 커밋과 `git config user.name`이 있어야 동작한다(WORKFLOW "Before step 1"). 첫 커밋은 사용자가 요청할 때 한다.
-- 이 PC에서 `labkit` 명령이 PATH에 없다. 새 저장소에 가상환경을 만들고 `requirements.txt`의 `rag-labkit[env] @ git+...@v0.1.10`을 설치해야 한다. 임시로는 `PYTHONPATH=C:/work/rag-labkit python -m labkit ...`가 동작한다. 형제 프로젝트 `rag-labkit-ko`는 v0.1.9에 고정되어 있으니 버전을 맞추지 말고 이 프로젝트는 v0.1.10으로 시작한다.
+- 이 PC에서 `labkit` 명령이 PATH에 없다. 새 저장소에 가상환경을 만들고 `requirements.txt`의 `rag-labkit[env] @ git+...@v0.1.10`을 설치해야 한다. 임시로는 `PYTHONPATH=<rag-labkit 저장소 폴더> python -m labkit ...`가 동작한다. 형제 프로젝트 `rag-labkit-ko`는 v0.1.9에 고정되어 있으니 버전을 맞추지 말고 이 프로젝트는 v0.1.10으로 시작한다.
 - 이 셸에서 `python -c "여러 줄"`이 깨진 적이 있다. 점검 스크립트는 파일로 만들어 `python -I 파일`로 실행한다. 내려받은 데이터는 `scratch/` 아래 별도 폴더에 두고 스크립트와 분리한다.
 - `scratch/`와 `out/`은 git 무시 대상이다. 원본 KoBLEX 데이터는 `scratch/koblex_raw/`에만 있다.
 

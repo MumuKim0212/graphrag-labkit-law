@@ -18,7 +18,7 @@ Keep guide comment in place after editing.
 
 ## Next
 1. **No more experiments** (owner, 2026-12-17). The reports are tidied: `README.md` (English; Korean in `docs/README.ko.md`, change both together) rewritten with the results, the top of `report/EVALUATION.md` shortened, `report/SYSTEM_DESIGN.md` §5 added for card 008.
-2. The owner reads `README.md` and `report/EVALUATION.md`, then decides on publishing. Checked on 2026-12-17 over the whole git history: no key, no KoBLEX file, golden file, statute text or run log; quotes from KoBLEX or the statutes are at most one short sentence. `LICENSE` is MIT. The GitHub repository `MumuKim0212/graphrag-ontology-test` exists, private and empty, as `origin`: **do not push until the owner says so.** Open before the push: the commits carry the owner's Gmail address, while the owner's public repositories use GitHub's noreply address. Rewriting the history changes every commit hash, and the documents cite hashes.
+2. The owner reads `README.md` and `report/EVALUATION.md`, then decides on publishing. Checked on 2026-12-17 over the whole git history: no key, no KoBLEX file, golden file, statute text or run log; quotes from KoBLEX or the statutes are at most one short sentence. `LICENSE` is MIT. The GitHub repository `MumuKim0212/graphrag-labkit-law` (renamed 2026-12-19; the local folder keeps its old name) exists, private and empty, as `origin`: **do not push until the owner says so.** Open before the push: the commits carry the owner's Gmail address, while the owner's public repositories use GitHub's noreply address. Rewriting the history changes every commit hash, and the documents cite hashes.
 3. Left as future work: choosing links by the question (`report/EVALUATION.md` §6, §8).
 
 ## Rules that bite
@@ -40,7 +40,7 @@ Keep guide comment in place after editing.
 - An LLM-extracted graph needs `patterns` on every range class (template `docs/DESIGN.md` section 9).
 
 ## Open
-- Template `C:/work/graphrag-ontology-ko`: the code copied here is its commit `c5544c1`. Its README and design notes were updated with the trial's results on 2026-12-17 and wait for the owner's commit.
+- Template `graphrag-labkit-ko` (public on GitHub): the code copied here is its commit `201811a` (`c5544c1` before the template's history was rewritten).
 - An extracted graph's article node holds the chunks that cite it, and its own chunks only if a relation was extracted there: settle before a full build.
 
 ## Blocked

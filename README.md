@@ -1,4 +1,4 @@
-# graphrag-ontology-test
+# graphrag-labkit-law
 
 English | [한국어](docs/README.ko.md)
 
@@ -85,8 +85,8 @@ The reports are in Korean; the working documents in `docs/` are in English.
   `make_unanswerable.py` and `make_linked.py` in `scripts/` rebuild the inputs from the KoBLEX files; each file's header shows
   its usage. Reading the KoBLEX files also needs `pyarrow`.
 - The order of work is in [`docs/WORKFLOW.md`](docs/WORKFLOW.md); scores and retrieval measures are in [`results/`](results/).
-- The system code (`src/graphrag_ko/`) is copied from the GraphRAG and ontology template `graphrag-ontology-ko`, commit
-  `c5544c1`. Bugs are fixed there first.
+- The system code (`src/graphrag_ko/`) is copied from the GraphRAG and ontology template
+  [graphrag-labkit-ko](https://github.com/MumuKim0212/graphrag-labkit-ko), commit `201811a`. Bugs are fixed there first.
 
 ## License
 
