@@ -18,7 +18,7 @@ Keep guide comment in place after editing.
 
 ## Next
 1. **No more experiments** (owner, 2026-12-17). The reports are tidied: `README.md` (English; Korean in `docs/README.ko.md`, change both together) rewritten with the results, the top of `report/EVALUATION.md` shortened, `report/SYSTEM_DESIGN.md` §5 added for card 008.
-2. The owner reads `README.md` and `report/EVALUATION.md`, then decides on publishing. Checked on 2026-12-17 over the whole git history: no key, no KoBLEX file, golden file, statute text or run log; quotes from KoBLEX or the statutes are at most one short sentence. `LICENSE` is MIT. The GitHub repository `MumuKim0212/graphrag-labkit-law` (renamed 2026-12-19; the local folder keeps its old name) exists, private and empty, as `origin`: **do not push until the owner says so.** Open before the push: the commits carry the owner's Gmail address, while the owner's public repositories use GitHub's noreply address. Rewriting the history changes every commit hash, and the documents cite hashes.
+2. **Published on 2026-12-19** (owner): `MumuKim0212/graphrag-labkit-law` is public and is `origin` (the local folder keeps its old name); only `main` was pushed. Checked on 2026-12-17 over the whole git history: no key, no KoBLEX file, golden file, statute text or run log; quotes from KoBLEX or the statutes are at most one short sentence. `LICENSE` is MIT. The history was published as it was, so it was not rewritten and the cited hashes hold. **Whatever is pushed from here on is public: push only when the owner asks.**
 3. Left as future work: choosing links by the question (`report/EVALUATION.md` §6, §8).
 
 ## Rules that bite
